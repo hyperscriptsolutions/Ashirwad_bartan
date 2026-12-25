@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Clean Reference-Inspired Canvas + Botanical Sage + Warm Kitchen Metals */
+  --color-alabaster: #F9FAF8;
+  --color-linen: #F1F4F1;
+  --color-stone-warm: #E6EBE6;
+  --color-border-soft: #E3E7E3;
+  --color-ink: #17201C;
+  --color-ink-muted: #56615B;
+  --color-ink-subtle: #707C75;
+  --color-sage: #587A5F;
+  --color-sage-dark: #45624B;
+  --color-sage-soft: #ECF2ED;
+  --color-copper: #B86B3E;
+  --color-copper-dark: #944F29;
+  --color-copper-soft: #F6ECE4;
+  --color-brass: #D99B38;
+  --color-brass-soft: #FDF5E6;
+  --color-forest: #2F5D4A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Native dialog scroll containment (per Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(31 28 24 / 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* Top-layer popover animation using @starting-style and allow-discrete */
+.popover-panel {
+  transition:
+    opacity 0.2s ease-out,
+    translate 0.2s ease-out,
+    display 0.2s ease-out,
+    overlay 0.2s ease-out;
+  transition-behavior: allow-discrete;
+  opacity: 0;
+  translate: 0 6px;
+}
+
+.popover-panel:is(:popover-open, .\:popover-open) {
+  opacity: 1;
+  translate: 0 0;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* Pure compositor-only dialog fade/scale */
+dialog.lightbox-dialog {
+  transition:
+    opacity 0.22s ease-out,
+    scale 0.22s ease-out,
+    display 0.22s ease-out,
+    overlay 0.22s ease-out;
+  transition-behavior: allow-discrete;
+  opacity: 0;
+  scale: 0.97;
+}
+
+dialog.lightbox-dialog[open] {
+  opacity: 1;
+  scale: 1;
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+/* Scroll-driven entrance animations with reduced-motion respect */
+@keyframes soft-rise {
+  from {
+    opacity: 0.01;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-on-scroll {
+      animation: soft-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* Fallback class driven by IntersectionObserver when view() is unavailable */
+.reveal-fallback {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fallback.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fallback {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Immediate above-the-fold hero subtle entrance */
+.hero-enter {
+  animation: soft-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-enter-delay-2 {
+  animation-delay: 160ms;
+}
+
+/* Performance: defer layout/paint for off-screen heavy sections */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* Validate inputs only after interaction (:user-invalid) */
+.checkout-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b42318;
+  background-color: #fef3f2;
+}
+
+.checkout-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+}
+
+.checkout-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #2f5d4a;
+}
+
+.field-error {
+  display: none;
+}
+
+/* Visually hidden helper for live announcer */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Hide scrollbars cleanly on horizontal chip scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tactile card image zoom on hover (compositor transform only) */
+.product-card-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .product-card-img {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .product-card-img {
+    transform: none;
+  }
+}
+
+/* Subtle mega menu hover bridge */
+.mega-panel-bridge::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 16px;
+}
+
+/* ==========================================================================
+   GPU-Accelerated Side Auto-Scrolling Marquees & Subtle Ken Burns Hero
+   ========================================================================== */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-1%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  /* Soft left & right fade masks */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee-scroll var(--marquee-duration, 32s) linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-track.marquee-reverse {
+    animation-name: marquee-scroll-reverse;
+  }
+
+  .marquee-root:hover .marquee-track,
+  .marquee-root:focus-within .marquee-track,
+  .marquee-root.is-paused .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .hero-kenburns {
+    animation: hero-drift 18s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  /* Hide duplicate loop clone when static so horizontal manual scroll stays clean */
+  .marquee-clone {
+    display: none;
+  }
+  .marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-toggle {
+    display: none;
+  }
+  .hero-kenburns {
+    animation: none;
+  }
+}
+
+/* Tactile shine sweep on copper primary hover CTAs */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inline-size: 40%;
+    left: -60%;
+    background: linear-gradient(
+      110deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.22) 50%,
+      transparent 100%
+    );
+    transform: skewX(-18deg);
+    transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-shimmer:hover::after {
+    left: 130%;
+  }
+}
+
