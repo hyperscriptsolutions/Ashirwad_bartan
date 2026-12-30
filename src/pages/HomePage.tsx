@@ -16,8 +16,8 @@ import {
   Truck,
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
-import { BRANDS, CATEGORIES } from '../data/categories';
-import { FEATURED_REVIEWS, PRODUCTS } from '../data/products';
+import { FEATURED_REVIEWS } from '../data/products';
+import { useStore } from '../context/StoreContext';
 import { updatePageSEO } from '../utils/seo';
 import { OptimizedPicture } from '../components/OptimizedPicture';
 import { ReferenceProductCard } from '../components/ReferenceProductCard';
@@ -112,6 +112,7 @@ const HOME_FAQS = [
 ];
 
 export const HomePage: React.FC = () => {
+  const { allProducts, allCategories, allBrands } = useStore();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -123,8 +124,8 @@ export const HomePage: React.FC = () => {
     });
   }, []);
 
-  const bestSellers = PRODUCTS.filter((p) => p.isBestSeller || p.isFeatured).slice(0, 12);
-  const comboDeals = PRODUCTS.filter((p) => p.isCombo).slice(0, 4);
+  const bestSellers = allProducts.filter((p) => p.isBestSeller || p.isFeatured).slice(0, 12);
+  const comboDeals = allProducts.filter((p) => p.isCombo).slice(0, 4);
 
   const marqueeReviews = [
     ...FEATURED_REVIEWS,
@@ -186,7 +187,7 @@ export const HomePage: React.FC = () => {
               Shop by Category
             </h2>
             <p className="mt-0.5 text-[11px] text-[#78716A] sm:mt-1 sm:text-xs">
-              All {CATEGORIES.length} Kitchenware Categories
+              All {allCategories.length} Kitchenware Categories
             </p>
           </div>
           <span className="h-px flex-1 bg-[#D8D0C5]" aria-hidden="true" />
@@ -194,7 +195,7 @@ export const HomePage: React.FC = () => {
 
         {/* Mobile hint */}
         <div className="mt-4 flex items-center justify-between text-[11px] font-medium text-[#78716A] sm:hidden">
-          <span>Swipe to explore all {CATEGORIES.length}</span>
+          <span>Swipe to explore all {allCategories.length}</span>
           <Link to="/shop" className="font-semibold text-[#8B1E2D]">
             View All →
           </Link>
@@ -203,7 +204,7 @@ export const HomePage: React.FC = () => {
         {/* Mobile: 2-row horizontal snap carousel (shows ~6+ categories without vertical wall)
             Tablet+: Clean multi-column grid (2x7 on desktop) */}
         <div className="no-scrollbar -mx-4 mt-3 grid snap-x snap-mandatory auto-cols-[31.5%] grid-flow-col grid-rows-2 gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-8 sm:grid-flow-row sm:grid-rows-none sm:grid-cols-4 sm:gap-3.5 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-5 lg:grid-cols-7 lg:gap-4">
-          {CATEGORIES.map((cat) => (
+          {allCategories.map((cat) => (
             <Link
               key={cat.slug}
               to={`/category/${cat.slug}`}
@@ -454,7 +455,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
         <AutoMarquee duration={34} direction="right" gapClass="gap-4" label="Partner brands" theme="light">
-          {BRANDS.map((brand) => (
+          {allBrands.map((brand) => (
             <Link
               key={brand}
               to={`/shop?q=${encodeURIComponent(brand)}`}

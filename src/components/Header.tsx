@@ -11,7 +11,6 @@ import {
   X,
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
-import { BRANDS, CATEGORIES } from '../data/categories';
 import { useStore } from '../context/StoreContext';
 import { OptimizedPicture } from './OptimizedPicture';
 
@@ -69,21 +68,34 @@ const NAV_DROPDOWNS: NavMenuConfig[] = [
   {
     id: 'brands',
     label: 'Brands',
-    items: BRANDS.map((brand) => ({
-      label: brand,
-      to: `/shop?q=${encodeURIComponent(brand)}`,
-    })),
+    items: [],
   },
 ];
 
 export const Header: React.FC = () => {
-  const { cartCount, setCartDrawerOpen, setSearchOpen, showToast } = useStore();
+  const {
+    allCategories,
+    allBrands,
+    cartCount,
+    setCartDrawerOpen,
+    setSearchOpen,
+    adminLoggedIn,
+    loginAdmin,
+    customerUser,
+    loginCustomer,
+    logoutCustomer,
+  } = useStore();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileCatsOpen, setMobileCatsOpen] = useState(true);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [loginTab, setLoginTab] = useState<'customer' | 'admin'>('admin');
   const [searchTerm, setSearchTerm] = useState('');
   const [loginPhone, setLoginPhone] = useState('');
+  const [loginName, setLoginName] = useState('');
+  const [adminId, setAdminId] = useState(BUSINESS_CONFIG.email);
+  const [adminPw, setAdminPw] = useState('');
+  const [adminError, setAdminError] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const navBarRef = useRef<HTMLDivElement>(null);
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
@@ -156,9 +168,22 @@ export const Header: React.FC = () => {
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (loginTab === 'admin') {
+      const res = loginAdmin(adminId, adminPw);
+      if (!res.ok) {
+        setAdminError(res.message);
+        return;
+      }
+      setAdminError(null);
+      setAdminPw('');
+      setLoginOpen(false);
+      navigate('/admin');
+      return;
+    }
+    loginCustomer(loginPhone, loginName);
     setLoginOpen(false);
     setLoginPhone('');
-    showToast('Welcome! Demo sign-in noted — checkout works directly as a guest.');
+    setLoginName('');
   };
 
   return (
@@ -230,14 +255,24 @@ export const Header: React.FC = () => {
                 <Search className="h-5 w-5" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => setLoginOpen(true)}
-                className="hidden cursor-pointer items-center gap-2 rounded-full px-2 py-1.5 text-sm font-medium text-[#333333] transition-colors hover:text-[#8B1E2D] sm:inline-flex"
-              >
-                <User className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
-                <span>Login</span>
-              </button>
+              {adminLoggedIn ? (
+                <Link
+                  to="/admin"
+                  className="hidden items-center gap-1.5 rounded-full bg-[#F6EAEC] px-3 py-1.5 text-xs font-semibold text-[#8B1E2D] transition-colors hover:bg-[#8B1E2D] hover:text-white sm:inline-flex"
+                >
+                  <User className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                  <span>Admin Panel</span>
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setLoginOpen(true)}
+                  className="hidden cursor-pointer items-center gap-2 rounded-full px-2 py-1.5 text-sm font-medium text-[#333333] transition-colors hover:text-[#8B1E2D] sm:inline-flex"
+                >
+                  <User className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+                  <span>{customerUser ? customerUser.name.split(' ')[0] : 'Login'}</span>
+                </button>
+              )}
 
               <button
                 type="button"
@@ -361,13 +396,13 @@ export const Header: React.FC = () => {
               {openMenu === 'brands' && (
                 <div className="mega-panel-bridge absolute top-full right-0 z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-[#E5DED4] bg-white p-2 shadow-[0_18px_45px_rgba(51,51,51,0.16)]">
                   <ul className="grid grid-cols-1 gap-0.5">
-                    {NAV_DROPDOWNS.find((m) => m.id === 'brands')!.items.map((item) => (
-                      <li key={item.label}>
+                    {allBrands.map((brand) => (
+                      <li key={brand}>
                         <Link
-                          to={item.to}
+                          to={`/shop?q=${encodeURIComponent(brand)}`}
                           className="block rounded-xl px-3.5 py-2 text-sm font-medium text-[#333333] transition-colors hover:bg-[#F6EAEC] hover:text-[#8B1E2D]"
                         >
-                          {item.label}
+                          {brand}
                         </Link>
                       </li>
                     ))}
@@ -439,7 +474,7 @@ export const Header: React.FC = () => {
                 </button>
                 {mobileCatsOpen && (
                   <ul className="mt-1 space-y-1 pl-2">
-                    {CATEGORIES.map((cat) => (
+                    {allCategories.map((cat) => (
                       <li key={cat.slug}>
                         <Link
                           to={`/category/${cat.slug}`}
@@ -483,6 +518,11 @@ export const Header: React.FC = () => {
                   Return &amp; Refund Policy
                 </Link>
               </li>
+              <li>
+                <Link to="/admin" className="block rounded-xl px-3 py-2.5 text-base font-semibold text-[#8B1E2D] hover:bg-white">
+                  {adminLoggedIn ? 'Admin Panel (Signed In)' : 'Admin Login'}
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -500,7 +540,7 @@ export const Header: React.FC = () => {
         </div>
       </dialog>
 
-      {/* Lightweight Login Modal (Demo Preview) */}
+      {/* Customer & Admin Login Modal */}
       <dialog
         ref={loginDialogRef}
         aria-labelledby="login-modal-title"
@@ -509,12 +549,12 @@ export const Header: React.FC = () => {
         onClick={(e) => {
           if (e.target === loginDialogRef.current) setLoginOpen(false);
         }}
-        className="lightbox-dialog m-auto w-[min(92vw,400px)] overflow-hidden rounded-3xl border border-[#E5DED4] bg-white p-0 text-[#333333] shadow-2xl"
+        className="lightbox-dialog m-auto w-[min(92vw,420px)] overflow-hidden rounded-3xl border border-[#E5DED4] bg-white p-0 text-[#333333] shadow-2xl"
       >
         <div className="p-6">
           <div className="flex items-center justify-between">
             <h1 id="login-modal-title" className="font-display text-2xl font-medium text-[#8B1E2D]">
-              Welcome Back
+              Sign In
             </h1>
             <button
               type="button"
@@ -525,32 +565,140 @@ export const Header: React.FC = () => {
               <X className="h-4 w-4" />
             </button>
           </div>
-          <p className="mt-1.5 text-xs text-[#5F5A54]">
-            Sign in with your mobile number to track orders &amp; save your kitchen wishlist.
-          </p>
-          <form onSubmit={handleLoginSubmit} className="mt-5 space-y-4">
-            <div>
-              <label htmlFor="login-phone" className="mb-1 block text-xs font-semibold text-[#333333]">
-                Mobile Number
-              </label>
-              <input
-                id="login-phone"
-                type="tel"
-                required
-                pattern="(\+91[\-\s]?)?[6-9]\d{9}"
-                value={loginPhone}
-                onChange={(e) => setLoginPhone(e.target.value)}
-                placeholder="9253888999"
-                className="h-11 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3.5 text-sm focus:border-[#8B1E2D] focus:bg-white focus:outline-none"
-              />
-            </div>
+
+          {/* Tabs: Admin / Customer */}
+          <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-full bg-[#F8F5F0] p-1">
             <button
-              type="submit"
-              className="h-11 w-full cursor-pointer rounded-full bg-[#8B1E2D] text-sm font-semibold text-white transition-colors hover:bg-[#6B1622]"
+              type="button"
+              onClick={() => { setLoginTab('admin'); setAdminError(null); }}
+              className={`h-9 cursor-pointer rounded-full text-xs font-semibold transition-colors ${
+                loginTab === 'admin' ? 'bg-[#8B1E2D] text-white' : 'text-[#5F5A54] hover:text-[#333333]'
+              }`}
             >
-              Continue (Demo)
+              Admin Login
             </button>
-          </form>
+            <button
+              type="button"
+              onClick={() => { setLoginTab('customer'); setAdminError(null); }}
+              className={`h-9 cursor-pointer rounded-full text-xs font-semibold transition-colors ${
+                loginTab === 'customer' ? 'bg-[#8B1E2D] text-white' : 'text-[#5F5A54] hover:text-[#333333]'
+              }`}
+            >
+              Customer
+            </button>
+          </div>
+
+          {loginTab === 'admin' ? (
+            <form onSubmit={handleLoginSubmit} className="mt-5 space-y-4">
+              <div>
+                <label htmlFor="modal-admin-id" className="mb-1 block text-xs font-semibold text-[#333333]">
+                  Admin Email or Mobile
+                </label>
+                <input
+                  id="modal-admin-id"
+                  type="text"
+                  autoComplete="username"
+                  required
+                  value={adminId}
+                  onChange={(e) => setAdminId(e.target.value)}
+                  placeholder="aashirwadbk@gmail.com"
+                  className="h-11 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3.5 text-sm focus:border-[#8B1E2D] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="modal-admin-pw" className="mb-1 block text-xs font-semibold text-[#333333]">
+                  Password
+                </label>
+                <input
+                  id="modal-admin-pw"
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  value={adminPw}
+                  onChange={(e) => setAdminPw(e.target.value)}
+                  placeholder="Enter admin password"
+                  className="h-11 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3.5 text-sm focus:border-[#8B1E2D] focus:bg-white focus:outline-none"
+                />
+              </div>
+              {adminError && (
+                <p className="rounded-xl bg-[#FEF3F2] px-3 py-2 text-xs text-[#b42318]">
+                  {adminError}
+                </p>
+              )}
+              <button
+                type="submit"
+                className="h-11 w-full cursor-pointer rounded-full bg-[#8B1E2D] text-sm font-semibold text-white transition-colors hover:bg-[#6B1622]"
+              >
+                Open Admin Portal
+              </button>
+              <p className="rounded-xl bg-[#F8F5F0] px-3 py-2 text-[11px] text-[#5F5A54]">
+                Demo password: <strong className="text-[#333333]">Aashirwad@2026</strong> ·{' '}
+                <Link to="/admin" onClick={() => setLoginOpen(false)} className="font-semibold text-[#8B1E2D] underline">
+                  Go to /admin
+                </Link>
+              </p>
+            </form>
+          ) : customerUser ? (
+            <div className="mt-5 space-y-4 text-center">
+              <p className="text-sm text-[#333333]">
+                Signed in as <strong>{customerUser.name}</strong> ({customerUser.phone})
+              </p>
+              <div className="flex gap-2">
+                <Link
+                  to="/shop?wishlist=true"
+                  onClick={() => setLoginOpen(false)}
+                  className="flex h-10 flex-1 items-center justify-center rounded-full border border-[#E5DED4] text-xs font-semibold text-[#333333]"
+                >
+                  Saved Wishlist
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => { logoutCustomer(); setLoginOpen(false); }}
+                  className="h-10 flex-1 cursor-pointer rounded-full bg-[#333333] text-xs font-semibold text-white"
+                >
+                  Sign Out
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleLoginSubmit} className="mt-5 space-y-4">
+              <div>
+                <label htmlFor="login-name" className="mb-1 block text-xs font-semibold text-[#333333]">
+                  Your Name
+                </label>
+                <input
+                  id="login-name"
+                  type="text"
+                  autoComplete="name"
+                  value={loginName}
+                  onChange={(e) => setLoginName(e.target.value)}
+                  placeholder="Optional"
+                  className="h-11 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3.5 text-sm focus:border-[#8B1E2D] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="login-phone" className="mb-1 block text-xs font-semibold text-[#333333]">
+                  Mobile Number *
+                </label>
+                <input
+                  id="login-phone"
+                  type="tel"
+                  required
+                  pattern="(\+91[\-\s]?)?[6-9]\d{9}"
+                  value={loginPhone}
+                  onChange={(e) => setLoginPhone(e.target.value)}
+                  placeholder="9253888999"
+                  className="h-11 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3.5 text-sm focus:border-[#8B1E2D] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="h-11 w-full cursor-pointer rounded-full bg-[#8B1E2D] text-sm font-semibold text-white transition-colors hover:bg-[#6B1622]"
+              >
+                Continue as Customer
+              </button>
+            </form>
+          )}
         </div>
       </dialog>
     </>

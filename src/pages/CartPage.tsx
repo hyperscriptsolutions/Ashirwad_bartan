@@ -2,14 +2,13 @@ import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Minus, Plus, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS } from '../data/products';
 import { BUSINESS_CONFIG } from '../config/business';
 import { formatINR } from '../utils/format';
 import { updatePageSEO } from '../utils/seo';
 import { OptimizedPicture } from '../components/OptimizedPicture';
 
 export const CartPage: React.FC = () => {
-  const { cart, updateQuantity, removeFromCart, cartSubtotal, promoDiscount } = useStore();
+  const { allProducts, storeSettings, cart, updateQuantity, removeFromCart, cartSubtotal, promoDiscount } = useStore();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -21,9 +20,9 @@ export const CartPage: React.FC = () => {
   }, []);
 
   const deliveryFee =
-    cartSubtotal === 0 || cartSubtotal >= BUSINESS_CONFIG.freeDeliveryThreshold
+    cartSubtotal === 0 || cartSubtotal >= storeSettings.freeDeliveryThreshold
       ? 0
-      : BUSINESS_CONFIG.standardDeliveryFee;
+      : storeSettings.standardDeliveryFee;
   const total = Math.max(0, cartSubtotal - promoDiscount + deliveryFee);
 
   return (
@@ -52,7 +51,7 @@ export const CartPage: React.FC = () => {
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <ul className="space-y-4 lg:col-span-8">
             {cart.map((item) => {
-              const product = PRODUCTS.find((p) => p.id === item.productId);
+              const product = allProducts.find((p) => p.id === item.productId);
               if (!product) return null;
               const variant =
                 product.variants.find((v) => v.id === item.variantId) || product.variants[0];

@@ -27,6 +27,9 @@ const ContactPage = lazy(() =>
 const ReturnsPolicyPage = lazy(() =>
   import('./pages/ReturnsPolicyPage').then((m) => ({ default: m.ReturnsPolicyPage }))
 );
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -68,6 +71,7 @@ export const App: React.FC = () => {
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/returns-policy" element={<ReturnsPolicyPage />} />
+                <Route path="/admin" element={<AdminPage />} />
                 <Route path="*" element={<HomePage />} />
               </Routes>
             </Suspense>

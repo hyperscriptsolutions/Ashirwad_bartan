@@ -13,8 +13,6 @@ import {
   Truck,
   X,
 } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
-import { CATEGORIES } from '../data/categories';
 import { BUSINESS_CONFIG } from '../config/business';
 import { useStore } from '../context/StoreContext';
 import { formatINR, getDiscountPercent } from '../utils/format';
@@ -26,9 +24,9 @@ import { ProductCard } from '../components/ProductCard';
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { addToCart, toggleWishlist, isWishlisted, customReviews, addReview } = useStore();
+  const { allProducts, allCategories, addToCart, toggleWishlist, isWishlisted, customReviews, addReview } = useStore();
 
-  const product = useMemo(() => PRODUCTS.find((p) => p.slug === slug), [slug]);
+  const product = useMemo(() => allProducts.find((p) => p.slug === slug), [allProducts, slug]);
   const [selectedVariantId, setSelectedVariantId] = useState<string>('');
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [zoomOrigin, setZoomOrigin] = useState<{ x: number; y: number } | null>(null);
@@ -93,7 +91,7 @@ export const ProductDetailPage: React.FC = () => {
     );
   }
 
-  const categoryInfo = CATEGORIES.find((c) => c.slug === product.category);
+  const categoryInfo = allCategories.find((c) => c.slug === product.category);
   const discount = getDiscountPercent(activeVariant.price, activeVariant.mrp);
   const saved = isWishlisted(product.id);
   const allReviews = [...(customReviews[product.id] || []), ...product.reviews];
@@ -103,9 +101,12 @@ export const ProductDetailPage: React.FC = () => {
       : product.rating;
   const displayReviewCount = product.reviewCount + (customReviews[product.id]?.length || 0);
 
-  const related = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category)
-    .concat(PRODUCTS.filter((p) => p.id !== product.id && p.category !== product.category))
+  const related = allProducts.filter((p) => p.id !== product.id && p.category === product.category)
+    .concat(allProducts.filter((p) => p.id !== product.id && p.category !== product.category))
     .slice(0, 4);
+  const addonProducts = (product.addonIds || [])
+    .map((id) => allProducts.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -362,6 +363,37 @@ export const ProductDetailPage: React.FC = () => {
                 </li>
               ))}
             </ul>
+
+            {/* Frequently Paired Add-Ons (configured from Admin) */}
+            {addonProducts.length > 0 && (
+              <div className="mt-6 rounded-2xl border border-[#E5DED4] bg-[#F8F5F0] p-4">
+                <p className="mb-3 text-xs font-semibold tracking-wider text-[#8B1E2D] uppercase">
+                  Recommended Add-Ons
+                </p>
+                <div className="space-y-2.5">
+                  {addonProducts.map((addon) => (
+                    <div key={addon.id} className="flex items-center gap-3 rounded-xl border border-[#E5DED4] bg-white p-2.5">
+                      <Link to={`/product/${addon.slug}`} className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[#F8F5F0]">
+                        <OptimizedPicture base={addon.imageBases[0]} alt={addon.name} widths={[400]} sizes="48px" width={48} height={48} />
+                      </Link>
+                      <div className="min-w-0 flex-1">
+                        <Link to={`/product/${addon.slug}`} className="block truncate text-xs font-semibold text-[#333333] hover:text-[#8B1E2D]">
+                          {addon.name}
+                        </Link>
+                        <p className="text-xs font-bold text-[#8B1E2D]">{formatINR(addon.price)}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => addToCart(addon.id, addon.variants[0]?.id, 1, true)}
+                        className="h-8 shrink-0 cursor-pointer rounded-full bg-[#333333] px-3 text-[11px] font-semibold text-white hover:bg-[#8B1E2D]"
+                      >
+                        + Add
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Local Delivery / Pincode Check */}
             <div className="mt-7 rounded-2xl border border-[#E5DED4] bg-white p-4">

@@ -2,12 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
-import { CATEGORIES } from '../data/categories';
 import { useStore } from '../context/StoreContext';
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
-  const { showToast } = useStore();
+  const { showToast, allCategories } = useStore();
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,13 +71,13 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* All 14 Shop Categories */}
+          {/* All Shop Categories */}
           <div>
             <h2 className="font-sans text-xs font-semibold tracking-[0.14em] text-[#D4955F] uppercase">
-              All 14 Categories
+              All {allCategories.length} Categories
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#C9C1B5]">
-              {CATEGORIES.map((cat) => (
+              {allCategories.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     to={`/category/${cat.slug}`}
@@ -102,6 +101,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/about" className="hover:text-white">About Aashirwad</Link></li>
               <li><Link to="/contact" className="hover:text-white">Store Directions &amp; Hours</Link></li>
               <li><Link to="/returns-policy" className="hover:text-white">Return &amp; Refund Policy</Link></li>
+              <li><Link to="/admin" className="hover:text-white">Admin Portal</Link></li>
               <li><Link to="/cart" className="hover:text-white">Shopping Cart</Link></li>
               <li>
                 <a

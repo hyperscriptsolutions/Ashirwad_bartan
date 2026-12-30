@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ChevronRight, Filter, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
-import { BRANDS, CATEGORIES, MATERIALS, USAGE_TAGS } from '../data/categories';
-import { PRODUCTS } from '../data/products';
+import { MATERIALS, USAGE_TAGS } from '../data/categories';
 import { BUSINESS_CONFIG } from '../config/business';
 import { useStore } from '../context/StoreContext';
 import { updatePageSEO } from '../utils/seo';
@@ -19,12 +18,12 @@ const PRICE_RANGES = [
 export const ShopPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { wishlist } = useStore();
+  const { wishlist, allProducts, allCategories, allBrands } = useStore();
   const filterDialogRef = useRef<HTMLDialogElement>(null);
 
   const activeCategory = useMemo(
-    () => CATEGORIES.find((c) => c.slug === slug),
-    [slug]
+    () => allCategories.find((c) => c.slug === slug),
+    [allCategories, slug]
   );
 
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
@@ -90,7 +89,7 @@ export const ShopPage: React.FC = () => {
     const priceRange = PRICE_RANGES.find((r) => r.id === priceRangeId) || PRICE_RANGES[0];
     const q = query.trim().toLowerCase();
 
-    let result = PRODUCTS.filter((p) => {
+    let result = allProducts.filter((p) => {
       if (slug && p.category !== slug) return false;
       if (comboOnly && !p.isCombo) return false;
       if (wishlistOnly && !wishlist.includes(p.id)) return false;
@@ -130,7 +129,7 @@ export const ShopPage: React.FC = () => {
         result = [...result].sort((a, b) => Number(Boolean(b.isBestSeller)) - Number(Boolean(a.isBestSeller)));
     }
     return result;
-  }, [slug, comboOnly, wishlistOnly, wishlist, inStockOnly, selectedBrands, selectedMaterials, selectedUsages, priceRangeId, query, sortBy]);
+  }, [allProducts, slug, comboOnly, wishlistOnly, wishlist, inStockOnly, selectedBrands, selectedMaterials, selectedUsages, priceRangeId, query, sortBy]);
 
   const activeFilterCount =
     selectedBrands.length +
@@ -161,7 +160,7 @@ export const ShopPage: React.FC = () => {
               All Kitchenware
             </Link>
           </li>
-          {CATEGORIES.map((c) => (
+          {allCategories.map((c) => (
             <li key={c.slug}>
               <Link
                 to={`/category/${c.slug}`}
@@ -205,7 +204,7 @@ export const ShopPage: React.FC = () => {
           Brand
         </legend>
         <div className="mt-3 space-y-2">
-          {BRANDS.map((brand) => (
+          {allBrands.map((brand) => (
             <label key={brand} className="flex cursor-pointer items-center gap-2.5 text-sm text-[#333333]">
               <input
                 type="checkbox"
@@ -325,7 +324,7 @@ export const ShopPage: React.FC = () => {
           >
             All
           </Link>
-          {CATEGORIES.map((c) => (
+          {allCategories.map((c) => (
             <Link
               key={c.slug}
               to={`/category/${c.slug}`}

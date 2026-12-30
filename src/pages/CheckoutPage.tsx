@@ -13,7 +13,6 @@ import {
   Truck,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS } from '../data/products';
 import { BUSINESS_CONFIG } from '../config/business';
 import { formatINR, generateOrderId } from '../utils/format';
 import { updatePageSEO } from '../utils/seo';
@@ -23,7 +22,7 @@ const UPI_APPS = ['Google Pay', 'PhonePe', 'Paytm', 'BHIM UPI'];
 const POPULAR_BANKS = ['HDFC Bank', 'ICICI Bank', 'State Bank of India', 'Axis Bank', 'Kotak Mahindra', 'Punjab National Bank'];
 
 export const CheckoutPage: React.FC = () => {
-  const { cart, cartSubtotal, promoCode, promoDiscount, placeOrder } = useStore();
+  const { allProducts, storeSettings, cart, cartSubtotal, promoCode, promoDiscount, placeOrder } = useStore();
   const navigate = useNavigate();
 
   const [deliveryMethod, setDeliveryMethod] = useState<'delivery' | 'pickup'>('delivery');
@@ -57,7 +56,7 @@ export const CheckoutPage: React.FC = () => {
 
   const lineItems = cart
     .map((item) => {
-      const product = PRODUCTS.find((p) => p.id === item.productId);
+      const product = allProducts.find((p) => p.id === item.productId);
       if (!product) return null;
       const variant =
         product.variants.find((v) => v.id === item.variantId) || product.variants[0];
@@ -73,9 +72,9 @@ export const CheckoutPage: React.FC = () => {
     .filter((i): i is NonNullable<typeof i> => Boolean(i));
 
   const deliveryFee =
-    deliveryMethod === 'pickup' || cartSubtotal >= BUSINESS_CONFIG.freeDeliveryThreshold
+    deliveryMethod === 'pickup' || cartSubtotal >= storeSettings.freeDeliveryThreshold
       ? 0
-      : BUSINESS_CONFIG.standardDeliveryFee;
+      : storeSettings.standardDeliveryFee;
   const total = Math.max(0, cartSubtotal - promoDiscount + deliveryFee);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {

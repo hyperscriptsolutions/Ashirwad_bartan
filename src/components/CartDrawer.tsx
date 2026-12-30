@@ -2,13 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Minus, Plus, ShieldCheck, ShoppingBag, Tag, Trash2, Truck, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS } from '../data/products';
-import { BUSINESS_CONFIG } from '../config/business';
 import { formatINR } from '../utils/format';
 import { OptimizedPicture } from './OptimizedPicture';
 
 export const CartDrawer: React.FC = () => {
   const {
+    allProducts,
+    storeSettings,
     cart,
     cartDrawerOpen,
     setCartDrawerOpen,
@@ -39,12 +39,12 @@ export const CartDrawer: React.FC = () => {
     setCartDrawerOpen(false);
   };
 
-  const remainingForFree = Math.max(0, BUSINESS_CONFIG.freeDeliveryThreshold - cartSubtotal);
-  const progressPct = Math.min(100, (cartSubtotal / BUSINESS_CONFIG.freeDeliveryThreshold) * 100);
+  const remainingForFree = Math.max(0, storeSettings.freeDeliveryThreshold - cartSubtotal);
+  const progressPct = Math.min(100, (cartSubtotal / Math.max(1, storeSettings.freeDeliveryThreshold)) * 100);
   const deliveryFee =
-    cartSubtotal === 0 || cartSubtotal >= BUSINESS_CONFIG.freeDeliveryThreshold
+    cartSubtotal === 0 || cartSubtotal >= storeSettings.freeDeliveryThreshold
       ? 0
-      : BUSINESS_CONFIG.standardDeliveryFee;
+      : storeSettings.standardDeliveryFee;
   const total = Math.max(0, cartSubtotal - promoDiscount + deliveryFee);
 
   const handleApplyPromo = (e: React.FormEvent) => {
@@ -140,7 +140,7 @@ export const CartDrawer: React.FC = () => {
           ) : (
             <ul className="space-y-4">
               {cart.map((item) => {
-                const product = PRODUCTS.find((p) => p.id === item.productId);
+                const product = allProducts.find((p) => p.id === item.productId);
                 if (!product) return null;
                 const variant =
                   product.variants.find((v) => v.id === item.variantId) || product.variants[0];

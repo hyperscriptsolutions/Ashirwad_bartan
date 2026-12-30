@@ -14,9 +14,20 @@ interface OptimizedPictureProps {
   decoding?: 'async' | 'sync' | 'auto';
 }
 
+function isDirectImageUrl(src: string): boolean {
+  return (
+    src.startsWith('data:') ||
+    src.startsWith('blob:') ||
+    src.startsWith('http://') ||
+    src.startsWith('https://') ||
+    src.startsWith('/')
+  );
+}
+
 /**
- * Serves AVIF -> WebP -> JPG fallback with responsive srcset, explicit dimensions (zero CLS),
- * native lazy loading for below-the-fold assets, and fetchpriority="high" for hero LCP image.
+ * - For uploaded photos (data URLs) or external/direct URLs, renders a clean <img> directly.
+ * - For built-in studio image keys, serves AVIF -> WebP -> JPG fallback with responsive srcset,
+ *   explicit dimensions (zero CLS), lazy loading below the fold, and fetchpriority support.
  */
 export const OptimizedPicture: React.FC<OptimizedPictureProps> = ({
   base,
@@ -31,6 +42,23 @@ export const OptimizedPicture: React.FC<OptimizedPictureProps> = ({
   eager = false,
   decoding = 'async',
 }) => {
+  if (!base || isDirectImageUrl(base)) {
+    return (
+      <picture className={className}>
+        <img
+          src={base || '/images/cat-stainless-steel.jpg'}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : decoding}
+          fetchPriority={priority && priority !== 'auto' ? priority : undefined}
+          className={imgClassName}
+        />
+      </picture>
+    );
+  }
+
   const buildSrcSet = (ext: 'avif' | 'webp') =>
     widths.map((w) => `/images/${base}-${w}.${ext} ${w}w`).join(', ');
 

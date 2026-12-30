@@ -2,14 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS } from '../data/products';
 import { formatINR } from '../utils/format';
 import { OptimizedPicture } from './OptimizedPicture';
 
 const SUGGESTIONS = ['Tri-ply Kadhai', 'Pressure Cooker', 'Copper Handi', 'Brass Masala Dabba', 'Thali Set', 'Dosa Tawa'];
 
 export const SearchOverlay: React.FC = () => {
-  const { searchOpen, setSearchOpen } = useStore();
+  const { allProducts, searchOpen, setSearchOpen } = useStore();
   const [query, setQuery] = useState('');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -28,8 +27,8 @@ export const SearchOverlay: React.FC = () => {
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return PRODUCTS.slice(0, 4);
-    return PRODUCTS.filter(
+    if (!q) return allProducts.slice(0, 4);
+    return allProducts.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.material.toLowerCase().includes(q) ||
@@ -37,7 +36,7 @@ export const SearchOverlay: React.FC = () => {
         p.category.toLowerCase().includes(q) ||
         p.usage.some((u) => u.toLowerCase().includes(q))
     ).slice(0, 6);
-  }, [query]);
+  }, [allProducts, query]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

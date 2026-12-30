@@ -1,18 +1,4 @@
-export type CategorySlug =
-  | 'stainless-steel-utensils'
-  | 'copper-utensils'
-  | 'brass-utensils'
-  | 'aluminium-cookware'
-  | 'non-stick-cookware'
-  | 'pressure-cookers'
-  | 'kitchen-accessories'
-  | 'dinner-sets'
-  | 'glassware'
-  | 'crockery'
-  | 'plastic-products'
-  | 'water-bottles-flasks'
-  | 'kitchen-appliances'
-  | 'corporate-gifting';
+export type CategorySlug = string;
 
 export type CategoryGroup =
   | 'Cookware & Metals'
@@ -80,6 +66,8 @@ export interface Product {
   careInstructions: string[];
   variants: ProductVariant[];
   reviews: ProductReview[];
+  /** Optional paired utensil/accessory product IDs displayed as add-ons */
+  addonIds?: string[];
 }
 
 export interface CartItem {
@@ -88,9 +76,31 @@ export interface CartItem {
   quantity: number;
 }
 
+export type OrderStatus = 'Pending' | 'Confirmed' | 'Dispatched' | 'Delivered' | 'Cancelled';
+
+export interface CustomerUser {
+  name: string;
+  phone: string;
+}
+
+export interface PromoRule {
+  percent: number;
+  label: string;
+  maxDiscount: number;
+}
+
+export interface StoreSettings {
+  freeDeliveryThreshold: number;
+  standardDeliveryFee: number;
+  expressPromise: string;
+  phoneDisplay: string;
+  whatsappNumber: string;
+}
+
 export interface OrderRecord {
   orderId: string;
   placedAt: string;
+  status?: OrderStatus;
   customerName: string;
   phone: string;
   email: string;
