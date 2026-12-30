@@ -7,43 +7,40 @@ interface HeroSlide {
   id: string;
   imageBase: string;
   alt: string;
-  tone: 'light' | 'dark' | 'editorial';
-  ctaPrimary: { label: string; to: string };
-  ctaSecondary: { label: string; to: string };
-  /** Only used when the image itself does not contain baked-in text */
-  overlayTitle?: string;
-  overlaySubtitle?: string;
-  overlayEyebrow?: string;
+  mode: 'editorial' | 'baked-light' | 'baked-dark';
+  title?: string;
+  subtitle?: string;
+  ctaLabel: string;
+  ctaTo: string;
 }
 
 const SLIDES: HeroSlide[] = [
   {
+    id: 'kitchen-deserves',
+    imageBase: 'hero-burgundy-steel',
+    alt: 'Gleaming stainless steel cooking casserole pot with glass lid resting on folded linen cloth with fresh tomatoes on warm ivory countertop',
+    mode: 'editorial',
+    title: 'Everything Your Kitchen Deserves.',
+    subtitle:
+      'Discover premium cookware, utensils and home essentials for modern living.',
+    ctaLabel: 'Shop Now',
+    ctaTo: '/shop',
+  },
+  {
     id: 'dining-glassware',
     imageBase: 'hero-dining-essentials',
     alt: 'Dining, glassware, ceramic dinnerware, food storage boxes, and insulated water bottles on a bright marble kitchen island',
-    tone: 'light',
-    ctaPrimary: { label: 'Shop Dining & Glassware', to: '/category/glassware' },
-    ctaSecondary: { label: 'Bottles & Storage', to: '/category/water-bottles-flasks' },
+    mode: 'baked-light',
+    ctaLabel: 'Shop Dining & Glassware',
+    ctaTo: '/category/glassware',
   },
   {
     id: 'kitchen-accessories',
     imageBase: 'hero-kitchen-accessories',
     alt: 'Essential stainless steel kitchen tools, mortar and pestle, wooden chopping boards, spice rack, tongs, and whisk on a dark slate counter',
-    tone: 'dark',
-    ctaPrimary: { label: 'Shop Kitchen Accessories', to: '/category/kitchen-accessories' },
-    ctaSecondary: { label: 'Explore All 14 Categories', to: '/shop' },
-  },
-  {
-    id: 'copper-brass-heritage',
-    imageBase: 'hero-kitchenware',
-    alt: 'Hammered copper kadhai with brass handles, brushed stainless steel saucepan, and brass masala dabba on a pale travertine counter',
-    tone: 'editorial',
-    overlayEyebrow: '7 Years Trusted in Bahadurgarh',
-    overlayTitle: 'Heirloom Steel, Copper & Brass Cookware',
-    overlaySubtitle:
-      'Opposite Metro Pillar 848, Jhajjar Road — genuine quality for everyday Indian kitchens & corporate gifting.',
-    ctaPrimary: { label: 'Shop Best Sellers', to: '/shop' },
-    ctaSecondary: { label: 'Corporate & Gift Sets', to: '/category/corporate-gifting' },
+    mode: 'baked-dark',
+    ctaLabel: 'Shop Accessories',
+    ctaTo: '/category/kitchen-accessories',
   },
 ];
 
@@ -93,8 +90,6 @@ export const HeroBannerCarousel: React.FC = () => {
     }
   };
 
-  const activeSlide = SLIDES[index];
-
   return (
     <section
       aria-roledescription="carousel"
@@ -109,9 +104,8 @@ export const HeroBannerCarousel: React.FC = () => {
       }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative overflow-hidden rounded-[28px] border border-[#E3E7E3] bg-white shadow-[0_20px_54px_rgba(23,32,28,0.09)] sm:rounded-[32px]"
+      className="relative overflow-hidden bg-[#F3EEE5]"
     >
-      {/* Sliding track */}
       <div
         className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
         style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}
@@ -125,8 +119,7 @@ export const HeroBannerCarousel: React.FC = () => {
               inert={!isActive ? true : undefined}
               className="relative w-full shrink-0"
             >
-              {/* Full-bleed 16:9 banner frame preserving all baked-in text */}
-              <div className="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden">
+              <div className="relative aspect-[16/10] max-h-[540px] w-full overflow-hidden sm:aspect-[16/7.2] sm:min-h-[420px] lg:min-h-[480px]">
                 <OptimizedPicture
                   base={slide.imageBase}
                   alt={slide.alt}
@@ -138,101 +131,99 @@ export const HeroBannerCarousel: React.FC = () => {
                   priority={i === 0 ? 'high' : 'low'}
                   className="block h-full w-full"
                   imgClassName={`h-full w-full object-cover object-center ${
-                    slide.tone === 'editorial' ? 'hero-kenburns' : ''
+                    slide.mode === 'editorial' ? 'hero-kenburns' : ''
                   }`}
                 />
 
-                {/* Editorial overlay ONLY on Slide 3 (which has no baked-in text) */}
-                {slide.tone === 'editorial' && (
-                  <div className="absolute inset-0 flex items-center bg-gradient-to-r from-[#FAF9F6]/92 via-[#FAF9F6]/62 to-transparent">
-                    <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-16">
-                      <div className="max-w-lg">
-                        <span className="hidden rounded-full border border-[#B86B3E]/30 bg-white/85 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#944F29] uppercase sm:inline-block">
-                          {slide.overlayEyebrow}
-                        </span>
-                        <h2 className="mt-2 font-display text-2xl leading-tight font-medium text-[#1F1C18] sm:mt-4 sm:text-4xl lg:text-5xl">
-                          {slide.overlayTitle}
-                        </h2>
-                        <p className="mt-2 hidden max-w-md text-sm leading-relaxed text-[#5C554C] sm:mt-3 sm:block sm:text-base">
-                          {slide.overlaySubtitle}
+                {/* Editorial Overlay on Slide 1 matching client approval design */}
+                {slide.mode === 'editorial' && (
+                  <div className="absolute inset-0 flex items-center bg-gradient-to-r from-[#F6F1E9]/95 via-[#F6F1E9]/72 to-transparent">
+                    <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
+                      <div className="max-w-md lg:max-w-lg">
+                        <h1 className="hero-enter font-display text-3xl leading-[1.08] font-medium tracking-tight text-[#333333] sm:text-5xl lg:text-[54px]">
+                          {slide.title}
+                        </h1>
+                        <p className="hero-enter hero-enter-delay-1 mt-3 max-w-sm text-sm leading-relaxed text-[#5F5A54] sm:mt-4 sm:text-base">
+                          {slide.subtitle}
                         </p>
+                        <div className="hero-enter hero-enter-delay-2 mt-5 sm:mt-7">
+                          <Link
+                            to={slide.ctaTo}
+                            className="btn-shimmer inline-flex h-11 items-center gap-2 rounded-lg bg-[#8B1E2D] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#6B1622]"
+                          >
+                            {slide.ctaLabel}
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>
                 )}
 
-                {/* Desktop & Tablet floating CTAs tucked cleanly at bottom-left */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-5 hidden sm:block md:bottom-8 lg:bottom-11">
-                  <div className="mx-auto flex max-w-7xl items-center gap-3 px-8 md:px-12 lg:px-16">
-                    <Link
-                      to={slide.ctaPrimary.to}
-                      className={`btn-shimmer pointer-events-auto inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold shadow-sm transition-colors md:h-12 md:px-7 md:text-sm ${
-                        slide.tone === 'dark'
-                          ? 'bg-[#D4955F] text-[#1F1C18] hover:bg-[#E6C27E]'
-                          : 'bg-[#1F1C18] text-white hover:bg-[#944F29]'
-                      }`}
-                    >
-                      {slide.ctaPrimary.label}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                    <Link
-                      to={slide.ctaSecondary.to}
-                      className={`pointer-events-auto inline-flex h-11 items-center rounded-full border px-5 text-xs font-semibold backdrop-blur-xs transition-colors md:h-12 md:px-6 md:text-sm ${
-                        slide.tone === 'dark'
-                          ? 'border-white/30 bg-white/10 text-white hover:bg-white/20'
-                          : 'border-[#1F1C18]/20 bg-white/85 text-[#1F1C18] hover:border-[#B86B3E] hover:bg-[#F6ECE4]'
-                      }`}
-                    >
-                      {slide.ctaSecondary.label}
-                    </Link>
+                {/* Minimal bottom-left CTA on baked-in artwork slides */}
+                {slide.mode !== 'editorial' && (
+                  <div className="pointer-events-none absolute inset-x-0 bottom-5 hidden sm:block md:bottom-8">
+                    <div className="mx-auto flex max-w-7xl px-10 lg:px-12">
+                      <Link
+                        to={slide.ctaTo}
+                        className={`btn-shimmer pointer-events-auto inline-flex h-10 items-center gap-2 rounded-lg px-5 text-xs font-semibold shadow-sm transition-colors md:h-11 md:px-6 md:text-sm ${
+                          slide.mode === 'baked-dark'
+                            ? 'bg-white text-[#8B1E2D] hover:bg-[#F8F5F0]'
+                            : 'bg-[#8B1E2D] text-white hover:bg-[#6B1622]'
+                        }`}
+                      >
+                        {slide.ctaLabel}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Previous / Next Controls */}
+      {/* Minimal Arrow Controls */}
       <button
         type="button"
         onClick={prev}
-        aria-label="Previous banner slide"
-        className="absolute top-1/2 left-2.5 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[#1F1C18]/45 text-white backdrop-blur-xs transition-colors hover:bg-[#1F1C18]/75 sm:left-4 sm:h-10 sm:w-10"
+        aria-label="Previous slide"
+        className="absolute top-1/2 left-3 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#333333]/10 bg-white/80 text-[#333333] shadow-xs backdrop-blur-xs transition-colors hover:bg-white hover:text-[#8B1E2D]"
       >
-        <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
       </button>
       <button
         type="button"
         onClick={next}
-        aria-label="Next banner slide"
-        className="absolute top-1/2 right-2.5 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[#1F1C18]/45 text-white backdrop-blur-xs transition-colors hover:bg-[#1F1C18]/75 sm:right-4 sm:h-10 sm:w-10"
+        aria-label="Next slide"
+        className="absolute top-1/2 right-3 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#333333]/10 bg-white/80 text-[#333333] shadow-xs backdrop-blur-xs transition-colors hover:bg-white hover:text-[#8B1E2D]"
       >
-        <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+        <ChevronRight className="h-4 w-4" aria-hidden="true" />
       </button>
 
-      {/* Bottom Dots + Accessible Pause / Play Toggle */}
-      <div className="absolute right-3 bottom-2.5 z-20 flex items-center gap-2 rounded-full bg-[#1F1C18]/55 px-2.5 py-1.5 backdrop-blur-xs sm:right-6 sm:bottom-4">
-        <div className="flex items-center gap-1.5">
-          {SLIDES.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={`Go to slide ${i + 1}: ${s.ctaPrimary.label}`}
-              aria-current={i === index}
-              className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                i === index ? 'w-6 bg-[#E6C27E]' : 'w-1.5 bg-white/55 hover:bg-white'
-              }`}
-            />
-          ))}
-        </div>
-        <span className="h-3 w-px bg-white/25" aria-hidden="true" />
+      {/* Reference-style centered dots + subtle Pause/Play toggle */}
+      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white/75 px-3 py-1.5 shadow-xs backdrop-blur-xs">
+        {SLIDES.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-label={`Go to slide ${i + 1}`}
+            aria-current={i === index}
+            className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
+              i === index
+                ? 'w-2.5 bg-[#8B1E2D]'
+                : 'w-2.5 border border-[#8B1E2D]/50 bg-transparent hover:bg-[#8B1E2D]/30'
+            }`}
+          />
+        ))}
+        <span className="mx-0.5 h-3 w-px bg-[#333333]/20" aria-hidden="true" />
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? 'Play hero banner slideshow' : 'Pause hero banner slideshow'}
-          className="flex h-5 w-5 cursor-pointer items-center justify-center text-white hover:text-[#E6C27E]"
+          aria-label={paused ? 'Play hero slideshow' : 'Pause hero slideshow'}
+          className="flex h-4 w-4 cursor-pointer items-center justify-center text-[#333333] hover:text-[#8B1E2D]"
         >
           {paused ? (
             <Play className="h-3 w-3 fill-current" aria-hidden="true" />
@@ -240,23 +231,6 @@ export const HeroBannerCarousel: React.FC = () => {
             <Pause className="h-3 w-3 fill-current" aria-hidden="true" />
           )}
         </button>
-      </div>
-
-      {/* Slim Mobile-Only CTA Bar underneath the 16:9 banner so zero artwork is covered */}
-      <div className="flex items-center justify-between gap-2 border-t border-[#E4DFD6] bg-white px-4 py-3 sm:hidden">
-        <Link
-          to={activeSlide.ctaPrimary.to}
-          className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#1F1C18] px-4 text-xs font-semibold text-white"
-        >
-          {activeSlide.ctaPrimary.label}
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
-        <Link
-          to={activeSlide.ctaSecondary.to}
-          className="inline-flex h-10 items-center justify-center rounded-full border border-[#E4DFD6] px-4 text-xs font-semibold text-[#1F1C18]"
-        >
-          {activeSlide.ctaSecondary.label.split(' ')[0]}
-        </Link>
       </div>
     </section>
   );

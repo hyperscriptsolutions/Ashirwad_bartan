@@ -22,45 +22,45 @@ export const OrderSuccessPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:py-20">
-      <div className="rounded-3xl border border-[#EAE5DC] bg-white p-7 text-center shadow-xs sm:p-10">
+      <div className="rounded-3xl border border-[#E5DED4] bg-white p-7 text-center shadow-xs sm:p-10">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF2EE] text-[#2F5D4A]">
           <CheckCircle2 className="h-9 w-9" aria-hidden="true" />
         </div>
-        <h1 className="mt-5 font-display text-3xl font-medium text-[#1F1C18]">
+        <h1 className="mt-5 font-display text-3xl font-medium text-[#333333]">
           Thank you for your order!
         </h1>
-        <p className="mt-2 text-sm text-[#5C554C]">
+        <p className="mt-2 text-sm text-[#5F5A54]">
           We’ve reserved your cookware at {BUSINESS_CONFIG.name}. A confirmation summary is ready below.
         </p>
 
         {order && (
-          <div className="mt-8 rounded-2xl border border-[#EAE5DC] bg-[#FAF9F6] p-5 text-left text-sm">
-            <div className="flex flex-wrap justify-between gap-2 border-b border-[#E4DFD6] pb-3">
+          <div className="mt-8 rounded-2xl border border-[#E5DED4] bg-[#F8F5F0] p-5 text-left text-sm">
+            <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5DED4] pb-3">
               <div>
-                <p className="text-[11px] font-semibold tracking-wider text-[#787065] uppercase">Order ID</p>
-                <p className="font-bold text-[#1F1C18]">{order.orderId}</p>
+                <p className="text-[11px] font-semibold tracking-wider text-[#78716A] uppercase">Order ID</p>
+                <p className="font-bold text-[#333333]">{order.orderId}</p>
               </div>
               <div className="text-right">
-                <p className="text-[11px] font-semibold tracking-wider text-[#787065] uppercase">Placed</p>
-                <p className="font-medium text-[#1F1C18]">{order.placedAt}</p>
+                <p className="text-[11px] font-semibold tracking-wider text-[#78716A] uppercase">Placed</p>
+                <p className="font-medium text-[#333333]">{order.placedAt}</p>
               </div>
             </div>
 
             <ul className="my-4 space-y-2">
               {order.items.map((item) => (
                 <li key={`${item.name}-${item.variantLabel}`} className="flex justify-between gap-2">
-                  <span className="text-[#5C554C]">
+                  <span className="text-[#5F5A54]">
                     {item.name} ({item.variantLabel}) × {item.quantity}
                   </span>
-                  <span className="font-semibold text-[#1F1C18]">
+                  <span className="font-semibold text-[#333333]">
                     {formatINR(item.price * item.quantity)}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <div className="space-y-1 border-t border-[#E4DFD6] pt-3 text-xs text-[#5C554C]">
-              <div className="flex justify-between text-sm font-bold text-[#1F1C18]">
+            <div className="space-y-1 border-t border-[#E5DED4] pt-3 text-xs text-[#5F5A54]">
+              <div className="flex justify-between text-sm font-bold text-[#333333]">
                 <span>Total</span>
                 <span>{formatINR(order.total)}</span>
               </div>
@@ -77,7 +77,7 @@ export const OrderSuccessPage: React.FC = () => {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#E4DFD6] px-5 text-xs font-semibold text-[#1F1C18] hover:bg-[#F3F0EA]"
+            className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#E5DED4] px-5 text-xs font-semibold text-[#333333] hover:bg-[#F1EBE2]"
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
             Print Receipt
@@ -95,7 +95,7 @@ export const OrderSuccessPage: React.FC = () => {
           )}
           <Link
             to="/shop"
-            className="inline-flex h-11 items-center rounded-full bg-[#1F1C18] px-6 text-xs font-semibold text-white hover:bg-[#944F29]"
+            className="inline-flex h-11 items-center rounded-full bg-[#333333] px-6 text-xs font-semibold text-white hover:bg-[#6B1622]"
           >
             Continue Shopping
           </Link>

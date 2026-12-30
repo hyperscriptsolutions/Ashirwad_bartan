@@ -223,8 +223,8 @@ export const CATEGORIES: CategoryInfo[] = [
     group: 'Appliances & Gifting',
     description:
       'Custom bulk gifting, wedding trousseaus, festive hampers, and branded steel/copper/flask sets with GST billing and thoughtful gift packaging.',
-    imageBase: 'banner-gifting',
-    alt: 'Curated hammered brass urli, lidded copper serving bowls, and steel canister gift set on pale limestone',
+    imageBase: 'cat-gift-box',
+    alt: 'Deep burgundy red square gift box tied with a shiny satin gold ribbon bow',
     featuredMaterials: ['Pure Copper', 'Solid Brass', '304 Stainless Steel'],
     megaHighlights: [
       { label: 'Festive Hampers', query: 'gift' },
@@ -236,11 +236,15 @@ export const CATEGORIES: CategoryInfo[] = [
 
 export const BRANDS = [
   'Aashirwad Craft',
+  'AGARO',
+  'Havells',
+  'Vaya',
+  'Milton',
+  'Skyline',
   'Hawkins',
   'Prestige',
   'Vinod',
   'Stahl',
-  'Milton',
   'Borosil',
   'Meyer',
   'Cello',

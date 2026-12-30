@@ -30,12 +30,12 @@ export const StarRating: React.FC<StarRatingProps> = ({
         ))}
       </div>
       {showValue && (
-        <span className={`${size === 'sm' ? 'text-xs' : 'text-sm'} font-medium text-[#1F1C18]`}>
+        <span className={`${size === 'sm' ? 'text-xs' : 'text-sm'} font-medium text-[#333333]`}>
           {rating.toFixed(1)}
         </span>
       )}
       {typeof count === 'number' && (
-        <span className={`${size === 'sm' ? 'text-xs' : 'text-sm'} text-[#787065]`}>
+        <span className={`${size === 'sm' ? 'text-xs' : 'text-sm'} text-[#78716A]`}>
           ({count})
         </span>
       )}

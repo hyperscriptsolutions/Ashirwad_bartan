@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="below-fold-section border-t border-[#E3E7E3] bg-[#17201C] text-[#E6EBE6]">
+    <footer className="below-fold-section border-t border-[#E5DED4] bg-[#333333] text-[#E5DED4]">
       {/* Footer matches clean sage-white reference lightness */}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
               <span
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#587A5F] text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#8B1E2D] text-white"
                 aria-hidden="true"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
@@ -72,13 +72,13 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Categories (two neat compact list columns) */}
+          {/* All 14 Shop Categories */}
           <div>
             <h2 className="font-sans text-xs font-semibold tracking-[0.14em] text-[#D4955F] uppercase">
-              Shop Categories
+              All 14 Categories
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-2 text-xs text-[#C9C1B5] sm:grid-cols-2 lg:grid-cols-1">
-              {CATEGORIES.slice(0, 8).map((cat) => (
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#C9C1B5]">
+              {CATEGORIES.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     to={`/category/${cat.slug}`}
@@ -88,11 +88,6 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/shop" className="font-semibold text-[#E6C27E] hover:text-white">
-                  View all 14 categories →
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -146,7 +141,7 @@ export const Footer: React.FC = () => {
               />
               <button
                 type="submit"
-                className="h-11 cursor-pointer rounded-full bg-[#587A5F] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#45624B]"
+                className="h-11 cursor-pointer rounded-full bg-[#8B1E2D] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#6B1622]"
               >
                 Subscribe
               </button>

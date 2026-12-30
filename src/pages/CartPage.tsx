@@ -28,22 +28,22 @@ export const CartPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <h1 className="font-display text-3xl font-medium text-[#1F1C18] sm:text-4xl">
+      <h1 className="font-display text-3xl font-medium text-[#333333] sm:text-4xl">
         Your Shopping Cart
       </h1>
 
       {cart.length === 0 ? (
-        <div className="mt-10 rounded-3xl border border-[#EAE5DC] bg-white px-6 py-20 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F3F0EA] text-[#944F29]">
+        <div className="mt-10 rounded-3xl border border-[#E5DED4] bg-white px-6 py-20 text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F1EBE2] text-[#6B1622]">
             <ShoppingBag className="h-7 w-7" aria-hidden="true" />
           </div>
-          <h2 className="font-display text-2xl text-[#1F1C18]">Nothing in your cart yet</h2>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-[#5C554C]">
+          <h2 className="font-display text-2xl text-[#333333]">Nothing in your cart yet</h2>
+          <p className="mx-auto mt-2 max-w-sm text-sm text-[#5F5A54]">
             Browse our heavy-gauge stainless steel, pressure cookers, and heritage copperware.
           </p>
           <Link
             to="/shop"
-            className="mt-6 inline-flex h-12 items-center rounded-full bg-[#1F1C18] px-8 text-sm font-semibold text-white hover:bg-[#944F29]"
+            className="mt-6 inline-flex h-12 items-center rounded-full bg-[#333333] px-8 text-sm font-semibold text-white hover:bg-[#6B1622]"
           >
             Start Shopping
           </Link>
@@ -59,11 +59,11 @@ export const CartPage: React.FC = () => {
               return (
                 <li
                   key={`${item.productId}-${item.variantId}`}
-                  className="flex gap-4 rounded-2xl border border-[#EAE5DC] bg-white p-4 sm:gap-5 sm:p-5"
+                  className="flex gap-4 rounded-2xl border border-[#E5DED4] bg-white p-4 sm:gap-5 sm:p-5"
                 >
                   <Link
                     to={`/product/${product.slug}`}
-                    className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F6F3EE] sm:h-28 sm:w-28"
+                    className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F8F5F0] sm:h-28 sm:w-28"
                   >
                     <OptimizedPicture
                       base={product.imageBases[0]}
@@ -79,11 +79,11 @@ export const CartPage: React.FC = () => {
                       <div>
                         <Link
                           to={`/product/${product.slug}`}
-                          className="text-base font-semibold text-[#1F1C18] hover:text-[#944F29]"
+                          className="text-base font-semibold text-[#333333] hover:text-[#6B1622]"
                         >
                           {product.name}
                         </Link>
-                        <p className="mt-0.5 text-xs text-[#787065]">
+                        <p className="mt-0.5 text-xs text-[#78716A]">
                           {product.material} · {variant.label}
                         </p>
                       </div>
@@ -91,20 +91,20 @@ export const CartPage: React.FC = () => {
                         type="button"
                         onClick={() => removeFromCart(item.productId, item.variantId)}
                         aria-label={`Remove ${product.name}`}
-                        className="cursor-pointer rounded p-1.5 text-[#787065] hover:text-[#b42318]"
+                        className="cursor-pointer rounded p-1.5 text-[#78716A] hover:text-[#b42318]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                     <div className="mt-auto flex items-center justify-between pt-4">
-                      <div className="inline-flex items-center rounded-full border border-[#E4DFD6] bg-[#FAF9F6]">
+                      <div className="inline-flex items-center rounded-full border border-[#E5DED4] bg-[#F8F5F0]">
                         <button
                           type="button"
                           onClick={() =>
                             updateQuantity(item.productId, item.variantId, item.quantity - 1)
                           }
                           aria-label="Decrease quantity"
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-[#EAE5DC]"
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-[#E5DED4]"
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -117,12 +117,12 @@ export const CartPage: React.FC = () => {
                             updateQuantity(item.productId, item.variantId, item.quantity + 1)
                           }
                           aria-label="Increase quantity"
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-[#EAE5DC]"
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-[#E5DED4]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <span className="text-base font-bold text-[#1F1C18]">
+                      <span className="text-base font-bold text-[#333333]">
                         {formatINR(variant.price * item.quantity)}
                       </span>
                     </div>
@@ -132,10 +132,10 @@ export const CartPage: React.FC = () => {
             })}
           </ul>
 
-          <aside className="h-fit rounded-3xl border border-[#EAE5DC] bg-white p-6 lg:col-span-4">
-            <h2 className="font-display text-xl font-medium text-[#1F1C18]">Order Summary</h2>
+          <aside className="h-fit rounded-3xl border border-[#E5DED4] bg-white p-6 lg:col-span-4">
+            <h2 className="font-display text-xl font-medium text-[#333333]">Order Summary</h2>
             <dl className="mt-5 space-y-2.5 text-sm">
-              <div className="flex justify-between text-[#5C554C]">
+              <div className="flex justify-between text-[#5F5A54]">
                 <dt>Subtotal</dt>
                 <dd>{formatINR(cartSubtotal)}</dd>
               </div>
@@ -145,11 +145,11 @@ export const CartPage: React.FC = () => {
                   <dd>−{formatINR(promoDiscount)}</dd>
                 </div>
               )}
-              <div className="flex justify-between text-[#5C554C]">
+              <div className="flex justify-between text-[#5F5A54]">
                 <dt>Local Delivery</dt>
                 <dd>{deliveryFee === 0 ? <span className="font-semibold text-[#2F5D4A]">Free</span> : formatINR(deliveryFee)}</dd>
               </div>
-              <div className="flex justify-between border-t border-[#EAE5DC] pt-3 text-base font-bold text-[#1F1C18]">
+              <div className="flex justify-between border-t border-[#E5DED4] pt-3 text-base font-bold text-[#333333]">
                 <dt>Total (incl. GST)</dt>
                 <dd>{formatINR(total)}</dd>
               </div>
@@ -157,11 +157,11 @@ export const CartPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/checkout')}
-              className="mt-6 flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-[#587A5F] text-sm font-semibold text-white hover:bg-[#45624B]"
+              className="mt-6 flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-[#8B1E2D] text-sm font-semibold text-white hover:bg-[#6B1622]"
             >
               Proceed to Checkout
             </button>
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#787065]">
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#78716A]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#2F5D4A]" aria-hidden="true" />
               UPI, Cards, Net Banking &amp; Cash on Delivery
             </p>

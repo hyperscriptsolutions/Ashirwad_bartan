@@ -4,23 +4,20 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Clean Reference-Inspired Canvas + Botanical Sage + Warm Kitchen Metals */
-  --color-alabaster: #F9FAF8;
-  --color-linen: #F1F4F1;
-  --color-stone-warm: #E6EBE6;
-  --color-border-soft: #E3E7E3;
-  --color-ink: #17201C;
-  --color-ink-muted: #56615B;
-  --color-ink-subtle: #707C75;
-  --color-sage: #587A5F;
-  --color-sage-dark: #45624B;
-  --color-sage-soft: #ECF2ED;
-  --color-copper: #B86B3E;
-  --color-copper-dark: #944F29;
-  --color-copper-soft: #F6ECE4;
-  --color-brass: #D99B38;
-  --color-brass-soft: #FDF5E6;
-  --color-forest: #2F5D4A;
+  /* Official Brand Palette: Burgundy Red, Ivory White & Charcoal Grey */
+  --color-alabaster: #F8F5F0;
+  --color-linen: #F2ECE3;
+  --color-stone-warm: #E5DED4;
+  --color-border-soft: #E5DED4;
+  --color-ink: #333333;
+  --color-ink-muted: #5F5A54;
+  --color-ink-subtle: #78716A;
+  --color-burgundy: #8B1E2D;
+  --color-burgundy-dark: #6B1622;
+  --color-burgundy-deep: #521019;
+  --color-burgundy-soft: #F6EAEC;
+  --color-gold: #C89B4B;
+  --color-gold-soft: #FBF4E6;
 }
 
 @layer base {
@@ -39,7 +36,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-copper);
+    outline: 2px solid var(--color-burgundy);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -49,7 +46,7 @@
   }
 }
 
-/* Native dialog scroll containment (per Modern Web Guidance) */
+/* Native dialog scroll containment */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -57,30 +54,8 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgb(31 28 24 / 0.45);
+  background-color: rgb(28 24 24 / 0.48);
   backdrop-filter: blur(4px);
-}
-
-/* Top-layer popover animation using @starting-style and allow-discrete */
-.popover-panel {
-  transition:
-    opacity 0.2s ease-out,
-    translate 0.2s ease-out,
-    display 0.2s ease-out,
-    overlay 0.2s ease-out;
-  transition-behavior: allow-discrete;
-  opacity: 0;
-  translate: 0 6px;
-}
-
-.popover-panel:is(:popover-open, .\:popover-open) {
-  opacity: 1;
-  translate: 0 0;
-
-  @starting-style {
-    opacity: 0;
-    translate: 0 6px;
-  }
 }
 
 /* Pure compositor-only dialog fade/scale */
@@ -109,7 +84,7 @@ dialog.lightbox-dialog[open] {
 @keyframes soft-rise {
   from {
     opacity: 0.01;
-    translate: 0 22px;
+    translate: 0 20px;
   }
   to {
     opacity: 1;
@@ -127,7 +102,6 @@ dialog.lightbox-dialog[open] {
   }
 }
 
-/* Fallback class driven by IntersectionObserver when view() is unavailable */
 .reveal-fallback {
   opacity: 0;
   translate: 0 18px;
@@ -155,7 +129,6 @@ dialog.lightbox-dialog[open] {
   }
 }
 
-/* Immediate above-the-fold hero subtle entrance */
 .hero-enter {
   animation: soft-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -168,7 +141,7 @@ dialog.lightbox-dialog[open] {
   animation-delay: 160ms;
 }
 
-/* Performance: defer layout/paint for off-screen heavy sections */
+/* Performance: defer layout/paint for off-screen sections */
 .below-fold-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
@@ -192,7 +165,6 @@ dialog.lightbox-dialog[open] {
   display: none;
 }
 
-/* Visually hidden helper for live announcer */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -205,7 +177,6 @@ dialog.lightbox-dialog[open] {
   white-space: nowrap !important;
 }
 
-/* Hide scrollbars cleanly on horizontal chip scrollers */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -228,7 +199,7 @@ dialog.lightbox-dialog[open] {
   }
 }
 
-/* Subtle mega menu hover bridge */
+/* Hover bridge for dropdown menus */
 .mega-panel-bridge::before {
   content: "";
   position: absolute;
@@ -237,38 +208,23 @@ dialog.lightbox-dialog[open] {
   block-size: 16px;
 }
 
-/* ==========================================================================
-   GPU-Accelerated Side Auto-Scrolling Marquees & Subtle Ken Burns Hero
-   ========================================================================== */
+/* GPU-Accelerated Side Auto-Scrolling Marquees & Subtle Ken Burns */
 @keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes marquee-scroll-reverse {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
 }
 
 @keyframes hero-drift {
-  from {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.06) translate3d(-1%, 0, 0);
-  }
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.045) translate3d(-0.6%, 0, 0); }
 }
 
 .marquee-viewport {
-  /* Soft left & right fade masks */
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
@@ -278,43 +234,28 @@ dialog.lightbox-dialog[open] {
     animation: marquee-scroll var(--marquee-duration, 32s) linear infinite;
     will-change: transform;
   }
-
   .marquee-track.marquee-reverse {
     animation-name: marquee-scroll-reverse;
   }
-
   .marquee-root:hover .marquee-track,
   .marquee-root:focus-within .marquee-track,
   .marquee-root.is-paused .marquee-track {
     animation-play-state: paused;
   }
-
   .hero-kenburns {
     animation: hero-drift 18s ease-in-out infinite alternate;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-  /* Hide duplicate loop clone when static so horizontal manual scroll stays clean */
-  .marquee-clone {
-    display: none;
-  }
-  .marquee-viewport {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .marquee-toggle {
-    display: none;
-  }
-  .hero-kenburns {
-    animation: none;
-  }
+  .marquee-track { animation: none; }
+  .marquee-clone { display: none; }
+  .marquee-viewport { -webkit-mask-image: none; mask-image: none; }
+  .marquee-toggle { display: none; }
+  .hero-kenburns { animation: none; }
 }
 
-/* Tactile shine sweep on copper primary hover CTAs */
+/* Tactile shine sweep on burgundy CTAs */
 .btn-shimmer {
   position: relative;
   overflow: hidden;
@@ -327,19 +268,12 @@ dialog.lightbox-dialog[open] {
     inset-block: 0;
     inline-size: 40%;
     left: -60%;
-    background: linear-gradient(
-      110deg,
-      transparent 0%,
-      rgb(255 255 255 / 0.22) 50%,
-      transparent 100%
-    );
+    background: linear-gradient(110deg, transparent 0%, rgb(255 255 255 / 0.22) 50%, transparent 100%);
     transform: skewX(-18deg);
     transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
-
   .btn-shimmer:hover::after {
     left: 130%;
   }
 }
-

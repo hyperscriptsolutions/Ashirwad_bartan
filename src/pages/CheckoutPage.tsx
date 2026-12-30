@@ -127,13 +127,13 @@ export const CheckoutPage: React.FC = () => {
   if (lineItems.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
-        <h1 className="font-display text-3xl text-[#1F1C18]">Your cart is empty</h1>
-        <p className="mt-3 text-sm text-[#5C554C]">
+        <h1 className="font-display text-3xl text-[#333333]">Your cart is empty</h1>
+        <p className="mt-3 text-sm text-[#5F5A54]">
           Add your favourite cookware items before proceeding to checkout.
         </p>
         <Link
           to="/shop"
-          className="mt-6 inline-flex h-11 items-center rounded-full bg-[#1F1C18] px-7 text-sm font-semibold text-white"
+          className="mt-6 inline-flex h-11 items-center rounded-full bg-[#333333] px-7 text-sm font-semibold text-white"
         >
           Browse Kitchenware
         </Link>
@@ -143,12 +143,12 @@ export const CheckoutPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#EAE5DC] pb-5">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DED4] pb-5">
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#944F29] uppercase">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#6B1622] uppercase">
             Step 2 of 2 · Fast Checkout
           </p>
-          <h1 className="mt-1 font-display text-3xl font-medium text-[#1F1C18] sm:text-4xl">
+          <h1 className="mt-1 font-display text-3xl font-medium text-[#333333] sm:text-4xl">
             Complete Your Order
           </h1>
         </div>
@@ -162,8 +162,8 @@ export const CheckoutPage: React.FC = () => {
         {/* Left: Customer, Fulfillment & Payment */}
         <div className="space-y-6 lg:col-span-7">
           {/* 1. Fulfillment Selector */}
-          <section className="rounded-3xl border border-[#EAE5DC] bg-white p-5 sm:p-7">
-            <h2 className="font-display text-xl font-medium text-[#1F1C18]">
+          <section className="rounded-3xl border border-[#E5DED4] bg-white p-5 sm:p-7">
+            <h2 className="font-display text-xl font-medium text-[#333333]">
               1. Delivery Option
             </h2>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -173,16 +173,16 @@ export const CheckoutPage: React.FC = () => {
                 aria-pressed={deliveryMethod === 'delivery'}
                 className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-left transition-all ${
                   deliveryMethod === 'delivery'
-                    ? 'border-[#B86B3E] bg-[#F6ECE4]/60 ring-1 ring-[#B86B3E]'
-                    : 'border-[#E4DFD6] hover:border-[#B86B3E]/50'
+                    ? 'border-[#8B1E2D] bg-[#F6EAEC]/60 ring-1 ring-[#8B1E2D]'
+                    : 'border-[#E5DED4] hover:border-[#8B1E2D]/50'
                 }`}
               >
-                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[#944F29]" aria-hidden="true" />
+                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[#6B1622]" aria-hidden="true" />
                 <div>
-                  <span className="block text-sm font-semibold text-[#1F1C18]">
+                  <span className="block text-sm font-semibold text-[#333333]">
                     Express Local Delivery
                   </span>
-                  <span className="mt-0.5 block text-xs text-[#5C554C]">
+                  <span className="mt-0.5 block text-xs text-[#5F5A54]">
                     {BUSINESS_CONFIG.expressPromise}
                   </span>
                 </div>
@@ -194,16 +194,16 @@ export const CheckoutPage: React.FC = () => {
                 aria-pressed={deliveryMethod === 'pickup'}
                 className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-left transition-all ${
                   deliveryMethod === 'pickup'
-                    ? 'border-[#B86B3E] bg-[#F6ECE4]/60 ring-1 ring-[#B86B3E]'
-                    : 'border-[#E4DFD6] hover:border-[#B86B3E]/50'
+                    ? 'border-[#8B1E2D] bg-[#F6EAEC]/60 ring-1 ring-[#8B1E2D]'
+                    : 'border-[#E5DED4] hover:border-[#8B1E2D]/50'
                 }`}
               >
-                <Store className="mt-0.5 h-5 w-5 shrink-0 text-[#944F29]" aria-hidden="true" />
+                <Store className="mt-0.5 h-5 w-5 shrink-0 text-[#6B1622]" aria-hidden="true" />
                 <div>
-                  <span className="block text-sm font-semibold text-[#1F1C18]">
+                  <span className="block text-sm font-semibold text-[#333333]">
                     Free Showroom Pickup
                   </span>
-                  <span className="mt-0.5 block text-xs text-[#5C554C]">
+                  <span className="mt-0.5 block text-xs text-[#5F5A54]">
                     Ready in 2 hrs · Always Free
                   </span>
                 </div>
@@ -212,14 +212,14 @@ export const CheckoutPage: React.FC = () => {
           </section>
 
           {/* 2. Contact & Address (Modern Web Guidance Autofill + :user-invalid) */}
-          <section className="rounded-3xl border border-[#EAE5DC] bg-white p-5 sm:p-7">
-            <h2 className="font-display text-xl font-medium text-[#1F1C18]">
+          <section className="rounded-3xl border border-[#E5DED4] bg-white p-5 sm:p-7">
+            <h2 className="font-display text-xl font-medium text-[#333333]">
               2. Contact {deliveryMethod === 'delivery' ? '& Delivery Address' : 'Details'}
             </h2>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label htmlFor="fullname" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                <label htmlFor="fullname" className="mb-1 block text-xs font-semibold text-[#333333]">
                   Full Name *
                 </label>
                 <input
@@ -232,7 +232,7 @@ export const CheckoutPage: React.FC = () => {
                   value={fullname}
                   onChange={(e) => setFullname(e.target.value)}
                   placeholder="Enter your full name"
-                  className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#FAF9F6] px-3.5 text-sm text-[#1F1C18] focus:border-[#B86B3E] focus:outline-none"
+                  className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#F8F5F0] px-3.5 text-sm text-[#333333] focus:border-[#8B1E2D] focus:outline-none"
                 />
                 <span className="field-error mt-1 items-center gap-1 text-xs text-[#b42318]">
                   <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" /> Please enter your full name.
@@ -240,10 +240,10 @@ export const CheckoutPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="phone" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                <label htmlFor="phone" className="mb-1 block text-xs font-semibold text-[#333333]">
                   Mobile Number (WhatsApp updates) *
                 </label>
-                <span id="phone-hint" className="mb-1 block text-[11px] text-[#787065]">
+                <span id="phone-hint" className="mb-1 block text-[11px] text-[#78716A]">
                   Format: 10-digit Indian mobile number
                 </span>
                 <input
@@ -259,7 +259,7 @@ export const CheckoutPage: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="9253888999"
-                  className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#FAF9F6] px-3.5 text-sm text-[#1F1C18] focus:border-[#B86B3E] focus:outline-none"
+                  className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#F8F5F0] px-3.5 text-sm text-[#333333] focus:border-[#8B1E2D] focus:outline-none"
                 />
                 <span className="field-error mt-1 items-center gap-1 text-xs text-[#b42318]">
                   <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" /> Enter a valid 10-digit mobile number.
@@ -267,10 +267,10 @@ export const CheckoutPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                <label htmlFor="email" className="mb-1 block text-xs font-semibold text-[#333333]">
                   Email for Invoice *
                 </label>
-                <span id="email-hint" className="mb-1 block text-[11px] text-[#787065]">
+                <span id="email-hint" className="mb-1 block text-[11px] text-[#78716A]">
                   Format: you@example.com
                 </span>
                 <input
@@ -284,7 +284,7 @@ export const CheckoutPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#FAF9F6] px-3.5 text-sm text-[#1F1C18] focus:border-[#B86B3E] focus:outline-none"
+                  className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#F8F5F0] px-3.5 text-sm text-[#333333] focus:border-[#8B1E2D] focus:outline-none"
                 />
                 <span className="field-error mt-1 items-center gap-1 text-xs text-[#b42318]">
                   <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" /> Enter a valid email address.
@@ -294,7 +294,7 @@ export const CheckoutPage: React.FC = () => {
               {deliveryMethod === 'delivery' && (
                 <>
                   <div className="sm:col-span-2">
-                    <label htmlFor="address" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                    <label htmlFor="address" className="mb-1 block text-xs font-semibold text-[#333333]">
                       Complete Street Address &amp; Landmark *
                     </label>
                     <textarea
@@ -306,7 +306,7 @@ export const CheckoutPage: React.FC = () => {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="House / Flat No., Street, Colony, Nearby Landmark"
-                      className="checkout-input w-full rounded-xl border border-[#D6CEC2] bg-[#FAF9F6] p-3.5 text-sm text-[#1F1C18] focus:border-[#B86B3E] focus:outline-none"
+                      className="checkout-input w-full rounded-xl border border-[#D6CEC2] bg-[#F8F5F0] p-3.5 text-sm text-[#333333] focus:border-[#8B1E2D] focus:outline-none"
                     />
                     <span className="field-error mt-1 items-center gap-1 text-xs text-[#b42318]">
                       <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" /> Please enter your delivery address.
@@ -314,7 +314,7 @@ export const CheckoutPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="city" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                    <label htmlFor="city" className="mb-1 block text-xs font-semibold text-[#333333]">
                       City / Town *
                     </label>
                     <input
@@ -327,12 +327,12 @@ export const CheckoutPage: React.FC = () => {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Enter your city"
-                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#FAF9F6] px-3.5 text-sm text-[#1F1C18] focus:border-[#B86B3E] focus:outline-none"
+                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#F8F5F0] px-3.5 text-sm text-[#333333] focus:border-[#8B1E2D] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="pincode" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                    <label htmlFor="pincode" className="mb-1 block text-xs font-semibold text-[#333333]">
                       PIN Code *
                     </label>
                     <input
@@ -348,7 +348,7 @@ export const CheckoutPage: React.FC = () => {
                       value={pincode}
                       onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
                       placeholder="6-digit PIN"
-                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#FAF9F6] px-3.5 text-sm text-[#1F1C18] focus:border-[#B86B3E] focus:outline-none"
+                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-[#F8F5F0] px-3.5 text-sm text-[#333333] focus:border-[#8B1E2D] focus:outline-none"
                     />
                     <span className="field-error mt-1 items-center gap-1 text-xs text-[#b42318]">
                       <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" /> Enter a valid 6-digit PIN code.
@@ -360,11 +360,11 @@ export const CheckoutPage: React.FC = () => {
           </section>
 
           {/* 3. Payment Methods (UPI, Cards, Net Banking, COD) */}
-          <section className="rounded-3xl border border-[#EAE5DC] bg-white p-5 sm:p-7">
-            <h2 className="font-display text-xl font-medium text-[#1F1C18]">
+          <section className="rounded-3xl border border-[#E5DED4] bg-white p-5 sm:p-7">
+            <h2 className="font-display text-xl font-medium text-[#333333]">
               3. Payment Method
             </h2>
-            <p className="mt-1 text-xs text-[#787065]">
+            <p className="mt-1 text-xs text-[#78716A]">
               Popular Indian payment methods supported. No real charges are made in this preview build.
             </p>
 
@@ -391,16 +391,16 @@ export const CheckoutPage: React.FC = () => {
                     aria-pressed={active}
                     className={`flex cursor-pointer flex-col items-start rounded-2xl border p-3.5 text-left transition-all ${
                       active
-                        ? 'border-[#1F1C18] bg-[#1F1C18] text-white'
-                        : 'border-[#E4DFD6] bg-[#FAF9F6] text-[#1F1C18] hover:border-[#B86B3E]'
+                        ? 'border-[#333333] bg-[#333333] text-white'
+                        : 'border-[#E5DED4] bg-[#F8F5F0] text-[#333333] hover:border-[#8B1E2D]'
                     }`}
                   >
                     <Icon
-                      className={`h-4 w-4 ${active ? 'text-[#E6C27E]' : 'text-[#944F29]'}`}
+                      className={`h-4 w-4 ${active ? 'text-[#E6C27E]' : 'text-[#6B1622]'}`}
                       aria-hidden="true"
                     />
                     <span className="mt-2 text-xs font-semibold">{label}</span>
-                    <span className={`text-[10px] ${active ? 'text-white/75' : 'text-[#787065]'}`}>
+                    <span className={`text-[10px] ${active ? 'text-white/75' : 'text-[#78716A]'}`}>
                       {sub}
                     </span>
                   </button>
@@ -409,7 +409,7 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             {/* Method-specific details */}
-            <div className="mt-5 rounded-2xl border border-[#EAE5DC] bg-[#FAF9F6] p-4 sm:p-5">
+            <div className="mt-5 rounded-2xl border border-[#E5DED4] bg-[#F8F5F0] p-4 sm:p-5">
               {paymentMethod === 'upi' && (
                 <div className="space-y-4">
                   <div className="flex flex-wrap gap-2">
@@ -420,8 +420,8 @@ export const CheckoutPage: React.FC = () => {
                         onClick={() => setSelectedUpiApp(app)}
                         className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                           selectedUpiApp === app
-                            ? 'border-[#B86B3E] bg-[#B86B3E] text-white'
-                            : 'border-[#E4DFD6] bg-white text-[#1F1C18]'
+                            ? 'border-[#8B1E2D] bg-[#8B1E2D] text-white'
+                            : 'border-[#E5DED4] bg-white text-[#333333]'
                         }`}
                       >
                         {app}
@@ -429,10 +429,10 @@ export const CheckoutPage: React.FC = () => {
                     ))}
                   </div>
                   <div>
-                    <label htmlFor="upi-id" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                    <label htmlFor="upi-id" className="mb-1 block text-xs font-semibold text-[#333333]">
                       Enter UPI ID (Optional if paying via app)
                     </label>
-                    <span id="upi-hint" className="mb-1 block text-[11px] text-[#787065]">
+                    <span id="upi-hint" className="mb-1 block text-[11px] text-[#78716A]">
                       Format: yourname@okicici / number@ybl
                     </span>
                     <input
@@ -442,7 +442,7 @@ export const CheckoutPage: React.FC = () => {
                       value={upiId}
                       onChange={(e) => setUpiId(e.target.value)}
                       placeholder="yourname@okaxis"
-                      className="h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#B86B3E] focus:outline-none"
+                      className="h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#8B1E2D] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -451,7 +451,7 @@ export const CheckoutPage: React.FC = () => {
               {paymentMethod === 'card' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label htmlFor="cc-number" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                    <label htmlFor="cc-number" className="mb-1 block text-xs font-semibold text-[#333333]">
                       Card Number *
                     </label>
                     <input
@@ -466,11 +466,11 @@ export const CheckoutPage: React.FC = () => {
                       value={ccNumber}
                       onChange={(e) => setCcNumber(e.target.value)}
                       placeholder="4111 1111 1111 1111"
-                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#B86B3E] focus:outline-none"
+                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#8B1E2D] focus:outline-none"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="cc-name" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                    <label htmlFor="cc-name" className="mb-1 block text-xs font-semibold text-[#333333]">
                       Name on Card *
                     </label>
                     <input
@@ -482,14 +482,14 @@ export const CheckoutPage: React.FC = () => {
                       value={ccName}
                       onChange={(e) => setCcName(e.target.value)}
                       placeholder="Exact name printed on card"
-                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#B86B3E] focus:outline-none"
+                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#8B1E2D] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cc-exp" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                    <label htmlFor="cc-exp" className="mb-1 block text-xs font-semibold text-[#333333]">
                       Expiry Date *
                     </label>
-                    <span id="exp-hint" className="mb-1 block text-[11px] text-[#787065]">
+                    <span id="exp-hint" className="mb-1 block text-[11px] text-[#78716A]">
                       Format: MM/YY
                     </span>
                     <input
@@ -503,14 +503,14 @@ export const CheckoutPage: React.FC = () => {
                       value={ccExp}
                       onChange={(e) => setCcExp(e.target.value)}
                       placeholder="09/29"
-                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#B86B3E] focus:outline-none"
+                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#8B1E2D] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="cc-csc" className="mb-1 block text-xs font-semibold text-[#1F1C18]">
+                    <label htmlFor="cc-csc" className="mb-1 block text-xs font-semibold text-[#333333]">
                       CVV / Security Code *
                     </label>
-                    <span id="csc-hint" className="mb-1 block text-[11px] text-[#787065]">
+                    <span id="csc-hint" className="mb-1 block text-[11px] text-[#78716A]">
                       3 or 4 digits on card
                     </span>
                     {/* Per Modern Web Guidance: keep CVV visible (type="text" + inputmode="numeric") */}
@@ -528,7 +528,7 @@ export const CheckoutPage: React.FC = () => {
                       value={ccCsc}
                       onChange={(e) => setCcCsc(e.target.value.replace(/\D/g, ''))}
                       placeholder="123"
-                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#B86B3E] focus:outline-none"
+                      className="checkout-input h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3.5 text-sm focus:border-[#8B1E2D] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -536,7 +536,7 @@ export const CheckoutPage: React.FC = () => {
 
               {paymentMethod === 'netbanking' && (
                 <div>
-                  <label htmlFor="bank-select" className="mb-2 block text-xs font-semibold text-[#1F1C18]">
+                  <label htmlFor="bank-select" className="mb-2 block text-xs font-semibold text-[#333333]">
                     Select Your Bank
                   </label>
                   <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -547,8 +547,8 @@ export const CheckoutPage: React.FC = () => {
                         onClick={() => setSelectedBank(bank)}
                         className={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
                           selectedBank === bank
-                            ? 'border-[#B86B3E] bg-[#F6ECE4] font-semibold text-[#944F29]'
-                            : 'border-[#E4DFD6] bg-white text-[#1F1C18]'
+                            ? 'border-[#8B1E2D] bg-[#F6EAEC] font-semibold text-[#6B1622]'
+                            : 'border-[#E5DED4] bg-white text-[#333333]'
                         }`}
                       >
                         {bank}
@@ -559,7 +559,7 @@ export const CheckoutPage: React.FC = () => {
                     id="bank-select"
                     value={selectedBank}
                     onChange={(e) => setSelectedBank(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3 text-sm focus:border-[#B86B3E] focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-[#D6CEC2] bg-white px-3 text-sm focus:border-[#8B1E2D] focus:outline-none"
                   >
                     {[...POPULAR_BANKS, 'Bank of Baroda', 'Canara Bank', 'IndusInd Bank', 'Yes Bank'].map(
                       (bank) => (
@@ -573,7 +573,7 @@ export const CheckoutPage: React.FC = () => {
               )}
 
               {paymentMethod === 'cod' && (
-                <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#5C554C]">
+                <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#5F5A54]">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F5D4A]" aria-hidden="true" />
                   <span>
                     {deliveryMethod === 'pickup'
@@ -588,12 +588,12 @@ export const CheckoutPage: React.FC = () => {
 
         {/* Right: Sticky Order Summary */}
         <aside className="lg:col-span-5">
-          <div className="sticky top-24 rounded-3xl border border-[#EAE5DC] bg-white p-5 sm:p-7">
-            <h2 className="font-display text-xl font-medium text-[#1F1C18]">Order Summary</h2>
-            <ul className="mt-5 divide-y divide-[#F3F0EA]">
+          <div className="sticky top-24 rounded-3xl border border-[#E5DED4] bg-white p-5 sm:p-7">
+            <h2 className="font-display text-xl font-medium text-[#333333]">Order Summary</h2>
+            <ul className="mt-5 divide-y divide-[#F1EBE2]">
               {lineItems.map((item) => (
                 <li key={`${item.name}-${item.variantLabel}`} className="flex gap-3 py-3">
-                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#F6F3EE]">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#F8F5F0]">
                     <OptimizedPicture
                       base={item.imageBase}
                       alt={item.imageAlt}
@@ -604,20 +604,20 @@ export const CheckoutPage: React.FC = () => {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-[#1F1C18]">{item.name}</p>
-                    <p className="text-xs text-[#787065]">
+                    <p className="truncate text-sm font-semibold text-[#333333]">{item.name}</p>
+                    <p className="text-xs text-[#78716A]">
                       {item.variantLabel} × {item.quantity}
                     </p>
                   </div>
-                  <span className="text-sm font-semibold text-[#1F1C18]">
+                  <span className="text-sm font-semibold text-[#333333]">
                     {formatINR(item.price * item.quantity)}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <dl className="mt-4 space-y-2 border-t border-[#EAE5DC] pt-4 text-sm">
-              <div className="flex justify-between text-[#5C554C]">
+            <dl className="mt-4 space-y-2 border-t border-[#E5DED4] pt-4 text-sm">
+              <div className="flex justify-between text-[#5F5A54]">
                 <dt>Subtotal</dt>
                 <dd>{formatINR(cartSubtotal)}</dd>
               </div>
@@ -627,11 +627,11 @@ export const CheckoutPage: React.FC = () => {
                   <dd>−{formatINR(promoDiscount)}</dd>
                 </div>
               )}
-              <div className="flex justify-between text-[#5C554C]">
+              <div className="flex justify-between text-[#5F5A54]">
                 <dt>{deliveryMethod === 'pickup' ? 'Showroom Pickup' : 'Local Delivery'}</dt>
                 <dd>{deliveryFee === 0 ? <span className="font-semibold text-[#2F5D4A]">Free</span> : formatINR(deliveryFee)}</dd>
               </div>
-              <div className="flex justify-between border-t border-[#EAE5DC] pt-3 text-lg font-bold text-[#1F1C18]">
+              <div className="flex justify-between border-t border-[#E5DED4] pt-3 text-lg font-bold text-[#333333]">
                 <dt>Total Payable</dt>
                 <dd>{formatINR(total)}</dd>
               </div>
@@ -640,16 +640,16 @@ export const CheckoutPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#587A5F] text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#45624B] disabled:opacity-60"
+              className="mt-6 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#8B1E2D] text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#6B1622] disabled:opacity-60"
             >
               <Lock className="h-4 w-4" aria-hidden="true" />
               {submitting ? 'Confirming Order...' : `Place Order · ${formatINR(total)}`}
             </button>
 
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#787065]">
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#78716A]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#2F5D4A]" aria-hidden="true" />
               GST invoice included ·{' '}
-              <Link to="/returns-policy" className="underline hover:text-[#944F29]">
+              <Link to="/returns-policy" className="underline hover:text-[#6B1622]">
                 Open-box video return policy
               </Link>
             </p>

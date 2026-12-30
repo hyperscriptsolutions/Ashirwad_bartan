@@ -146,7 +146,7 @@ export const ShopPage: React.FC = () => {
     <div className="space-y-7">
       {/* Category quick nav */}
       <div>
-        <h2 className="font-sans text-xs font-semibold tracking-[0.14em] text-[#787065] uppercase">
+        <h2 className="font-sans text-xs font-semibold tracking-[0.14em] text-[#78716A] uppercase">
           Categories
         </h2>
         <ul className="mt-3 space-y-1.5 text-sm">
@@ -155,7 +155,7 @@ export const ShopPage: React.FC = () => {
               to="/shop"
               onClick={() => setMobileFiltersOpen(false)}
               className={`block rounded-lg px-2.5 py-1.5 transition-colors ${
-                !slug ? 'bg-[#F6ECE4] font-semibold text-[#944F29]' : 'text-[#5C554C] hover:bg-[#F3F0EA]'
+                !slug ? 'bg-[#F6EAEC] font-semibold text-[#6B1622]' : 'text-[#5F5A54] hover:bg-[#F1EBE2]'
               }`}
             >
               All Kitchenware
@@ -168,8 +168,8 @@ export const ShopPage: React.FC = () => {
                 onClick={() => setMobileFiltersOpen(false)}
                 className={`block rounded-lg px-2.5 py-1.5 transition-colors ${
                   slug === c.slug
-                    ? 'bg-[#F6ECE4] font-semibold text-[#944F29]'
-                    : 'text-[#5C554C] hover:bg-[#F3F0EA]'
+                    ? 'bg-[#F6EAEC] font-semibold text-[#6B1622]'
+                    : 'text-[#5F5A54] hover:bg-[#F1EBE2]'
                 }`}
               >
                 {c.shortName}
@@ -180,18 +180,18 @@ export const ShopPage: React.FC = () => {
       </div>
 
       {/* Material Filter */}
-      <fieldset className="border-t border-[#EAE5DC] pt-5">
-        <legend className="font-sans text-xs font-semibold tracking-[0.14em] text-[#787065] uppercase">
+      <fieldset className="border-t border-[#E5DED4] pt-5">
+        <legend className="font-sans text-xs font-semibold tracking-[0.14em] text-[#78716A] uppercase">
           Material
         </legend>
         <div className="mt-3 space-y-2">
           {MATERIALS.map((mat) => (
-            <label key={mat} className="flex cursor-pointer items-center gap-2.5 text-sm text-[#1F1C18]">
+            <label key={mat} className="flex cursor-pointer items-center gap-2.5 text-sm text-[#333333]">
               <input
                 type="checkbox"
                 checked={selectedMaterials.includes(mat)}
                 onChange={() => toggleItem(selectedMaterials, mat, setSelectedMaterials)}
-                className="h-4 w-4 rounded border-[#C6BEB2] accent-[#B86B3E]"
+                className="h-4 w-4 rounded border-[#C6BEB2] accent-[#8B1E2D]"
               />
               <span>{mat}</span>
             </label>
@@ -200,18 +200,18 @@ export const ShopPage: React.FC = () => {
       </fieldset>
 
       {/* Brand Filter */}
-      <fieldset className="border-t border-[#EAE5DC] pt-5">
-        <legend className="font-sans text-xs font-semibold tracking-[0.14em] text-[#787065] uppercase">
+      <fieldset className="border-t border-[#E5DED4] pt-5">
+        <legend className="font-sans text-xs font-semibold tracking-[0.14em] text-[#78716A] uppercase">
           Brand
         </legend>
         <div className="mt-3 space-y-2">
           {BRANDS.map((brand) => (
-            <label key={brand} className="flex cursor-pointer items-center gap-2.5 text-sm text-[#1F1C18]">
+            <label key={brand} className="flex cursor-pointer items-center gap-2.5 text-sm text-[#333333]">
               <input
                 type="checkbox"
                 checked={selectedBrands.includes(brand)}
                 onChange={() => toggleItem(selectedBrands, brand, setSelectedBrands)}
-                className="h-4 w-4 rounded border-[#C6BEB2] accent-[#B86B3E]"
+                className="h-4 w-4 rounded border-[#C6BEB2] accent-[#8B1E2D]"
               />
               <span>{brand}</span>
             </label>
@@ -220,19 +220,19 @@ export const ShopPage: React.FC = () => {
       </fieldset>
 
       {/* Price Filter */}
-      <fieldset className="border-t border-[#EAE5DC] pt-5">
-        <legend className="font-sans text-xs font-semibold tracking-[0.14em] text-[#787065] uppercase">
+      <fieldset className="border-t border-[#E5DED4] pt-5">
+        <legend className="font-sans text-xs font-semibold tracking-[0.14em] text-[#78716A] uppercase">
           Price Range
         </legend>
         <div className="mt-3 space-y-2">
           {PRICE_RANGES.map((range) => (
-            <label key={range.id} className="flex cursor-pointer items-center gap-2.5 text-sm text-[#1F1C18]">
+            <label key={range.id} className="flex cursor-pointer items-center gap-2.5 text-sm text-[#333333]">
               <input
                 type="radio"
                 name="price-range"
                 checked={priceRangeId === range.id}
                 onChange={() => setPriceRangeId(range.id)}
-                className="h-4 w-4 accent-[#B86B3E]"
+                className="h-4 w-4 accent-[#8B1E2D]"
               />
               <span>{range.label}</span>
             </label>
@@ -241,8 +241,8 @@ export const ShopPage: React.FC = () => {
       </fieldset>
 
       {/* Usage Filter */}
-      <fieldset className="border-t border-[#EAE5DC] pt-5">
-        <legend className="font-sans text-xs font-semibold tracking-[0.14em] text-[#787065] uppercase">
+      <fieldset className="border-t border-[#E5DED4] pt-5">
+        <legend className="font-sans text-xs font-semibold tracking-[0.14em] text-[#78716A] uppercase">
           Cooktop &amp; Usage
         </legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -256,8 +256,8 @@ export const ShopPage: React.FC = () => {
                 onClick={() => toggleItem(selectedUsages, tag, setSelectedUsages)}
                 className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-[#B86B3E] bg-[#B86B3E] text-white'
-                    : 'border-[#E4DFD6] bg-white text-[#5C554C] hover:border-[#B86B3E]'
+                    ? 'border-[#8B1E2D] bg-[#8B1E2D] text-white'
+                    : 'border-[#E5DED4] bg-white text-[#5F5A54] hover:border-[#8B1E2D]'
                 }`}
               >
                 {tag}
@@ -268,13 +268,13 @@ export const ShopPage: React.FC = () => {
       </fieldset>
 
       {/* In-stock */}
-      <div className="border-t border-[#EAE5DC] pt-5">
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-[#1F1C18]">
+      <div className="border-t border-[#E5DED4] pt-5">
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-[#333333]">
           <input
             type="checkbox"
             checked={inStockOnly}
             onChange={(e) => setInStockOnly(e.target.checked)}
-            className="h-4 w-4 rounded border-[#C6BEB2] accent-[#B86B3E]"
+            className="h-4 w-4 rounded border-[#C6BEB2] accent-[#8B1E2D]"
           />
           <span>In stock for fast dispatch</span>
         </label>
@@ -285,21 +285,21 @@ export const ShopPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-[#787065]">
-        <Link to="/" className="hover:text-[#1F1C18]">Home</Link>
+      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-[#78716A]">
+        <Link to="/" className="hover:text-[#333333]">Home</Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <Link to="/shop" className="hover:text-[#1F1C18]">Shop</Link>
+        <Link to="/shop" className="hover:text-[#333333]">Shop</Link>
         {activeCategory && (
           <>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="font-medium text-[#1F1C18]">{activeCategory.shortName}</span>
+            <span className="font-medium text-[#333333]">{activeCategory.shortName}</span>
           </>
         )}
       </nav>
 
       {/* Page Heading */}
-      <div className="border-b border-[#EAE5DC] pb-7">
-        <h1 className="font-display text-3xl font-medium tracking-tight text-[#1F1C18] sm:text-4xl">
+      <div className="border-b border-[#E5DED4] pb-7">
+        <h1 className="font-display text-3xl font-medium tracking-tight text-[#333333] sm:text-4xl">
           {activeCategory
             ? activeCategory.name
             : comboOnly
@@ -308,7 +308,7 @@ export const ShopPage: React.FC = () => {
                 ? 'Your Saved Wishlist'
                 : 'All Cookware & Kitchenware'}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5C554C] sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5F5A54] sm:text-base">
           {activeCategory?.description ||
             'Filter by material, trusted brand, budget, or cooktop compatibility to find heirloom essentials built for everyday Indian cooking.'}
         </p>
@@ -319,8 +319,8 @@ export const ShopPage: React.FC = () => {
             to="/shop"
             className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
               !slug && !comboOnly && !wishlistOnly
-                ? 'border-[#1F1C18] bg-[#1F1C18] text-white'
-                : 'border-[#E4DFD6] bg-white text-[#5C554C] hover:border-[#B86B3E]'
+                ? 'border-[#333333] bg-[#333333] text-white'
+                : 'border-[#E5DED4] bg-white text-[#5F5A54] hover:border-[#8B1E2D]'
             }`}
           >
             All
@@ -331,8 +331,8 @@ export const ShopPage: React.FC = () => {
               to={`/category/${c.slug}`}
               className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
                 slug === c.slug
-                  ? 'border-[#1F1C18] bg-[#1F1C18] text-white'
-                  : 'border-[#E4DFD6] bg-white text-[#5C554C] hover:border-[#B86B3E]'
+                  ? 'border-[#333333] bg-[#333333] text-white'
+                  : 'border-[#E5DED4] bg-white text-[#5F5A54] hover:border-[#8B1E2D]'
               }`}
             >
               {c.shortName}
@@ -345,17 +345,17 @@ export const ShopPage: React.FC = () => {
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
         {/* Desktop Sidebar Filters */}
         <aside aria-label="Filter products" className="hidden lg:block">
-          <div className="sticky top-24 rounded-2xl border border-[#EAE5DC] bg-white p-5">
+          <div className="sticky top-24 rounded-2xl border border-[#E5DED4] bg-white p-5">
             <div className="mb-4 flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F1C18]">
-                <SlidersHorizontal className="h-4 w-4 text-[#B86B3E]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#333333]">
+                <SlidersHorizontal className="h-4 w-4 text-[#8B1E2D]" aria-hidden="true" />
                 Filters
               </span>
               {activeFilterCount > 0 && (
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#944F29] hover:underline"
+                  className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#6B1622] hover:underline"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Clear ({activeFilterCount})
@@ -374,26 +374,26 @@ export const ShopPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[#E4DFD6] bg-white px-4 text-xs font-semibold text-[#1F1C18] lg:hidden"
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[#E5DED4] bg-white px-4 text-xs font-semibold text-[#333333] lg:hidden"
               >
-                <Filter className="h-3.5 w-3.5 text-[#B86B3E]" aria-hidden="true" />
+                <Filter className="h-3.5 w-3.5 text-[#8B1E2D]" aria-hidden="true" />
                 Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
               </button>
-              <p className="text-sm text-[#5C554C]">
-                Showing <strong className="text-[#1F1C18]">{filteredProducts.length}</strong>{' '}
+              <p className="text-sm text-[#5F5A54]">
+                Showing <strong className="text-[#333333]">{filteredProducts.length}</strong>{' '}
                 {filteredProducts.length === 1 ? 'product' : 'products'}
               </p>
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="sort-select" className="text-xs font-medium text-[#787065]">
+              <label htmlFor="sort-select" className="text-xs font-medium text-[#78716A]">
                 Sort by
               </label>
               <select
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="h-10 cursor-pointer rounded-full border border-[#E4DFD6] bg-white px-4 text-xs font-semibold text-[#1F1C18] focus:border-[#B86B3E] focus:outline-none"
+                className="h-10 cursor-pointer rounded-full border border-[#E5DED4] bg-white px-4 text-xs font-semibold text-[#333333] focus:border-[#8B1E2D] focus:outline-none"
               >
                 <option value="featured">Featured &amp; Best Sellers</option>
                 <option value="rating">Highest Rated</option>
@@ -415,7 +415,7 @@ export const ShopPage: React.FC = () => {
                     next.delete('q');
                     setSearchParams(next);
                   }}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F6ECE4] px-3 py-1 text-xs font-medium text-[#944F29]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F6EAEC] px-3 py-1 text-xs font-medium text-[#6B1622]"
                 >
                   Search: “{query}” <X className="h-3 w-3" />
                 </button>
@@ -425,7 +425,7 @@ export const ShopPage: React.FC = () => {
                   key={m}
                   type="button"
                   onClick={() => toggleItem(selectedMaterials, m, setSelectedMaterials)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F3F0EA] px-3 py-1 text-xs font-medium text-[#1F1C18]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F1EBE2] px-3 py-1 text-xs font-medium text-[#333333]"
                 >
                   {m} <X className="h-3 w-3" />
                 </button>
@@ -435,7 +435,7 @@ export const ShopPage: React.FC = () => {
                   key={b}
                   type="button"
                   onClick={() => toggleItem(selectedBrands, b, setSelectedBrands)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F3F0EA] px-3 py-1 text-xs font-medium text-[#1F1C18]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F1EBE2] px-3 py-1 text-xs font-medium text-[#333333]"
                 >
                   {b} <X className="h-3 w-3" />
                 </button>
@@ -445,7 +445,7 @@ export const ShopPage: React.FC = () => {
                   key={u}
                   type="button"
                   onClick={() => toggleItem(selectedUsages, u, setSelectedUsages)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F3F0EA] px-3 py-1 text-xs font-medium text-[#1F1C18]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F1EBE2] px-3 py-1 text-xs font-medium text-[#333333]"
                 >
                   {u} <X className="h-3 w-3" />
                 </button>
@@ -453,7 +453,7 @@ export const ShopPage: React.FC = () => {
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="cursor-pointer px-2 text-xs font-semibold text-[#944F29] underline"
+                className="cursor-pointer px-2 text-xs font-semibold text-[#6B1622] underline"
               >
                 Reset all
               </button>
@@ -462,17 +462,17 @@ export const ShopPage: React.FC = () => {
 
           {/* Product Grid */}
           {filteredProducts.length === 0 ? (
-            <div className="rounded-3xl border border-[#EAE5DC] bg-white px-6 py-16 text-center">
-              <h2 className="font-display text-2xl font-medium text-[#1F1C18]">
+            <div className="rounded-3xl border border-[#E5DED4] bg-white px-6 py-16 text-center">
+              <h2 className="font-display text-2xl font-medium text-[#333333]">
                 No matching cookware found
               </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-[#5C554C]">
+              <p className="mx-auto mt-2 max-w-md text-sm text-[#5F5A54]">
                 Try clearing a filter or exploring a broader category to see everything available at our showroom.
               </p>
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="mt-6 inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-[#1F1C18] px-7 text-sm font-semibold text-white hover:bg-[#944F29]"
+                className="mt-6 inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-[#333333] px-7 text-sm font-semibold text-white hover:bg-[#6B1622]"
               >
                 Reset Filters
               </button>
@@ -496,10 +496,10 @@ export const ShopPage: React.FC = () => {
         onClick={(e) => {
           if (e.target === filterDialogRef.current) setMobileFiltersOpen(false);
         }}
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-[min(88vw,360px)] border-0 bg-[#FAF9F6] p-0 text-[#1F1C18] shadow-2xl"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-[min(88vw,360px)] border-0 bg-[#F8F5F0] p-0 text-[#333333] shadow-2xl"
       >
         <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between border-b border-[#E4DFD6] bg-white px-5 py-4">
+          <div className="flex items-center justify-between border-b border-[#E5DED4] bg-white px-5 py-4">
             <h1 id="mobile-filter-title" className="font-display text-xl font-medium">
               Filter Products
             </h1>
@@ -507,24 +507,24 @@ export const ShopPage: React.FC = () => {
               type="button"
               onClick={() => setMobileFiltersOpen(false)}
               aria-label="Close filters"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#5C554C] hover:bg-[#F3F0EA]"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#5F5A54] hover:bg-[#F1EBE2]"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto p-5">{filterPanelContent}</div>
-          <div className="flex gap-2.5 border-t border-[#E4DFD6] bg-white p-4">
+          <div className="flex gap-2.5 border-t border-[#E5DED4] bg-white p-4">
             <button
               type="button"
               onClick={resetAllFilters}
-              className="h-11 flex-1 cursor-pointer rounded-full border border-[#E4DFD6] text-xs font-semibold text-[#1F1C18]"
+              className="h-11 flex-1 cursor-pointer rounded-full border border-[#E5DED4] text-xs font-semibold text-[#333333]"
             >
               Reset
             </button>
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(false)}
-              className="h-11 flex-[1.6] cursor-pointer rounded-full bg-[#1F1C18] text-xs font-semibold text-white"
+              className="h-11 flex-[1.6] cursor-pointer rounded-full bg-[#333333] text-xs font-semibold text-white"
             >
               Show {filteredProducts.length} Items
             </button>

@@ -19,37 +19,37 @@ export const AboutPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6ECE4] px-3 py-1 text-xs font-semibold tracking-wider text-[#944F29] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6EAEC] px-3 py-1 text-xs font-semibold tracking-wider text-[#6B1622] uppercase">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             {BUSINESS_CONFIG.yearsInBusiness} Years in {BUSINESS_CONFIG.city}
           </span>
-          <h1 className="mt-4 font-display text-4xl leading-tight font-medium text-[#1F1C18] sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl leading-tight font-medium text-[#333333] sm:text-5xl">
             Honest metal. Honest weight. Built to outlast trends.
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-[#5C554C]">
+          <p className="mt-5 text-base leading-relaxed text-[#5F5A54]">
             Founded by {BUSINESS_CONFIG.ownerName}, {BUSINESS_CONFIG.name} ({BUSINESS_CONFIG.fullAddress}) has spent {BUSINESS_CONFIG.yearsInBusiness} years helping families choose dependable stainless steel, copper, brass, aluminium, non-stick cookware, glassware, crockery, and kitchen appliances.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-[#5C554C]">
+          <p className="mt-4 text-base leading-relaxed text-[#5F5A54]">
             Whether you are setting up a new home kitchen, replacing worn utensils, or planning bulk corporate &amp; wedding gifting with GST billing ({BUSINESS_CONFIG.gstNumber}), our store delivers honest guidance and competitive pricing.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/shop"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#1F1C18] px-7 text-sm font-semibold text-white hover:bg-[#944F29]"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#333333] px-7 text-sm font-semibold text-white hover:bg-[#6B1622]"
             >
               Explore Collection
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               to="/contact"
-              className="inline-flex h-12 items-center rounded-full border border-[#1F1C18]/20 bg-white px-6 text-sm font-semibold text-[#1F1C18] hover:border-[#B86B3E]"
+              className="inline-flex h-12 items-center rounded-full border border-[#333333]/20 bg-white px-6 text-sm font-semibold text-[#333333] hover:border-[#8B1E2D]"
             >
               Visit Our Showroom
             </Link>
           </div>
         </div>
 
-        <div className="aspect-[4/3] overflow-hidden rounded-3xl border border-[#EAE5DC] bg-[#F6F3EE]">
+        <div className="aspect-[4/3] overflow-hidden rounded-3xl border border-[#E5DED4] bg-[#F8F5F0]">
           <OptimizedPicture
             base="showroom-heritage"
             alt="Calm modern Aashirwad Bartan and Kitchenware showroom interior with oak shelves displaying stainless steel, copper, and brass cookware"
@@ -81,12 +81,12 @@ export const AboutPage: React.FC = () => {
             body: 'Custom stainless steel, brass, and gifting bundles packed neatly with GST invoicing and local doorstep delivery.',
           },
         ].map(({ icon: Icon, title, body }) => (
-          <div key={title} className="rounded-3xl border border-[#EAE5DC] bg-white p-7">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F6ECE4] text-[#944F29]">
+          <div key={title} className="rounded-3xl border border-[#E5DED4] bg-white p-7">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F6EAEC] text-[#6B1622]">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h2 className="mt-5 font-display text-xl font-medium text-[#1F1C18]">{title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#5C554C]">{body}</p>
+            <h2 className="mt-5 font-display text-xl font-medium text-[#333333]">{title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#5F5A54]">{body}</p>
           </div>
         ))}
       </Reveal>

@@ -16,67 +16,67 @@ export const ReturnsPolicyPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       {/* Header */}
-      <div className="border-b border-[#EAE5DC] pb-8">
-        <p className="text-xs font-semibold tracking-[0.14em] text-[#944F29] uppercase">
+      <div className="border-b border-[#E5DED4] pb-8">
+        <p className="text-xs font-semibold tracking-[0.14em] text-[#6B1622] uppercase">
           Store Policies
         </p>
-        <h1 className="mt-2 font-display text-3xl font-medium text-[#1F1C18] sm:text-4xl lg:text-5xl">
+        <h1 className="mt-2 font-display text-3xl font-medium text-[#333333] sm:text-4xl lg:text-5xl">
           Return &amp; Refund Policy
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#5C554C] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#5F5A54] sm:text-base">
           Thank you for shopping at <strong>{BUSINESS_CONFIG.name}</strong>. Please review the conditions below carefully before placing an order.
         </p>
       </div>
 
       {/* Quick Summary Cards */}
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#EAE5DC] bg-white p-5">
-          <Video className="h-5 w-5 text-[#B86B3E]" aria-hidden="true" />
-          <h2 className="mt-3 font-sans text-sm font-semibold text-[#1F1C18]">
+        <div className="rounded-2xl border border-[#E5DED4] bg-white p-5">
+          <Video className="h-5 w-5 text-[#8B1E2D]" aria-hidden="true" />
+          <h2 className="mt-3 font-sans text-sm font-semibold text-[#333333]">
             Open-Box Video Required
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#5C554C]">
+          <p className="mt-1 text-xs leading-relaxed text-[#5F5A54]">
             Mandatory continuous unboxing video for any defective or wrong-item claim.
           </p>
         </div>
-        <div className="rounded-2xl border border-[#EAE5DC] bg-white p-5">
-          <Clock className="h-5 w-5 text-[#B86B3E]" aria-hidden="true" />
-          <h2 className="mt-3 font-sans text-sm font-semibold text-[#1F1C18]">
+        <div className="rounded-2xl border border-[#E5DED4] bg-white p-5">
+          <Clock className="h-5 w-5 text-[#8B1E2D]" aria-hidden="true" />
+          <h2 className="mt-3 font-sans text-sm font-semibold text-[#333333]">
             24-Hour Claim Window
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#5C554C]">
+          <p className="mt-1 text-xs leading-relaxed text-[#5F5A54]">
             Complaints must be filed within 24 hours of receiving the parcel.
           </p>
         </div>
-        <div className="rounded-2xl border border-[#EAE5DC] bg-white p-5">
-          <PackageCheck className="h-5 w-5 text-[#B86B3E]" aria-hidden="true" />
-          <h2 className="mt-3 font-sans text-sm font-semibold text-[#1F1C18]">
+        <div className="rounded-2xl border border-[#E5DED4] bg-white p-5">
+          <PackageCheck className="h-5 w-5 text-[#8B1E2D]" aria-hidden="true" />
+          <h2 className="mt-3 font-sans text-sm font-semibold text-[#333333]">
             24–72 Hr Refund Processing
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#5C554C]">
+          <p className="mt-1 text-xs leading-relaxed text-[#5F5A54]">
             Initiated within 24 hrs of receipt; credited within 72 hrs (subject to bank timelines).
           </p>
         </div>
       </div>
 
       {/* Important Notice */}
-      <div className="mt-8 rounded-2xl border border-[#B86B3E]/30 bg-[#F6ECE4] p-5 sm:p-6">
+      <div className="mt-8 rounded-2xl border border-[#8B1E2D]/30 bg-[#F6EAEC] p-5 sm:p-6">
         <div className="flex items-start gap-3">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#944F29]" aria-hidden="true" />
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#6B1622]" aria-hidden="true" />
           <div>
-            <h2 className="font-sans text-sm font-bold text-[#1F1C18]">
+            <h2 className="font-sans text-sm font-bold text-[#333333]">
               General Returns &amp; Exchanges Are Not Offered
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-[#5C554C]">
+            <p className="mt-1 text-sm leading-relaxed text-[#5F5A54]">
               We do not offer any returns or exchanges. Return and refund will be initiated <strong>only</strong> under the following two conditions:
             </p>
-            <ul className="mt-3 space-y-1.5 text-sm text-[#1F1C18]">
+            <ul className="mt-3 space-y-1.5 text-sm text-[#333333]">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#944F29]" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6B1622]" aria-hidden="true" />
                 <span>The product received by you is <strong>defective</strong>.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#944F29]" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6B1622]" aria-hidden="true" />
                 <span>The delivered product is <strong>not the product you ordered</strong>.</span>
               </li>
             </ul>
@@ -85,9 +85,9 @@ export const ReturnsPolicyPage: React.FC = () => {
       </div>
 
       {/* Detailed Policy Body */}
-      <div className="mt-10 space-y-8 text-sm leading-relaxed text-[#5C554C] sm:text-[15px]">
-        <section className="rounded-3xl border border-[#EAE5DC] bg-white p-6 sm:p-8">
-          <h2 className="font-display text-2xl font-medium text-[#1F1C18]">
+      <div className="mt-10 space-y-8 text-sm leading-relaxed text-[#5F5A54] sm:text-[15px]">
+        <section className="rounded-3xl border border-[#E5DED4] bg-white p-6 sm:p-8">
+          <h2 className="font-display text-2xl font-medium text-[#333333]">
             Eligibility &amp; Processing Timelines
           </h2>
           <ul className="mt-4 space-y-3">
@@ -112,17 +112,17 @@ export const ReturnsPolicyPage: React.FC = () => {
           </ul>
         </section>
 
-        <section className="rounded-3xl border border-[#EAE5DC] bg-white p-6 sm:p-8">
+        <section className="rounded-3xl border border-[#E5DED4] bg-white p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
-            <MapPin className="h-5 w-5 text-[#B86B3E]" aria-hidden="true" />
-            <h2 className="font-display text-2xl font-medium text-[#1F1C18]">
+            <MapPin className="h-5 w-5 text-[#8B1E2D]" aria-hidden="true" />
+            <h2 className="font-display text-2xl font-medium text-[#333333]">
               Returning Goods
             </h2>
           </div>
           <p className="mt-4">
             You are responsible for the cost and risk of returning the goods to us. Please send approved returns to the following address:
           </p>
-          <address className="mt-4 rounded-2xl border border-[#E4DFD6] bg-[#FAF9F6] p-5 not-italic text-[#1F1C18]">
+          <address className="mt-4 rounded-2xl border border-[#E5DED4] bg-[#F8F5F0] p-5 not-italic text-[#333333]">
             <p className="font-semibold">{BUSINESS_CONFIG.name}</p>
             <p className="mt-1">{BUSINESS_CONFIG.streetAddress}</p>
             <p>
@@ -130,18 +130,18 @@ export const ReturnsPolicyPage: React.FC = () => {
             </p>
             <p className="mt-1 font-medium">Mobile: {BUSINESS_CONFIG.phonePolicyFormat}</p>
           </address>
-          <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#FAF9F6] p-3.5 text-xs text-[#5C554C]">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B86B3E]" aria-hidden="true" />
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#F8F5F0] p-3.5 text-xs text-[#5F5A54]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#8B1E2D]" aria-hidden="true" />
             <p>
               We cannot be held responsible for goods damaged or lost in return shipment. We therefore recommend using an insured mail or courier service. Refunds cannot be issued without actual receipt of the goods or proof of received return delivery.
             </p>
           </div>
         </section>
 
-        <section className="rounded-3xl border border-[#EAE5DC] bg-white p-6 sm:p-8">
+        <section className="rounded-3xl border border-[#E5DED4] bg-white p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
-            <Gift className="h-5 w-5 text-[#B86B3E]" aria-hidden="true" />
-            <h2 className="font-display text-2xl font-medium text-[#1F1C18]">
+            <Gift className="h-5 w-5 text-[#8B1E2D]" aria-hidden="true" />
+            <h2 className="font-display text-2xl font-medium text-[#333333]">
               Gifts
             </h2>
           </div>
@@ -153,7 +153,7 @@ export const ReturnsPolicyPage: React.FC = () => {
           </p>
         </section>
 
-        <section className="rounded-3xl border border-[#EAE5DC] bg-[#1F1C18] p-6 text-[#EAE5DC] sm:p-8">
+        <section className="rounded-3xl border border-[#E5DED4] bg-[#333333] p-6 text-[#E5DED4] sm:p-8">
           <h2 className="font-display text-2xl font-medium text-white">
             Questions About a Return or Refund?
           </h2>
@@ -163,7 +163,7 @@ export const ReturnsPolicyPage: React.FC = () => {
           <div className="mt-5 flex flex-wrap gap-3">
             <a
               href={`tel:${BUSINESS_CONFIG.phoneHref}`}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#B86B3E] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#D4955F] hover:text-[#1F1C18]"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#8B1E2D] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#D4955F] hover:text-[#333333]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               Call {BUSINESS_CONFIG.phonePolicyFormat}

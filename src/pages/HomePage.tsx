@@ -2,13 +2,18 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
+  Award,
+  ChevronDown,
   Clock,
+  CreditCard,
   MapPin,
   MessageCircle,
+  PackageCheck,
   Phone,
+  ShieldCheck,
   Sparkles,
+  Store,
+  Truck,
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 import { BRANDS, CATEGORIES } from '../data/categories';
@@ -16,16 +21,98 @@ import { FEATURED_REVIEWS, PRODUCTS } from '../data/products';
 import { updatePageSEO } from '../utils/seo';
 import { OptimizedPicture } from '../components/OptimizedPicture';
 import { ReferenceProductCard } from '../components/ReferenceProductCard';
-import { CountdownTimer } from '../components/CountdownTimer';
 import { Reveal } from '../components/Reveal';
 import { StarRating } from '../components/StarRating';
 import { AutoMarquee } from '../components/AutoMarquee';
 import { AutoCarousel } from '../components/AutoCarousel';
 import { HeroBannerCarousel } from '../components/HeroBannerCarousel';
 
+const TRUST_ITEMS = [
+  { icon: Truck, title: 'Pan India Delivery', sub: 'Across 29,000+ pincodes' },
+  { icon: ShieldCheck, title: '100% Genuine', sub: 'Branded Products' },
+  { icon: CreditCard, title: 'Secure Payments', sub: 'UPI, Cards, Net Banking' },
+  { icon: Store, title: 'Trusted Store', sub: 'Based in Bahadurgarh, Haryana' },
+];
+
+const MATERIAL_COLLECTIONS = [
+  {
+    title: 'Tri-Ply Stainless Steel',
+    subtitle: 'Even heat spread · Gas & Induction ready',
+    cta: 'Shop Steel',
+    to: '/category/stainless-steel-utensils',
+    imageBase: 'cat-stainless-steel',
+    alt: 'Heavy-gauge tri-ply stainless steel cookware set',
+  },
+  {
+    title: 'Pure Copper & Solid Brass',
+    subtitle: 'Ayurvedic hydration & festive serveware',
+    cta: 'Shop Heritage Metals',
+    to: '/category/copper-utensils',
+    imageBase: 'cat-copper-brass',
+    alt: 'Hammered pure copper handi and brushed brass masala dabba',
+  },
+  {
+    title: 'Glassware & Crockery',
+    subtitle: 'Clear borosilicate & matte stoneware dining',
+    cta: 'Shop Dining',
+    to: '/category/glassware',
+    imageBase: 'cat-glassware',
+    alt: 'Clear borosilicate glass water carafe, tumblers, and serving bowls',
+  },
+];
+
+const CARE_GUIDES = [
+  {
+    tag: 'Buying Guide',
+    title: 'Tri-Ply Steel vs. Ceramic Non-Stick: Which Should You Pick?',
+    summary:
+      'Use heavy tri-ply steel for everyday tadkas, gravies, and deep frying; pair it with a PFAS-free ceramic frypan for low-oil cheelas and dosas.',
+    to: '/category/non-stick-cookware',
+    linkLabel: 'Compare Cookware',
+  },
+  {
+    tag: 'Pressure Cookers',
+    title: 'Choosing the Right Cooker Capacity for Your Family',
+    summary:
+      '3 Litre suits couples and small families (2–4 members), 5 Litre is the Indian everyday sweet spot (5–7 members), and 6.5 L+ handles festive cooking.',
+    to: '/category/pressure-cookers',
+    linkLabel: 'Browse Cookers',
+  },
+  {
+    tag: 'Care Tip',
+    title: 'Keep Copper & Brass Glowing Without Harsh Chemicals',
+    summary:
+      'Hand wash with mild soap and dry immediately. Once a week, rub gently with lemon juice and a pinch of salt to restore natural metallic warmth.',
+    to: '/category/brass-utensils',
+    linkLabel: 'Explore Brass & Copper',
+  },
+];
+
+const HOME_FAQS = [
+  {
+    q: 'Do you offer GST invoices for corporate & bulk gifting orders?',
+    a: `Yes. Every order includes a GST-inclusive tax invoice under GSTIN ${BUSINESS_CONFIG.gstNumber}. For bulk corporate hampers, wedding trousseaus, or custom packaging (10+ sets), message us on WhatsApp at ${BUSINESS_CONFIG.phoneDisplay}.`,
+  },
+  {
+    q: 'Which payment methods are supported?',
+    a: 'We support UPI (Google Pay, PhonePe, Paytm, BHIM), RuPay / Visa / Mastercard Credit & Debit Cards, Net Banking across major Indian banks, and Cash on Delivery / Pay at Store options.',
+  },
+  {
+    q: 'Where is your showroom located and can I pick up orders?',
+    a: `Our showroom is at ${BUSINESS_CONFIG.fullAddress}. You can inspect cookware weight and finish in person or choose Free Showroom Pickup during checkout.`,
+  },
+  {
+    q: 'What is your Return & Refund Policy?',
+    a: 'We do not offer general returns or exchanges. Returns and refunds apply only if a delivered item is defective or not the product you ordered — a continuous Open-Box Video is mandatory and the complaint must be raised within 24 hours of delivery. Approved refunds are initiated within 24 hrs and credited in 72 hrs after receipt.',
+  },
+  {
+    q: 'Do you deliver outside Bahadurgarh?',
+    a: 'Yes! Along with fast local dispatch across Bahadurgarh & Delhi NCR, we ship securely across 29,000+ Indian pincodes with protective multi-layer packaging for glassware, crockery, and appliances.',
+  },
+];
+
 export const HomePage: React.FC = () => {
-  const [catOffset, setCatOffset] = useState(0);
-  const [dealOffset, setDealOffset] = useState(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
     updatePageSEO({
@@ -36,34 +123,8 @@ export const HomePage: React.FC = () => {
     });
   }, []);
 
-  const discountedProducts = PRODUCTS.filter((p) => p.mrp > p.price);
-  const bestSellers = PRODUCTS.filter((p) => p.isBestSeller || p.isFeatured).slice(0, 8);
-  const visibleCatsCount = 4;
-  const maxCatOffset = Math.max(0, CATEGORIES.length - visibleCatsCount);
-
-  // Rotate categories smoothly sideways every 4s (pauses only when user steps manually)
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => {
-      if (document.hidden) return;
-      setCatOffset((prev) => (prev >= maxCatOffset ? 0 : prev + 1));
-    }, 4200);
-    return () => window.clearInterval(id);
-  }, [maxCatOffset]);
-
-  // Rotate discounted deal cards every 4.8s
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => {
-      if (document.hidden) return;
-      setDealOffset((prev) => (prev + 1) % discountedProducts.length);
-    }, 4800);
-    return () => window.clearInterval(id);
-  }, [discountedProducts.length]);
-
-  const visibleDeals = [0, 1, 2].map(
-    (step) => discountedProducts[(dealOffset + step) % discountedProducts.length]
-  );
+  const bestSellers = PRODUCTS.filter((p) => p.isBestSeller || p.isFeatured).slice(0, 12);
+  const comboDeals = PRODUCTS.filter((p) => p.isCombo).slice(0, 4);
 
   const marqueeReviews = [
     ...FEATURED_REVIEWS,
@@ -82,7 +143,7 @@ export const HomePage: React.FC = () => {
       location: 'Verified Buyer',
       rating: 5,
       quote:
-        'Clear borosilicate carafe and bowls arrived super safely packed with zero scratches. Will definitely come back for crockery.',
+        'Clear borosilicate carafe and bowls arrived safely packed with zero scratches. Will definitely come back for crockery.',
       product: 'Borosilicate Glass Carafe & Bowl Set',
     },
     {
@@ -97,400 +158,464 @@ export const HomePage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#F9FAF8] text-[#17201C]">
-      {/* =================================================================
-          1. CENTERED HERO SHOWCASE (Reference Structure + Uploaded Banners)
-          ================================================================= */}
-      <section className="relative overflow-hidden pt-8 pb-6 sm:pt-12 sm:pb-10">
-        {/* Subtle curved dashed decorative path like reference */}
-        <svg
-          className="pointer-events-none absolute inset-x-0 top-10 -z-0 mx-auto h-64 w-full max-w-6xl opacity-45"
-          viewBox="0 0 1200 240"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M-40 190 C 200 20, 420 220, 620 90 C 820 -20, 990 190, 1240 60"
-            stroke="#C7D3C9"
-            strokeWidth="1.5"
-            strokeDasharray="6 8"
-          />
-        </svg>
+    <div className="bg-[#F8F5F0] text-[#333333]">
+      {/* 1. Full-Width Editorial Hero Banner Carousel */}
+      <HeroBannerCarousel />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Centered Headline & Pill Button */}
-          <div className="mx-auto max-w-3xl text-center">
-            <h1 className="hero-enter font-display text-3xl leading-[1.12] font-semibold tracking-tight text-[#17201C] sm:text-4xl lg:text-[46px]">
-              Upgrade Your Kitchen, We Have Every Essential.
-            </h1>
-            <p className="hero-enter hero-enter-delay-1 mx-auto mt-2.5 max-w-xl text-sm text-[#56615B] sm:text-base">
-              {BUSINESS_CONFIG.yearsInBusiness} years of trusted kitchenware at {BUSINESS_CONFIG.streetAddress}, {BUSINESS_CONFIG.city}.
-            </p>
-            <div className="hero-enter hero-enter-delay-2 mt-5 flex items-center justify-center gap-3">
-              <Link
-                to="/shop"
-                className="btn-shimmer inline-flex h-11 items-center gap-2 rounded-full bg-[#17201C] px-7 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#587A5F] sm:text-sm"
-              >
-                View Products
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/category/corporate-gifting"
-                className="inline-flex h-11 items-center rounded-full border border-[#DCE4DD] bg-white px-5 text-xs font-semibold text-[#17201C] shadow-xs transition-colors hover:border-[#587A5F] hover:text-[#45624B] sm:text-sm"
-              >
-                Corporate Gifting
-              </Link>
-            </div>
-          </div>
-
-          {/* Showcase Stage with User's Uploaded Hero Banners + Floating Stat Pills */}
-          <div className="relative mx-auto mt-7 max-w-5xl sm:mt-9">
-            {/* Left Floating Stat Badge (matches reference +999 pill) */}
-            <div className="absolute top-12 -left-4 z-20 hidden rounded-2xl border border-[#E6EBE6] bg-white px-4 py-2.5 shadow-[0_12px_30px_rgba(23,32,28,0.08)] lg:flex lg:items-center lg:gap-2.5">
-              <div className="leading-tight">
-                <p className="text-lg font-extrabold text-[#45624B]">+1,200</p>
-                <p className="text-[10px] font-medium text-[#707C75]">Happy Families</p>
+      {/* 2. Clean 4-Column Trust Strip (exact reference structure) */}
+      <section aria-label="Our promises" className="border-b border-[#E5DED4] bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:gap-6 lg:px-8">
+          {TRUST_ITEMS.map(({ icon: Icon, title, sub }) => (
+            <div key={title} className="flex items-center gap-3 sm:justify-center">
+              <Icon className="h-7 w-7 shrink-0 text-[#333333]" strokeWidth={1.5} aria-hidden="true" />
+              <div className="min-w-0 leading-tight">
+                <p className="text-xs font-semibold text-[#333333] sm:text-sm">{title}</p>
+                <p className="mt-0.5 text-[11px] text-[#78716A] sm:text-xs">{sub}</p>
               </div>
             </div>
-
-            {/* Right Floating Stat Badge (matches reference +400 pill) */}
-            <div className="absolute top-28 -right-4 z-20 hidden rounded-2xl border border-[#E6EBE6] bg-white px-4 py-2.5 shadow-[0_12px_30px_rgba(23,32,28,0.08)] lg:flex lg:items-center lg:gap-2.5">
-              <div className="leading-tight">
-                <p className="text-lg font-extrabold text-[#D99B38]">14+</p>
-                <p className="text-[10px] font-medium text-[#707C75]">Categories · 400+ Items</p>
-              </div>
-            </div>
-
-            <HeroBannerCarousel />
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* =================================================================
-          2. SIGNATURE SAGE CATEGORY BAND WITH OVERLAPPING WHITE CARDS
-          ================================================================= */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-14 sm:px-6 sm:pt-8 lg:px-8">
-        <div className="relative">
-          {/* Colored rounded backdrop panel sitting behind top half of cards */}
-          <div className="rounded-[28px] bg-[#587A5F] px-5 pt-6 pb-20 text-center shadow-[0_14px_34px_rgba(69,98,75,0.14)] sm:rounded-[34px] sm:px-8 sm:pt-7 sm:pb-24">
-            <h2 className="font-display text-2xl font-medium text-white sm:text-3xl">
-              Product Categories
+      {/* 3. Shop by Category — All 14 Categories (Mobile 2-Row Swipeable, Desktop 2x7 Grid) */}
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+        <div className="flex items-center justify-center gap-3 sm:gap-6">
+          <span className="h-px flex-1 bg-[#D8D0C5]" aria-hidden="true" />
+          <div className="shrink-0 text-center">
+            <h2 className="font-display text-xl font-medium tracking-tight text-[#333333] sm:text-3xl">
+              Shop by Category
             </h2>
+            <p className="mt-0.5 text-[11px] text-[#78716A] sm:mt-1 sm:text-xs">
+              All {CATEGORIES.length} Kitchenware Categories
+            </p>
           </div>
+          <span className="h-px flex-1 bg-[#D8D0C5]" aria-hidden="true" />
+        </div>
 
-          {/* Overlapping crisp white category cards protruding cleanly below panel */}
-          <div className="-mt-14 px-2 sm:-mt-16 sm:px-8">
-            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5">
-              {CATEGORIES.slice(catOffset, catOffset + visibleCatsCount).map((cat) => (
-                <Link
-                  key={cat.slug}
-                  to={`/category/${cat.slug}`}
-                  className="group flex flex-col items-center rounded-2xl border border-[#E6EBE6] bg-white p-3 text-center shadow-[0_10px_28px_rgba(23,32,28,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(23,32,28,0.1)] sm:rounded-3xl sm:p-4"
-                >
-                  <div className="aspect-square w-full max-w-[132px] overflow-hidden rounded-2xl bg-[#F6F6F3]">
-                    <OptimizedPicture
-                      base={cat.imageBase}
-                      alt={cat.alt}
-                      widths={[400]}
-                      sizes="132px"
-                      width={132}
-                      height={132}
-                      imgClassName="product-card-img h-full w-full object-cover"
-                    />
-                  </div>
-                  <h3 className="mt-3 font-sans text-xs font-semibold text-[#17201C] transition-colors group-hover:text-[#587A5F] sm:text-sm">
-                    {cat.shortName}
-                  </h3>
-                </Link>
-              ))}
-            </div>
+        {/* Mobile hint */}
+        <div className="mt-4 flex items-center justify-between text-[11px] font-medium text-[#78716A] sm:hidden">
+          <span>Swipe to explore all {CATEGORIES.length}</span>
+          <Link to="/shop" className="font-semibold text-[#8B1E2D]">
+            View All →
+          </Link>
+        </div>
 
-            {/* Reference-style centered mini arrow controls */}
-            <div className="mt-5 flex items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setCatOffset((prev) => (prev <= 0 ? maxCatOffset : prev - 1))}
-                aria-label="Previous categories"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#DCE4DD] bg-white text-[#17201C] shadow-xs hover:border-[#587A5F] hover:text-[#587A5F]"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                {[0, 3, 6, 10].map((pos) => {
-                  const isNear = Math.abs(catOffset - pos) <= 1;
-                  return (
-                    <span
-                      key={pos}
-                      className={`h-1.5 rounded-full transition-all ${
-                        isNear ? 'w-5 bg-[#587A5F]' : 'w-1.5 bg-[#CFD8D0]'
-                      }`}
-                    />
-                  );
-                })}
+        {/* Mobile: 2-row horizontal snap carousel (shows ~6+ categories without vertical wall)
+            Tablet+: Clean multi-column grid (2x7 on desktop) */}
+        <div className="no-scrollbar -mx-4 mt-3 grid snap-x snap-mandatory auto-cols-[31.5%] grid-flow-col grid-rows-2 gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-8 sm:grid-flow-row sm:grid-rows-none sm:grid-cols-4 sm:gap-3.5 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-5 lg:grid-cols-7 lg:gap-4">
+          {CATEGORIES.map((cat) => (
+            <Link
+              key={cat.slug}
+              to={`/category/${cat.slug}`}
+              className="group flex snap-start flex-col items-center rounded-xl border border-[#E5DED4] bg-white p-2 text-center transition-all duration-300 active:scale-[0.98] sm:rounded-2xl sm:p-3 sm:hover:-translate-y-0.5 sm:hover:border-[#8B1E2D]/40 sm:hover:shadow-[0_12px_28px_rgba(51,51,51,0.07)]"
+            >
+              <div className="aspect-square w-full overflow-hidden rounded-lg bg-[#F8F5F0] sm:rounded-xl">
+                <OptimizedPicture
+                  base={cat.imageBase}
+                  alt={cat.alt}
+                  widths={[400]}
+                  sizes="(max-width: 640px) 30vw, (max-width: 1024px) 22vw, 155px"
+                  width={320}
+                  height={320}
+                  imgClassName="product-card-img h-full w-full object-cover"
+                />
               </div>
-              <button
-                type="button"
-                onClick={() => setCatOffset((prev) => (prev >= maxCatOffset ? 0 : prev + 1))}
-                aria-label="Next categories"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#DCE4DD] bg-white text-[#17201C] shadow-xs hover:border-[#587A5F] hover:text-[#587A5F]"
-              >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+              <h3 className="mt-2 line-clamp-2 flex min-h-[2.3em] items-center justify-center font-sans text-[11px] leading-[1.2] font-semibold text-[#333333] transition-colors group-hover:text-[#8B1E2D] sm:mt-2.5 sm:min-h-[2.4em] sm:text-xs sm:leading-tight">
+                {cat.shortName}
+              </h3>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* =================================================================
-          3. DISCOUNTED PRODUCTS SPOTLIGHT WITH LIVE COUNTDOWN TIMER
-          ================================================================= */}
-      <section className="below-fold-section mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      {/* 4. Deep Burgundy Gifting Collection Banner */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
         <Reveal>
-          <div className="rounded-[32px] border border-[#E4EAE5] bg-[#EFF3F0] p-4 sm:p-6 lg:p-7">
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-              {/* Highlight Timer Card (mirrors right green block in reference) */}
-              <div className="flex flex-col items-center justify-between rounded-3xl bg-[#587A5F] p-6 text-center text-white shadow-[0_14px_30px_rgba(69,98,75,0.2)] lg:order-2 lg:col-span-3 lg:p-6">
-                <div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold tracking-wider text-white uppercase">
-                    <Sparkles className="h-3 w-3 text-[#E6C27E]" aria-hidden="true" />
-                    Limited Offers
-                  </span>
-                  <h2 className="mt-4 font-display text-2xl leading-tight font-medium text-white">
-                    Discounted Products
+          <div className="relative overflow-hidden rounded-2xl bg-[#521019] shadow-[0_18px_40px_rgba(82,16,25,0.18)] sm:rounded-3xl">
+            <div className="relative aspect-[16/9] min-h-[260px] w-full sm:aspect-[16/6.2] sm:min-h-[290px]">
+              <OptimizedPicture
+                base="banner-diwali-gifting"
+                alt="Premium ceramic gift mugs with gold floral detailing beside a glowing brass diya and ribboned gift box against deep burgundy"
+                widths={[640, 1024, 1440]}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                width={1440}
+                height={560}
+                className="block h-full w-full"
+                imgClassName="h-full w-full object-cover object-center"
+              />
+              {/* Rich Burgundy Overlay for effortless contrast */}
+              <div className="absolute inset-0 flex items-center bg-gradient-to-r from-[#521019]/95 via-[#7A1826]/75 to-transparent">
+                <div className="px-6 py-8 sm:px-10 md:px-14 lg:px-16">
+                  <h2 className="font-display text-3xl leading-[1.1] font-medium text-white sm:text-4xl lg:text-5xl">
+                    Gifting Collection
                   </h2>
-                  <p className="mt-1.5 text-xs text-white/80">
-                    Code <strong className="text-[#FFE09E]">WELCOME10</strong> for 10% extra
+                  <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#F3E6E8] sm:text-sm">
+                    Premium Gift Sets for Your Loved Ones &amp; Corporate Teams
                   </p>
-                </div>
-
-                <div className="my-5 w-full">
-                  <CountdownTimer />
-                </div>
-
-                <div className="flex w-full items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setDealOffset(
-                        (prev) => (prev - 1 + discountedProducts.length) % discountedProducts.length
-                      )
-                    }
-                    aria-label="Previous discounted products"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
-                  >
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  </button>
                   <Link
-                    to="/shop?sort=discount"
-                    className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-white px-3 text-xs font-semibold text-[#45624B] hover:bg-[#FDF5E6]"
+                    to="/category/corporate-gifting"
+                    className="btn-shimmer mt-5 inline-flex h-10 items-center gap-2 rounded-lg border border-white/60 bg-white/10 px-5 text-xs font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-[#8B1E2D] sm:h-11 sm:px-6 sm:text-sm"
                   >
-                    View All
+                    Explore Now
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => setDealOffset((prev) => (prev + 1) % discountedProducts.length)}
-                    aria-label="Next discounted products"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
-                  >
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
                 </div>
-              </div>
-
-              {/* 3 Floating Product Deal Cards */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:order-1 lg:col-span-9">
-                {visibleDeals.map((product) => (
-                  <ReferenceProductCard key={product.id} product={product} badgeTone="sage" />
-                ))}
               </div>
             </div>
           </div>
         </Reveal>
       </section>
 
-      {/* =================================================================
-          4. FEATURED SPOTLIGHT SPLIT (Reference Orange Backpack Band)
-          ================================================================= */}
-      <section className="below-fold-section mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <Reveal>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Floating Product Visual over Warm Pastel Arch + Subtle Watermark */}
-            <div className="relative flex items-center justify-center lg:col-span-6">
-              <div className="relative w-full max-w-md rounded-t-[180px] rounded-b-[48px] bg-[#FDF1DC] px-6 pt-8 pb-6 sm:px-8 sm:pt-10 sm:pb-8">
-                {/* Subtle giant background wordmark matching reference */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-5 text-center font-display text-5xl font-semibold tracking-widest text-[#E8C894]/45 uppercase select-none sm:text-6xl"
-                >
-                  Heritage
-                </span>
-
-                {/* Tiny decorative amber sparkles */}
-                <span aria-hidden="true" className="absolute top-12 left-5 h-2.5 w-2.5 rotate-45 rounded-[2px] bg-[#D99B38]/80" />
-                <span aria-hidden="true" className="absolute bottom-14 right-5 h-2 w-2 rounded-full bg-[#587A5F]/60" />
-
-                <div className="relative z-10 overflow-hidden rounded-[32px] bg-[#F6F3EE] shadow-[0_20px_44px_rgba(184,107,62,0.18)]">
-                  <OptimizedPicture
-                    base="cat-copper-brass"
-                    alt="Hand-hammered pure copper serving handi pot beside a brushed solid brass masala dabba"
-                    widths={[400, 800]}
-                    sizes="(max-width: 1024px) 90vw, 440px"
-                    width={600}
-                    height={600}
-                    className="block h-full w-full"
-                    imgClassName="product-card-img h-full w-full object-cover"
-                  />
-                </div>
-                {/* Circular Heritage Stamp like reference */}
-                <div className="absolute -top-2 -right-2 z-20 flex h-16 w-16 flex-col items-center justify-center rounded-full border-4 border-[#F9FAF8] bg-[#587A5F] text-center text-white shadow-md sm:h-20 sm:w-20">
-                  <span className="text-xs leading-none font-extrabold sm:text-sm">99.7%</span>
-                  <span className="mt-0.5 text-[9px] font-medium tracking-wide uppercase">Pure</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Bold Editorial Spotlight Copy */}
-            <div className="text-center lg:col-span-6 lg:text-left">
-              <p className="text-sm font-semibold text-[#56615B]">Heritage Series</p>
-              <h2 className="mt-1 font-display text-4xl leading-tight font-semibold tracking-tight text-[#B86B3E] sm:text-5xl">
-                COPPER &amp; BRASS
-              </h2>
-              <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#56615B] sm:text-base lg:mx-0">
-                Hand-hammered pure copper water bottles, steel-lined serving handis, and solid brass masala dabbas — curated at our Bahadurgarh store for daily wellness, weddings &amp; corporate gifting.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <Link
-                  to="/category/copper-utensils"
-                  className="btn-shimmer inline-flex h-11 items-center gap-2 rounded-full bg-[#17201C] px-7 text-xs font-semibold text-white transition-colors hover:bg-[#587A5F] sm:text-sm"
-                >
-                  Shop Copper &amp; Brass
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/category/brass-utensils"
-                  className="inline-flex h-11 items-center rounded-full border border-[#DCE4DD] bg-white px-5 text-xs font-semibold text-[#17201C] hover:border-[#B86B3E] hover:text-[#944F29] sm:text-sm"
-                >
-                  Brass Collection
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* =================================================================
-          5. BEST-SELLING PRODUCTS CAROUSEL (Matches Reference 4-Card Row)
-          ================================================================= */}
-      <section className="below-fold-section mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center rounded-full bg-[#587A5F] px-3.5 py-1 text-xs font-semibold text-white">
-              Best Sellers
-            </span>
-            <h2 className="font-display text-2xl font-medium text-[#17201C] sm:text-3xl">
-              Popular Kitchenware
+      {/* 5. Best Sellers Auto-Scrolling Carousel */}
+      <section className="below-fold-section mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#8B1E2D] uppercase">
+              Most Loved in {BUSINESS_CONFIG.city}
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-medium text-[#333333] sm:text-3xl">
+              Best-Selling Kitchenware
             </h2>
           </div>
           <Link
             to="/shop?sort=rating"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#45624B] hover:underline sm:text-sm"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B1E2D] underline decoration-[#C89B4B] underline-offset-4 hover:text-[#6B1622] sm:text-sm"
           >
-            See all products
+            View all products
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <AutoCarousel label="Popular kitchenware carousel" intervalMs={3800}>
+        <AutoCarousel label="Best-selling kitchenware carousel" intervalMs={3800}>
           {bestSellers.map((product) => (
-            <ReferenceProductCard key={product.id} product={product} badgeTone="sage" />
+            <ReferenceProductCard key={product.id} product={product} />
           ))}
         </AutoCarousel>
       </section>
 
-      {/* =================================================================
-          6. TRUSTED BRANDS ROW (Matches Reference White Logo Cards Band)
-          ================================================================= */}
-      <section
-        aria-label="Brands we carry"
-        className="below-fold-section mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8"
-      >
-        <p className="mb-4 text-center text-xs font-semibold tracking-[0.14em] text-[#56615B] uppercase">
-          Trusted Brands
-        </p>
-        <div className="rounded-3xl border border-[#E4EAE5] bg-[#EFF3F0] px-2 py-6">
-          <AutoMarquee duration={32} direction="right" gapClass="gap-4" label="Authorised brands" theme="light">
-            {BRANDS.map((brand) => (
+      {/* 6. Shop by Material & Cooking Need (3 Editorial Split Cards) */}
+      <section className="below-fold-section mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="mb-8 flex items-center justify-center gap-4 sm:gap-6">
+          <span className="h-px flex-1 bg-[#D8D0C5]" aria-hidden="true" />
+          <div className="text-center">
+            <h2 className="font-display text-2xl font-medium tracking-tight text-[#333333] sm:text-3xl">
+              Shop by Material
+            </h2>
+            <p className="mt-1 text-xs text-[#78716A]">Curated metallurgy for everyday cooking &amp; gifting</p>
+          </div>
+          <span className="h-px flex-1 bg-[#D8D0C5]" aria-hidden="true" />
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {MATERIAL_COLLECTIONS.map((col) => (
+            <Reveal key={col.title}>
               <Link
-                key={brand}
-                to={`/shop?q=${encodeURIComponent(brand)}`}
-                className="flex h-16 min-w-[155px] shrink-0 items-center justify-center rounded-2xl border border-[#E6EBE6] bg-white px-6 font-display text-lg font-semibold text-[#17201C] shadow-[0_4px_14px_rgba(23,32,28,0.04)] transition-all hover:border-[#587A5F] hover:text-[#45624B]"
+                to={col.to}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5DED4] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#8B1E2D]/40 hover:shadow-[0_14px_34px_rgba(51,51,51,0.08)]"
               >
-                {brand}
+                <div className="aspect-[4/3] overflow-hidden bg-[#F8F5F0]">
+                  <OptimizedPicture
+                    base={col.imageBase}
+                    alt={col.alt}
+                    widths={[400, 800]}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    width={600}
+                    height={450}
+                    className="block h-full w-full"
+                    imgClassName="product-card-img h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-xl font-medium text-[#333333] group-hover:text-[#8B1E2D]">
+                    {col.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#5F5A54] sm:text-sm">{col.subtitle}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B1E2D]">
+                    {col.cta}
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </div>
               </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. Value Combos & Wedding Trousseau Sets */}
+      <section className="below-fold-section border-y border-[#E5DED4] bg-white py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#8B1E2D] uppercase">
+                Bundle &amp; Save
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-medium text-[#333333] sm:text-3xl">
+                Value Combos &amp; Gift Sets
+              </h2>
+            </div>
+            <Link
+              to="/shop?combo=true"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B1E2D] underline decoration-[#C89B4B] underline-offset-4 hover:text-[#6B1622] sm:text-sm"
+            >
+              See all combos
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {comboDeals.map((product) => (
+              <Reveal key={product.id}>
+                <ReferenceProductCard product={product} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Why Choose Aashirwad (Editorial Showroom Story) */}
+      <section className="below-fold-section mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <Reveal>
+          <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-[#E5DED4] bg-white lg:grid-cols-12">
+            <div className="aspect-[4/3] overflow-hidden bg-[#F8F5F0] lg:col-span-6 lg:aspect-auto lg:h-full">
+              <OptimizedPicture
+                base="showroom-heritage"
+                alt="Aashirwad Bartan and Kitchenware modern showroom interior displaying stainless steel, copper, and brass cookware"
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                width={1200}
+                height={900}
+                className="block h-full w-full"
+              />
+            </div>
+
+            <div className="p-7 sm:p-10 lg:col-span-6 lg:p-12">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6EAEC] px-3 py-1 text-[11px] font-semibold tracking-wider text-[#8B1E2D] uppercase">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                {BUSINESS_CONFIG.yearsInBusiness} Years in {BUSINESS_CONFIG.city}
+              </span>
+              <h2 className="mt-4 font-display text-3xl leading-tight font-medium text-[#333333] sm:text-4xl">
+                Built on honest gauge, real brands &amp; lasting trust.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#5F5A54] sm:text-base">
+                Led by {BUSINESS_CONFIG.ownerName}, our Jhajjar Road showroom brings together everyday steel, pure copper &amp; brass, glassware, crockery, plastic storage, flasks, appliances, and corporate gifting under one calm roof.
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E5DED4] pt-6">
+                <div className="flex items-start gap-2.5">
+                  <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#8B1E2D]" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-[#333333]">14 Categories</p>
+                    <p className="text-xs text-[#78716A]">Complete kitchen range</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <PackageCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#8B1E2D]" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-[#333333]">GST Invoicing</p>
+                    <p className="text-xs text-[#78716A]">{BUSINESS_CONFIG.gstNumber}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  to="/about"
+                  className="btn-shimmer inline-flex h-11 items-center gap-2 rounded-lg bg-[#8B1E2D] px-6 text-sm font-semibold text-white hover:bg-[#6B1622]"
+                >
+                  Read Our Story
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=Hello%20Aashirwad%20Bartan%2C%20I%20would%20like%20a%20bulk%20corporate%20gifting%20quote.`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center rounded-lg border border-[#E5DED4] bg-[#F8F5F0] px-5 text-sm font-semibold text-[#333333] hover:border-[#8B1E2D] hover:text-[#8B1E2D]"
+                >
+                  Request Bulk Quote
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 9. Authorised Brands Marquee */}
+      <section
+        aria-label="Trusted brands we carry"
+        className="below-fold-section border-y border-[#E5DED4] bg-white py-10"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 flex items-center justify-center gap-4">
+            <span className="h-px max-w-24 flex-1 bg-[#E5DED4]" aria-hidden="true" />
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#5F5A54] uppercase">
+              Authorised Brands &amp; Craft
+            </p>
+            <span className="h-px max-w-24 flex-1 bg-[#E5DED4]" aria-hidden="true" />
+          </div>
+        </div>
+        <AutoMarquee duration={34} direction="right" gapClass="gap-4" label="Partner brands" theme="light">
+          {BRANDS.map((brand) => (
+            <Link
+              key={brand}
+              to={`/shop?q=${encodeURIComponent(brand)}`}
+              className="flex h-14 min-w-[155px] shrink-0 items-center justify-center rounded-xl border border-[#E5DED4] bg-[#F8F5F0] px-6 font-display text-lg font-medium text-[#333333] transition-colors hover:border-[#8B1E2D] hover:text-[#8B1E2D]"
+            >
+              {brand}
+            </Link>
+          ))}
+        </AutoMarquee>
+      </section>
+
+      {/* 10. Kitchenware Buying & Care Guides */}
+      <section className="below-fold-section mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mb-8 text-center">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#8B1E2D] uppercase">
+            Expert Tips
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-medium text-[#333333] sm:text-3xl">
+            Buying &amp; Care Guides
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {CARE_GUIDES.map((guide) => (
+            <article
+              key={guide.title}
+              className="flex h-full flex-col rounded-2xl border border-[#E5DED4] bg-white p-6 transition-colors hover:border-[#8B1E2D]/40"
+            >
+              <span className="inline-flex w-fit rounded-full bg-[#F6EAEC] px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#8B1E2D] uppercase">
+                {guide.tag}
+              </span>
+              <h3 className="mt-3 font-display text-lg leading-snug font-medium text-[#333333]">
+                {guide.title}
+              </h3>
+              <p className="mt-2 flex-1 text-xs leading-relaxed text-[#5F5A54] sm:text-sm">
+                {guide.summary}
+              </p>
+              <Link
+                to={guide.to}
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B1E2D] hover:underline"
+              >
+                {guide.linkLabel}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 11. Customer Reviews Auto-Scrolling Marquee */}
+      <section className="below-fold-section border-y border-[#E5DED4] bg-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <div className="mb-2 inline-flex justify-center">
+              <StarRating rating={4.9} count={520} size="md" />
+            </div>
+            <h2 className="font-display text-2xl font-medium text-[#333333] sm:text-3xl">
+              Trusted by families in {BUSINESS_CONFIG.city}
+            </h2>
+          </div>
+
+          <AutoMarquee duration={46} gapClass="gap-5" label="Customer reviews carousel" theme="light">
+            {marqueeReviews.map((rev) => (
+              <blockquote
+                key={rev.id}
+                className="flex w-[300px] shrink-0 flex-col rounded-2xl border border-[#E5DED4] bg-[#F8F5F0] p-6 sm:w-[350px]"
+              >
+                <StarRating rating={rev.rating} showValue={false} size="sm" />
+                <p className="mt-3.5 flex-1 text-sm leading-relaxed text-[#333333]">
+                  “{rev.quote}”
+                </p>
+                <footer className="mt-4 border-t border-[#E5DED4] pt-3">
+                  <p className="text-sm font-semibold text-[#333333]">{rev.author}</p>
+                  <p className="text-xs text-[#78716A]">
+                    {rev.location} · {rev.product}
+                  </p>
+                </footer>
+              </blockquote>
             ))}
           </AutoMarquee>
         </div>
       </section>
 
-      {/* =================================================================
-          7. AUTO-SCROLLING VERIFIED CUSTOMER REVIEWS
-          ================================================================= */}
-      <section className="below-fold-section mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      {/* 12. Frequently Asked Questions (Accessible Button Accordion) */}
+      <section className="below-fold-section mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
-          <div className="mb-2 inline-flex justify-center">
-            <StarRating rating={4.9} count={520} size="md" />
-          </div>
-          <h2 className="font-display text-2xl font-medium text-[#17201C] sm:text-3xl">
-            Loved by families in {BUSINESS_CONFIG.city}
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#8B1E2D] uppercase">
+            Quick Answers
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-medium text-[#333333] sm:text-3xl">
+            Frequently Asked Questions
           </h2>
         </div>
 
-        <AutoMarquee duration={46} gapClass="gap-5" label="Customer reviews carousel" theme="light">
-          {marqueeReviews.map((rev) => (
-            <blockquote
-              key={rev.id}
-              className="flex w-[300px] shrink-0 flex-col rounded-3xl border border-[#E6EBE6] bg-white p-6 shadow-[0_6px_20px_rgba(23,32,28,0.04)] sm:w-[350px]"
-            >
-              <StarRating rating={rev.rating} showValue={false} size="sm" />
-              <p className="mt-3.5 flex-1 text-sm leading-relaxed text-[#17201C]">
-                “{rev.quote}”
-              </p>
-              <footer className="mt-4 border-t border-[#E6EBE6] pt-3">
-                <p className="text-sm font-semibold text-[#17201C]">{rev.author}</p>
-                <p className="text-xs text-[#707C75]">
-                  {rev.location} · {rev.product}
-                </p>
-              </footer>
-            </blockquote>
-          ))}
-        </AutoMarquee>
+        <div className="space-y-3">
+          {HOME_FAQS.map((faq, idx) => {
+            const isOpen = openFaq === idx;
+            return (
+              <div
+                key={faq.q}
+                className="overflow-hidden rounded-2xl border border-[#E5DED4] bg-white"
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenFaq(isOpen ? null : idx)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#333333] transition-colors hover:bg-[#F8F5F0]/60 sm:px-6 sm:text-[15px]"
+                >
+                  <span>{faq.q}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[#8B1E2D] transition-transform duration-200 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {isOpen && (
+                  <div className="border-t border-[#F1EBE2] px-5 pt-3 pb-4 text-xs leading-relaxed text-[#5F5A54] sm:px-6 sm:text-sm">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="mt-5 text-center text-xs text-[#78716A]">
+          Read full terms in our{' '}
+          <Link to="/returns-policy" className="font-semibold text-[#8B1E2D] underline">
+            Return &amp; Refund Policy
+          </Link>
+          .
+        </p>
       </section>
 
-      {/* =================================================================
-          8. COMPACT LOCAL SHOWROOM CTA (Bahadurgarh Verified Data)
-          ================================================================= */}
-      <section className="below-fold-section mx-auto max-w-6xl px-4 pt-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
+      {/* 8. Local Showroom & Verified Business Info Card */}
+      <section className="below-fold-section mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="grid grid-cols-1 items-center gap-6 rounded-[32px] border border-[#DCE4DD] bg-[#ECF2ED] p-7 sm:p-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-6 rounded-3xl border border-[#E5DED4] bg-white p-7 shadow-xs sm:p-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex rounded-full bg-white px-3 py-1 text-[11px] font-semibold tracking-wider text-[#45624B] uppercase">
+              <span className="inline-flex rounded-full bg-[#F6EAEC] px-3 py-1 text-[11px] font-semibold tracking-wider text-[#8B1E2D] uppercase">
                 Owner: {BUSINESS_CONFIG.ownerName} · GSTIN: {BUSINESS_CONFIG.gstNumber}
               </span>
-              <h2 className="mt-3 font-display text-2xl font-medium text-[#17201C] sm:text-3xl">
+              <h2 className="mt-3 font-display text-2xl font-medium text-[#333333] sm:text-3xl">
                 Visit our {BUSINESS_CONFIG.city} showroom.
               </h2>
-              <div className="mt-4 flex flex-col gap-2 text-sm text-[#17201C] sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <p className="mt-2 max-w-xl text-sm text-[#5F5A54]">
+                {BUSINESS_CONFIG.yearsInBusiness} years of honest pricing, branded cookware warranties, and corporate gifting support.
+              </p>
+              <div className="mt-4 flex flex-col gap-2 text-sm text-[#333333] sm:flex-row sm:flex-wrap sm:gap-x-6">
                 <a
                   href={BUSINESS_CONFIG.googleMapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-[#45624B] hover:underline"
+                  className="inline-flex items-center gap-2 hover:text-[#8B1E2D] hover:underline"
                 >
-                  <MapPin className="h-4 w-4 text-[#587A5F]" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-[#8B1E2D]" aria-hidden="true" />
                   {BUSINESS_CONFIG.fullAddress}
                 </a>
-                <span className="inline-flex items-center gap-2 text-[#56615B]">
-                  <Clock className="h-4 w-4 text-[#587A5F]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 text-[#5F5A54]">
+                  <Clock className="h-4 w-4 text-[#8B1E2D]" aria-hidden="true" />
                   {BUSINESS_CONFIG.hoursShort}
                 </span>
               </div>
@@ -498,7 +623,7 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-col gap-2.5 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
               <a
                 href={`tel:${BUSINESS_CONFIG.phoneHref}`}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#587A5F] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#45624B] sm:text-sm lg:w-64"
+                className="btn-shimmer inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#8B1E2D] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#6B1622] lg:w-64"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call {BUSINESS_CONFIG.phoneDisplay}
@@ -507,7 +632,7 @@ export const HomePage: React.FC = () => {
                 href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=Hello%20Aashirwad%20Bartan%2C%20I%20would%20like%20help%20choosing%20cookware.`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#17201C]/15 bg-white px-6 text-xs font-semibold text-[#17201C] hover:border-[#587A5F] hover:text-[#45624B] sm:text-sm lg:w-64"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#333333]/20 bg-[#F8F5F0] px-6 text-sm font-semibold text-[#333333] hover:border-[#8B1E2D] hover:text-[#8B1E2D] lg:w-64"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Chat on WhatsApp

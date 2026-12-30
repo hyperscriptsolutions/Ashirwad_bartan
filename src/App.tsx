@@ -38,7 +38,7 @@ const ScrollToTop: React.FC = () => {
 
 const RouteFallback: React.FC = () => (
   <div className="mx-auto flex min-h-[50vh] max-w-7xl items-center justify-center px-4 py-16">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E4DFD6] border-t-[#B86B3E]" aria-label="Loading page" />
+    <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5DED4] border-t-[#8B1E2D]" aria-label="Loading page" />
   </div>
 );
 
@@ -47,10 +47,10 @@ export const App: React.FC = () => {
     <StoreProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="flex min-h-dvh flex-col bg-[#F9FAF8]">
+        <div className="flex min-h-dvh flex-col bg-[#F8F5F0]">
           <a
             href="#main-content"
-            className="visually-hidden fixed top-2 left-2 z-50 rounded-full bg-[#1F1C18] px-4 py-2 text-xs font-semibold text-white"
+            className="visually-hidden fixed top-2 left-2 z-50 rounded-full bg-[#333333] px-4 py-2 text-xs font-semibold text-white"
           >
             Skip to main content
           </a>

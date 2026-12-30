@@ -109,7 +109,7 @@ export const AutoCarousel: React.FC<AutoCarouselProps> = ({
             <span
               key={i}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === activeDot ? 'w-6 bg-[#B86B3E]' : 'w-1.5 bg-[#D6CEC2]'
+                i === activeDot ? 'w-6 bg-[#8B1E2D]' : 'w-1.5 bg-[#D6CEC2]'
               }`}
             />
           ))}
@@ -120,7 +120,7 @@ export const AutoCarousel: React.FC<AutoCarouselProps> = ({
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? `Play ${label}` : `Pause ${label}`}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E4DFD6] bg-white text-[#5C554C] transition-colors hover:border-[#B86B3E] hover:text-[#1F1C18]"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5DED4] bg-white text-[#5F5A54] transition-colors hover:border-[#8B1E2D] hover:text-[#333333]"
           >
             {paused ? (
               <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
@@ -132,7 +132,7 @@ export const AutoCarousel: React.FC<AutoCarouselProps> = ({
             type="button"
             onClick={() => scrollStep(-1)}
             aria-label={`Previous ${label}`}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E4DFD6] bg-white text-[#1F1C18] transition-colors hover:border-[#B86B3E] hover:bg-[#F6ECE4]"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5DED4] bg-white text-[#333333] transition-colors hover:border-[#8B1E2D] hover:bg-[#F6EAEC]"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -140,7 +140,7 @@ export const AutoCarousel: React.FC<AutoCarouselProps> = ({
             type="button"
             onClick={() => scrollStep(1)}
             aria-label={`Next ${label}`}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E4DFD6] bg-white text-[#1F1C18] transition-colors hover:border-[#B86B3E] hover:bg-[#F6ECE4]"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5DED4] bg-white text-[#333333] transition-colors hover:border-[#8B1E2D] hover:bg-[#F6EAEC]"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
