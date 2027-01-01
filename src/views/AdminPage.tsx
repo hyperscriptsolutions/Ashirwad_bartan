@@ -20,6 +20,7 @@ import {
   Lock,
   LogOut,
   Mail,
+  Menu,
   MessageCircle,
   MessageSquareQuote,
   PackagePlus,
@@ -128,6 +129,16 @@ export const AdminPage: React.FC = () => {
   const [showPw, setShowPw] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileSidebarOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileSidebarOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileSidebarOpen]);
 
   // Product Filters & CRUD State
   const [prodSearch, setProdSearch] = useState('');
@@ -766,7 +777,7 @@ export const AdminPage: React.FC = () => {
     { id: 'payments', perm: 'payments', label: 'Payments', icon: CreditCard },
     { id: 'shipping', perm: 'shipping', label: 'Shipping', icon: Truck },
     { id: 'reviews', perm: 'reviews', label: 'Reviews', icon: MessageSquareQuote },
-    { id: 'content', perm: 'content', label: 'Website CMS', icon: FileText },
+    { id: 'content', perm: 'content', label: 'Hero Banners & CMS', icon: FileText },
     { id: 'reports', perm: 'reports', label: 'Reports & Backup', icon: BarChart3 },
     { id: 'users', perm: 'users', label: 'Admin Users', icon: Shield },
     { id: 'settings', perm: 'settings', label: 'Brands, Promos & Settings', icon: Settings },
@@ -823,28 +834,133 @@ export const AdminPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Navigation Tabs (17-Module Suite) */}
-      <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
-        {navTabs.map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setActiveTab(id)}
-            className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors ${
-              activeTab === id
-                ? 'bg-[#8B1E2D] text-white'
-                : 'border border-[#E5DED4] bg-white text-[#333333] hover:border-[#8B1E2D]'
-            }`}
-          >
-            <Icon className="h-3.5 w-3.5" aria-hidden={true} />
-            {label}
-          </button>
-        ))}
+      {/* Mobile/Tablet Compact Admin Menu Trigger */}
+      <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[#E5DED4] bg-white px-4 py-3 shadow-[0_2px_10px_rgba(51,51,51,0.03)] lg:hidden">
+        <div className="flex min-w-0 items-center gap-2.5">
+          {(() => {
+            const current = navTabs.find((t) => t.id === activeTab) || navTabs[0];
+            const CurrentIcon = current?.icon || LayoutDashboard;
+            return (
+              <>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F6EAEC] text-[#8B1E2D]">
+                  <CurrentIcon className="h-4 w-4" aria-hidden={true} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold tracking-wider text-[#78716A] uppercase">
+                    Admin Section
+                  </p>
+                  <p className="truncate text-sm font-bold text-[#333333]">
+                    {current?.label || 'Overview'}
+                  </p>
+                </div>
+              </>
+            );
+          })()}
+        </div>
+        <button
+          type="button"
+          onClick={() => setMobileSidebarOpen(true)}
+          aria-expanded={mobileSidebarOpen}
+          aria-label="Open admin menu"
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#8B1E2D] px-4 text-xs font-semibold text-white hover:bg-[#6F1623]"
+        >
+          <Menu className="h-4 w-4" aria-hidden={true} />
+          Menu
+        </button>
       </div>
 
+      {/* Mobile/Tablet Slide-Over Vertical Navigation Drawer */}
+      {mobileSidebarOpen && (
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Admin navigation menu"
+        >
+          <button
+            type="button"
+            aria-label="Close admin menu backdrop"
+            onClick={() => setMobileSidebarOpen(false)}
+            className="fixed inset-0 cursor-pointer bg-black/45 backdrop-blur-[2px]"
+          />
+          <aside className="relative z-10 flex h-full w-[280px] max-w-[85vw] flex-col bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E5DED4] bg-[#F8F5F0] px-5 py-4">
+              <div>
+                <p className="text-[10px] font-semibold tracking-[0.14em] text-[#8B1E2D] uppercase">
+                  Store Management
+                </p>
+                <p className="font-display text-lg font-semibold text-[#333333]">
+                  Admin Menu
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileSidebarOpen(false)}
+                aria-label="Close admin menu"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E5DED4] bg-white text-[#333333] hover:bg-[#F6EAEC] hover:text-[#8B1E2D]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <nav className="flex-1 overflow-y-auto p-3">
+              <ul className="flex flex-col gap-1">
+                {navTabs.map(({ id, label, icon: Icon }) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(id);
+                        setMobileSidebarOpen(false);
+                      }}
+                      className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left text-sm font-semibold transition-colors ${
+                        activeTab === id
+                          ? 'bg-[#8B1E2D] text-white shadow-xs'
+                          : 'text-[#333333] hover:bg-[#F8F5F0] hover:text-[#8B1E2D]'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden={true} />
+                      <span className="truncate">{label}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+        </div>
+      )}
+
+      {/* Vertical Sidebar Navigation + Content Layout (17-Module Suite) */}
+      <div className="mt-5 flex flex-col gap-6 lg:mt-6 lg:flex-row lg:items-start">
+        <aside
+          aria-label="Admin navigation"
+          className="hidden w-full shrink-0 lg:sticky lg:top-28 lg:block lg:w-[240px]"
+        >
+          <nav className="rounded-3xl border border-[#E5DED4] bg-white p-2.5 shadow-[0_2px_12px_rgba(51,51,51,0.03)]">
+            <ul className="flex flex-col gap-1">
+              {navTabs.map(({ id, label, icon: Icon }) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab(id)}
+                    className={`flex w-full cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
+                      activeTab === id
+                        ? 'bg-[#8B1E2D] text-white shadow-xs'
+                        : 'text-[#333333] hover:bg-[#F8F5F0] hover:text-[#8B1E2D]'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden={true} />
+                    <span className="truncate">{label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+
+        <div className="min-w-0 flex-1">
       {/* 1. OVERVIEW TAB (Upgraded 14-KPI + Graph + Widgets) */}
       {activeTab === 'overview' && (
-        <div className="mt-8">
+        <div>
           <AdminDashboardTab
             onQuickAddProduct={() => { setActiveTab('products'); openCreateProduct(); }}
             onQuickAddCategory={() => { setActiveTab('categories'); openCreateCategory(); }}
@@ -856,7 +972,7 @@ export const AdminPage: React.FC = () => {
 
       {/* 2. PRODUCTS CRUD TAB */}
       {activeTab === 'products' && (
-        <div className="mt-8 space-y-5">
+        <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-1 flex-wrap items-center gap-2.5">
               <div className="relative min-w-[210px] flex-1 max-w-xs">
@@ -1167,7 +1283,7 @@ export const AdminPage: React.FC = () => {
 
       {/* 3. CATEGORIES FULL CRUD TAB */}
       {activeTab === 'categories' && (
-        <div className="mt-8 space-y-5">
+        <div className="space-y-5">
           <div className="flex items-center justify-between">
             <p className="text-sm text-[#5F5A54]">
               Add, edit, or remove categories — updates live in the homepage grid, navigation bar, and shop filters.
@@ -1272,7 +1388,7 @@ export const AdminPage: React.FC = () => {
 
       {/* 4. ORDERS FULL CRUD TAB */}
       {activeTab === 'orders' && (
-        <div className="mt-8 space-y-5">
+        <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-1 flex-wrap gap-2.5">
               <div className="relative min-w-[200px] max-w-xs flex-1">
@@ -1445,21 +1561,21 @@ export const AdminPage: React.FC = () => {
       )}
 
       {/* NEW MODULAR ADMIN TABS (Modules 5–17) */}
-      {activeTab === 'inventory' && <div className="mt-8"><AdminInventoryTab /></div>}
-      {activeTab === 'customers' && <div className="mt-8"><AdminCustomersTab /></div>}
-      {activeTab === 'cross_sell' && <div className="mt-8"><AdminCrossSellTab /></div>}
-      {activeTab === 'payments' && <div className="mt-8"><AdminPaymentsShippingTab mode="payments" /></div>}
-      {activeTab === 'shipping' && <div className="mt-8"><AdminPaymentsShippingTab mode="shipping" /></div>}
-      {activeTab === 'reviews' && <div className="mt-8"><AdminReviewsContentTab mode="reviews" /></div>}
-      {activeTab === 'content' && <div className="mt-8"><AdminReviewsContentTab mode="content" /></div>}
-      {activeTab === 'reports' && <div className="mt-8"><AdminReportsUsersTab mode="reports" /></div>}
-      {activeTab === 'users' && <div className="mt-8"><AdminReportsUsersTab mode="users" /></div>}
+      {activeTab === 'inventory' && <AdminInventoryTab />}
+      {activeTab === 'customers' && <AdminCustomersTab />}
+      {activeTab === 'cross_sell' && <AdminCrossSellTab />}
+      {activeTab === 'payments' && <AdminPaymentsShippingTab mode="payments" />}
+      {activeTab === 'shipping' && <AdminPaymentsShippingTab mode="shipping" />}
+      {activeTab === 'reviews' && <AdminReviewsContentTab mode="reviews" />}
+      {activeTab === 'content' && <AdminReviewsContentTab mode="content" />}
+      {activeTab === 'reports' && <AdminReportsUsersTab mode="reports" />}
+      {activeTab === 'users' && <AdminReportsUsersTab mode="users" />}
 
       <InvoiceModal order={invoiceOrder} onClose={() => setInvoiceOrder(null)} />
 
       {/* 5. BRANDS, PROMOS & STORE SETTINGS TAB */}
       {activeTab === 'settings' && (
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Brands CRUD */}
           <div className="rounded-3xl border border-[#E5DED4] bg-white p-6">
             <h2 className="font-display text-xl font-medium text-[#333333]">Manage Brands</h2>
@@ -1561,6 +1677,8 @@ export const AdminPage: React.FC = () => {
           </form>
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 };

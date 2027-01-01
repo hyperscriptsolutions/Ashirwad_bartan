@@ -5,6 +5,7 @@ import {
   CartItem,
   CategoryInfo,
   CustomerUser,
+  HeroSlide,
   OrderRecord,
   OrderStatus,
   Product,
@@ -14,6 +15,7 @@ import {
 } from '../types/store';
 import { PRODUCTS } from '../data/products';
 import { BRANDS, CATEGORIES } from '../data/categories';
+import { DEFAULT_HERO_SLIDES } from '../data/heroSlides';
 import { BUSINESS_CONFIG } from '../config/business';
 import { ALL_ADMIN_MODULES, api, checkApiHealth, getAdminToken, setAdminToken } from '../lib/api';
 
@@ -95,7 +97,11 @@ interface StoreContextValue {
   savePromoCode: (code: string, rule: PromoRule) => void;
   deletePromoCode: (code: string) => void;
 
-  // Settings
+  // Settings & Hero Banners
+  heroSlides: HeroSlide[];
+  addHeroSlide: (slide: HeroSlide) => void;
+  deleteHeroSlide: (id: string) => void;
+  resetHeroSlides: () => void;
   updateStoreSettings: (patch: Partial<StoreSettings>) => void;
   resetCatalogChanges: () => void;
 
@@ -138,6 +144,7 @@ const STORAGE_KEYS = {
   brands: 'aashirwad_brands_v1',
   promos: 'aashirwad_promos_v1',
   settings: 'aashirwad_settings_v1',
+  heroSlides: 'aashirwad_hero_slides_v1',
   adminSession: 'aashirwad_admin_session_v1',
   customerUser: 'aashirwad_customer_v1',
 };
@@ -188,6 +195,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [allBrands, setAllBrands] = useState<string[]>(BRANDS);
   const [promoCodes, setPromoCodes] = useState<Record<string, PromoRule>>(BUSINESS_CONFIG.promoCodes);
   const [storeSettings, setStoreSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
+  const [heroSlides, setHeroSlides] = useState<HeroSlide[]>(DEFAULT_HERO_SLIDES);
 
   // Auth & Backend connectivity
   const [apiConnected, setApiConnected] = useState(false);
@@ -215,6 +223,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setAllBrands(loadJSON(STORAGE_KEYS.brands, BRANDS));
     setPromoCodes(loadJSON(STORAGE_KEYS.promos, BUSINESS_CONFIG.promoCodes));
     setStoreSettings(loadJSON(STORAGE_KEYS.settings, DEFAULT_SETTINGS));
+    setHeroSlides(loadJSON(STORAGE_KEYS.heroSlides, DEFAULT_HERO_SLIDES));
     setCustomerUser(loadJSON(STORAGE_KEYS.customerUser, null));
     try {
       if (sessionStorage.getItem(STORAGE_KEYS.adminSession) === 'true') {
@@ -245,6 +254,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.brands, JSON.stringify(allBrands)); } catch {} }, [hydrated, allBrands]);
   useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.promos, JSON.stringify(promoCodes)); } catch {} }, [hydrated, promoCodes]);
   useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(storeSettings)); } catch {} }, [hydrated, storeSettings]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.heroSlides, JSON.stringify(heroSlides)); } catch {} }, [hydrated, heroSlides]);
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -305,7 +315,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         products: Array<Record<string, unknown>>;
         categories: Array<Record<string, unknown>>;
         brands: Array<Record<string, unknown>>;
-        content?: { settings?: Partial<StoreSettings> } | null;
+        content?: { settings?: Partial<StoreSettings>; heroBanners?: HeroSlide[] } | null;
       }>('/catalog');
       if (Array.isArray(data.products) && data.products.length > 0) {
         const mapped: Product[] = data.products.map((p) => {
@@ -391,6 +401,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       if (data.content?.settings) {
         setStoreSettings((prev) => ({ ...prev, ...data.content!.settings }));
+      }
+      if (Array.isArray(data.content?.heroBanners) && data.content.heroBanners.length > 0) {
+        setHeroSlides(data.content.heroBanners);
       }
     } catch {
       // Keep local snapshot cleanly on network/empty error
@@ -646,6 +659,27 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [showToast]
   );
 
+  const addHeroSlide = useCallback(
+    (slide: HeroSlide) => {
+      setHeroSlides((prev) => [...prev, slide]);
+      showToast('Hero banner added to homepage');
+    },
+    [showToast]
+  );
+
+  const deleteHeroSlide = useCallback(
+    (id: string) => {
+      setHeroSlides((prev) => prev.filter((s) => s.id !== id));
+      showToast('Hero banner removed from homepage');
+    },
+    [showToast]
+  );
+
+  const resetHeroSlides = useCallback(() => {
+    setHeroSlides(DEFAULT_HERO_SLIDES);
+    showToast('Hero banners reset to defaults');
+  }, [showToast]);
+
   const resetCatalogChanges = useCallback(() => {
     setCustomProducts([]);
     setProductOverrides({});
@@ -656,6 +690,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setAllBrands(BRANDS);
     setPromoCodes(BUSINESS_CONFIG.promoCodes);
     setStoreSettings(DEFAULT_SETTINGS);
+    setHeroSlides(DEFAULT_HERO_SLIDES);
     showToast('All catalog & settings reset to defaults');
   }, [showToast]);
 
@@ -817,6 +852,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       savePromoCode,
       deletePromoCode,
       updateStoreSettings,
+      heroSlides,
+      addHeroSlide,
+      deleteHeroSlide,
+      resetHeroSlides,
       resetCatalogChanges,
       apiConnected,
       adminUser,
@@ -870,6 +909,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       savePromoCode,
       deletePromoCode,
       updateStoreSettings,
+      heroSlides,
+      addHeroSlide,
+      deleteHeroSlide,
+      resetHeroSlides,
       resetCatalogChanges,
       apiConnected,
       adminUser,

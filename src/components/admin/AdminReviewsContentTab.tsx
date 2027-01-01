@@ -1,8 +1,11 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { Check, FileText, MessageSquareQuote, Plus, Save, Star, Trash2, X } from 'lucide-react';
+import { Check, FileText, Image as ImageIcon, MessageSquareQuote, Plus, RotateCcw, Save, Star, Trash2, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { api, getAdminToken } from '../../lib/api';
+import { HeroSlide } from '../../types/store';
+import { ImageUploader } from '../ImageUploader';
+import { OptimizedPicture } from '../OptimizedPicture';
 
 interface ReviewRow {
   _id?: string;
@@ -19,9 +22,29 @@ interface ReviewRow {
 }
 
 export const AdminReviewsContentTab: React.FC<{ mode: 'reviews' | 'content' }> = ({ mode }) => {
-  const { customReviews, storeSettings, updateStoreSettings, apiConnected, showToast } = useStore();
+  const {
+    customReviews,
+    storeSettings,
+    updateStoreSettings,
+    heroSlides,
+    addHeroSlide,
+    deleteHeroSlide,
+    resetHeroSlides,
+    apiConnected,
+    showToast,
+  } = useStore();
   const [liveReviews, setLiveReviews] = useState<ReviewRow[] | null>(null);
   const [ratingFilter, setRatingFilter] = useState('all');
+
+  // Hero Banner Add form state
+  const [bannerFormOpen, setBannerFormOpen] = useState(false);
+  const [bImages, setBImages] = useState<string[]>(['hero-burgundy-steel']);
+  const [bMode, setBMode] = useState<HeroSlide['mode']>('editorial');
+  const [bTitle, setBTitle] = useState('');
+  const [bSubtitle, setBSubtitle] = useState('');
+  const [bCtaLabel, setBCtaLabel] = useState('Shop Now');
+  const [bCtaTo, setBCtaTo] = useState('/shop');
+  const [bAlt, setBAlt] = useState('');
 
   // CMS Content State
   const [aboutUs, setAboutUs] = useState('Aashirwad Bartan & Kitchenware has proudly served Bahadurgarh & Haryana households for over 7 years with authentic stainless steel, copper, brass, cookware, and appliances.');
@@ -183,6 +206,50 @@ export const AdminReviewsContentTab: React.FC<{ mode: 'reviews' | 'content' }> =
     );
   }
 
+  const syncBannersToDb = async (nextBanners: HeroSlide[]) => {
+    if (!apiConnected || !getAdminToken()) return;
+    try {
+      await api.put('/admin/content', { heroBanners: nextBanners });
+    } catch {
+      // local state already updated
+    }
+  };
+
+  const handleAddHeroBanner = async () => {
+    const img = bImages[0];
+    if (!img) {
+      showToast('Please upload or pick a hero banner image.');
+      return;
+    }
+    const slide: HeroSlide = {
+      id: `hero-${Date.now()}`,
+      imageBase: img,
+      alt: bAlt.trim() || bTitle.trim() || 'Aashirwad hero banner',
+      mode: bMode,
+      title: bMode === 'editorial' ? bTitle.trim() || undefined : undefined,
+      subtitle: bMode === 'editorial' ? bSubtitle.trim() || undefined : undefined,
+      ctaLabel: bCtaLabel.trim() || 'Shop Now',
+      ctaTo: bCtaTo.trim() || '/shop',
+    };
+    addHeroSlide(slide);
+    await syncBannersToDb([...heroSlides, slide]);
+    setBTitle('');
+    setBSubtitle('');
+    setBAlt('');
+    setBCtaLabel('Shop Now');
+    setBCtaTo('/shop');
+    setBannerFormOpen(false);
+  };
+
+  const handleDeleteHeroBanner = async (id: string) => {
+    if (heroSlides.length <= 1) {
+      showToast('Keep at least 1 hero banner on the homepage.');
+      return;
+    }
+    deleteHeroSlide(id);
+    await syncBannersToDb(heroSlides.filter((s) => s.id !== id));
+  };
+
   const handleSaveContent = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -190,6 +257,7 @@ export const AdminReviewsContentTab: React.FC<{ mode: 'reviews' | 'content' }> =
       updateStoreSettings({ phoneDisplay, whatsappNumber });
       if (apiConnected && getAdminToken()) {
         await api.put('/admin/content', {
+          heroBanners: heroSlides,
           aboutUs,
           footerText,
           socials: { instagram, facebook, youtube },
@@ -217,11 +285,137 @@ export const AdminReviewsContentTab: React.FC<{ mode: 'reviews' | 'content' }> =
           <h2 className="flex items-center gap-2 font-display text-lg font-bold text-[#333333]">
             <FileText className="h-5 w-5 text-[#8B1E2D]" /> Website Content CMS
           </h2>
-          <p className="text-xs text-[#78716A]">Manage About Us, Contact, FAQs, Footer, Social Links & Legal Policies without editing code.</p>
+          <p className="text-xs text-[#78716A]">Manage Hero Banners, About Us, Contact, FAQs, Footer, Social Links &amp; Legal Policies without editing code.</p>
         </div>
         <button type="submit" disabled={saving} className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#8B1E2D] px-5 py-2 text-xs font-semibold text-white hover:bg-[#6F1623] disabled:opacity-60">
           <Save className="h-3.5 w-3.5" /> {saving ? 'Saving...' : 'Publish Changes'}
         </button>
+      </div>
+
+      {/* HERO BANNERS MANAGER (Add / Delete live homepage slides) */}
+      <div className="space-y-4 rounded-3xl border border-[#E5DED4] bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="flex items-center gap-2 font-display text-base font-bold text-[#333333]">
+              <ImageIcon className="h-4 w-4 text-[#8B1E2D]" /> Hero Banners ({heroSlides.length})
+            </h3>
+            <p className="text-xs text-[#78716A]">Add new hero slides or delete existing ones — changes update immediately on the homepage.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                resetHeroSlides();
+                setBannerFormOpen(false);
+              }}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#E5DED4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#5C5550] hover:border-[#8B1E2D] hover:text-[#8B1E2D]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" /> Reset Default Slides
+            </button>
+            <button
+              type="button"
+              onClick={() => setBannerFormOpen((o) => !o)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#8B1E2D] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#6F1623]"
+            >
+              <Plus className="h-3.5 w-3.5" /> {bannerFormOpen ? 'Close Form' : 'Add Hero Banner'}
+            </button>
+          </div>
+        </div>
+
+        {bannerFormOpen && (
+          <div className="space-y-4 rounded-2xl border border-[#8B1E2D]/30 bg-[#F8F5F0]/70 p-4 text-xs">
+            <ImageUploader images={bImages} onChange={setBImages} multiple={false} label="Hero Banner Image (Upload from Device, Paste URL, or Studio Library)" />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <label className="mb-1 block font-semibold">Banner Style</label>
+                <select value={bMode} onChange={(e) => setBMode(e.target.value as HeroSlide['mode'])} className="h-9 w-full rounded-xl border border-[#D8D0C5] bg-white px-3">
+                  <option value="editorial">Editorial (Show Heading + Subtitle)</option>
+                  <option value="baked-light">Artwork Only (Light Image, Dark Button)</option>
+                  <option value="baked-dark">Artwork Only (Dark Image, White Button)</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block font-semibold">Button Text</label>
+                <input value={bCtaLabel} onChange={(e) => setBCtaLabel(e.target.value)} placeholder="Shop Now" className="h-9 w-full rounded-xl border border-[#D8D0C5] bg-white px-3" />
+              </div>
+              <div>
+                <label className="mb-1 block font-semibold">Button Link</label>
+                <input value={bCtaTo} onChange={(e) => setBCtaTo(e.target.value)} placeholder="/shop or /category/cookware" className="h-9 w-full rounded-xl border border-[#D8D0C5] bg-white px-3" />
+              </div>
+              {bMode === 'editorial' && (
+                <>
+                  <div>
+                    <label className="mb-1 block font-semibold">Heading</label>
+                    <input value={bTitle} onChange={(e) => setBTitle(e.target.value)} placeholder="e.g. Festive Cookware Sale" className="h-9 w-full rounded-xl border border-[#D8D0C5] bg-white px-3" />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold">Subtitle</label>
+                    <input value={bSubtitle} onChange={(e) => setBSubtitle(e.target.value)} placeholder="Up to 25% off stainless steel sets" className="h-9 w-full rounded-xl border border-[#D8D0C5] bg-white px-3" />
+                  </div>
+                </>
+              )}
+              <div>
+                <label className="mb-1 block font-semibold">Alt Text (SEO)</label>
+                <input value={bAlt} onChange={(e) => setBAlt(e.target.value)} placeholder="Describe the banner photo" className="h-9 w-full rounded-xl border border-[#D8D0C5] bg-white px-3" />
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => void handleAddHeroBanner()}
+                className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#8B1E2D] px-5 text-xs font-semibold text-white hover:bg-[#6F1623]"
+              >
+                <Plus className="h-3.5 w-3.5" /> Add Slide to Homepage
+              </button>
+              <button
+                type="button"
+                onClick={() => setBannerFormOpen(false)}
+                className="h-9 cursor-pointer rounded-full border border-[#D8D0C5] bg-white px-4 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {heroSlides.map((slide, idx) => (
+            <div key={slide.id} className="overflow-hidden rounded-2xl border border-[#E5DED4] bg-[#F8F5F0]/40">
+              <div className="relative aspect-[16/9] w-full bg-[#F2ECE3]">
+                <OptimizedPicture
+                  base={slide.imageBase}
+                  alt={slide.alt}
+                  widths={[400, 800]}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  width={480}
+                  height={270}
+                  className="block h-full w-full"
+                  imgClassName="h-full w-full object-cover"
+                />
+                <span className="absolute top-2 left-2 rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                  Slide #{idx + 1}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void handleDeleteHeroBanner(slide.id)}
+                  aria-label={`Delete hero banner ${idx + 1}`}
+                  title="Delete banner"
+                  className="absolute top-2 right-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/95 text-rose-700 shadow-sm hover:bg-rose-600 hover:text-white"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="p-3 text-xs">
+                <p className="truncate font-semibold text-[#333333]">
+                  {slide.title || slide.alt}
+                </p>
+                <p className="mt-0.5 text-[11px] text-[#78716A]">
+                  {slide.ctaLabel} → <span className="text-[#8B1E2D]">{slide.ctaTo}</span>
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">

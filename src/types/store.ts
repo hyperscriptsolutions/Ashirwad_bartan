@@ -151,6 +151,17 @@ export interface PromoRule {
   maxDiscount: number;
 }
 
+export interface HeroSlide {
+  id: string;
+  imageBase: string;
+  alt: string;
+  mode: 'editorial' | 'baked-light' | 'baked-dark';
+  title?: string;
+  subtitle?: string;
+  ctaLabel: string;
+  ctaTo: string;
+}
+
 export interface StoreSettings {
   freeDeliveryThreshold: number;
   standardDeliveryFee: number;

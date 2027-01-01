@@ -72,8 +72,8 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* All Shop Categories */}
-          <div>
+          {/* All Shop Categories (hidden on mobile phones for a cleaner compact footer) */}
+          <div className="hidden md:block">
             <h2 className="font-sans text-xs font-semibold tracking-[0.14em] text-[#D4955F] uppercase">
               All {allCategories.length} Categories
             </h2>
@@ -118,8 +118,8 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Newsletter */}
-          <div>
+          {/* Newsletter (hidden on mobile phones for a cleaner compact footer) */}
+          <div className="hidden md:block">
             <h2 className="font-sans text-xs font-semibold tracking-[0.14em] text-[#D4955F] uppercase">
               Care Guides &amp; Offers
             </h2>

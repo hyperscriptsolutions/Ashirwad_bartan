@@ -227,7 +227,7 @@ export const AdminDashboardTab: React.FC<{
       </div>
 
       {/* 14 KPI Dashboard Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         <KpiCard label="Total Revenue" value={formatINR(s.totalRevenue)} icon={<IndianRupee className="h-4 w-4" />} tone="burgundy" />
         <KpiCard label="Today's Revenue" value={formatINR(s.todayRevenue)} icon={<TrendingUp className="h-4 w-4" />} tone="success" />
         <KpiCard label="Monthly Revenue" value={formatINR(s.monthRevenue)} icon={<Calendar className="h-4 w-4" />} />
