@@ -1,0 +1,2371 @@
+{
+  "categories": [
+    {
+      "slug": "stainless-steel-utensils",
+      "name": "Stainless Steel Utensils",
+      "shortName": "Stainless Steel",
+      "group": "Cookware & Metals",
+      "description": "Heavy-gauge tri-ply kadhais, patilas, topes, saucepans, and storage dabbas crafted with 304 food-grade stainless steel for safe, everyday Indian cooking.",
+      "imageBase": "cat-stainless-steel",
+      "alt": "Tri-ply stainless steel kadhai, frying pan, and saucepan set on a warm off-white surface",
+      "featuredMaterials": [
+        "Tri-ply Stainless Steel",
+        "304 Stainless Steel"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Tri-ply Kadhais",
+          "query": "kadhai"
+        },
+        {
+          "label": "Cookware Sets",
+          "query": "set"
+        },
+        {
+          "label": "Canisters & Dabbas",
+          "query": "steel"
+        }
+      ]
+    },
+    {
+      "slug": "copper-utensils",
+      "name": "Copper Utensils",
+      "shortName": "Copper Utensils",
+      "group": "Cookware & Metals",
+      "description": "Hand-hammered pure copper water bottles, jugs, tumblers, and steel-lined serving handis designed for authentic Ayurvedic wellness and warm dining presentation.",
+      "imageBase": "prod-copper-bottles",
+      "alt": "Hand-hammered pure copper water bottles and matching tumblers on warm cream stone",
+      "featuredMaterials": [
+        "Pure Copper"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Copper Water Bottles",
+          "query": "bottle"
+        },
+        {
+          "label": "Serving Handis",
+          "query": "handi"
+        },
+        {
+          "label": "Wellness Gift Sets",
+          "query": "copper"
+        }
+      ]
+    },
+    {
+      "slug": "brass-utensils",
+      "name": "Brass Utensils",
+      "shortName": "Brass Utensils",
+      "group": "Cookware & Metals",
+      "description": "Heirloom solid brass masala dabbas, urlis, serving bowls, and traditional puja & dining vessels polished to a warm golden glow.",
+      "imageBase": "cat-copper-brass",
+      "alt": "Brushed solid brass masala dabba spice box alongside hammered copper serving handi",
+      "featuredMaterials": [
+        "Solid Brass"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Brass Masala Dabba",
+          "query": "masala"
+        },
+        {
+          "label": "Decorative Urlis",
+          "query": "brass"
+        },
+        {
+          "label": "Traditional Serveware",
+          "query": "serving"
+        }
+      ]
+    },
+    {
+      "slug": "aluminium-cookware",
+      "name": "Aluminium Cookware",
+      "shortName": "Aluminium Cookware",
+      "group": "Cookware & Metals",
+      "description": "Lightweight yet sturdy thick-gauge aluminium and hard anodised handis, tawas, and everyday boiling pots engineered for quick heat response.",
+      "imageBase": "prod-cast-iron-tawa",
+      "alt": "Heavy-gauge everyday cookware tawa and skillet on a clean off-white studio surface",
+      "featuredMaterials": [
+        "Aluminium",
+        "Hard Anodised"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Hard Anodised Handis",
+          "query": "anodised"
+        },
+        {
+          "label": "Everyday Tawas",
+          "query": "tawa"
+        },
+        {
+          "label": "Thick-Base Pots",
+          "query": "aluminium"
+        }
+      ]
+    },
+    {
+      "slug": "non-stick-cookware",
+      "name": "Non-Stick Cookware",
+      "shortName": "Non-Stick Cookware",
+      "group": "Cookware & Metals",
+      "description": "PFAS-free ceramic and granite-finish non-stick frypans, dosa tawas, and grill pans for effortless low-oil cooking and easy cleanup.",
+      "imageBase": "cat-nonstick",
+      "alt": "Matte charcoal ceramic non-stick frying pan with brushed brass handle and glass lid",
+      "featuredMaterials": [
+        "Ceramic Non-Stick",
+        "Cast Iron"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Ceramic Frypans",
+          "query": "ceramic"
+        },
+        {
+          "label": "Dosa & Roti Tawas",
+          "query": "tawa"
+        },
+        {
+          "label": "Glass Lid Pans",
+          "query": "lid"
+        }
+      ]
+    },
+    {
+      "slug": "pressure-cookers",
+      "name": "Pressure Cookers",
+      "shortName": "Pressure Cookers",
+      "group": "Cookware & Metals",
+      "description": "ISI-certified stainless steel and hard anodised pressure cookers from trusted brands — engineered for fast, safe dals, rice, and family meals.",
+      "imageBase": "cat-pressure-cooker",
+      "alt": "Heavy-gauge stainless steel 5L outer-lid pressure cooker with matte charcoal handles",
+      "featuredMaterials": [
+        "304 Stainless Steel",
+        "Hard Anodised"
+      ],
+      "megaHighlights": [
+        {
+          "label": "3L & 5L Family Sizes",
+          "query": "cooker"
+        },
+        {
+          "label": "Outer & Inner Lid",
+          "query": "lid"
+        },
+        {
+          "label": "Induction Cookers",
+          "query": "induction"
+        }
+      ]
+    },
+    {
+      "slug": "dinner-sets",
+      "name": "Dinner Sets",
+      "shortName": "Dinner Sets",
+      "group": "Dining & Serveware",
+      "description": "Mirror-finished stainless steel dinner sets, brass-rimmed thalis, katoris, and complete family dining boxes crafted for daily use and gifting.",
+      "imageBase": "cat-dining-sets",
+      "alt": "Stainless steel Indian dinner thali set with brass rim detailing, katori bowls, and tumbler",
+      "featuredMaterials": [
+        "304 Stainless Steel",
+        "Solid Brass"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Thali Sets",
+          "query": "thali"
+        },
+        {
+          "label": "Family Dinner Boxes",
+          "query": "family"
+        },
+        {
+          "label": "Serving Bowls",
+          "query": "serving"
+        }
+      ]
+    },
+    {
+      "slug": "glassware",
+      "name": "Glassware",
+      "shortName": "Glassware",
+      "group": "Dining & Serveware",
+      "description": "Crystal-clear borosilicate glass carafes, tumblers, mixing bowls, and oven-safe baking dishes built for everyday dining and elegant hosting.",
+      "imageBase": "cat-glassware",
+      "alt": "Clear borosilicate glass water carafe, stacked tumblers, and serving bowls on a warm off-white backdrop",
+      "featuredMaterials": [
+        "Borosilicate Glass"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Tumblers & Carafes",
+          "query": "glass"
+        },
+        {
+          "label": "Mixing Bowls",
+          "query": "bowl"
+        },
+        {
+          "label": "Drinkware Sets",
+          "query": "drink"
+        }
+      ]
+    },
+    {
+      "slug": "crockery",
+      "name": "Crockery",
+      "shortName": "Crockery",
+      "group": "Dining & Serveware",
+      "description": "Chip-resistant porcelain, stoneware, and fine ceramic dinner plates, tea sets, mugs, and serving platters with warm minimalist finishes.",
+      "imageBase": "cat-crockery",
+      "alt": "Minimalist matte cream stoneware dinner plates, deep bowls, and teapot with bronze rim on warm off-white backdrop",
+      "featuredMaterials": [
+        "Ceramic / Stoneware"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Dinner Plates",
+          "query": "plate"
+        },
+        {
+          "label": "Tea & Coffee Sets",
+          "query": "tea"
+        },
+        {
+          "label": "Serving Platters",
+          "query": "crockery"
+        }
+      ]
+    },
+    {
+      "slug": "kitchen-accessories",
+      "name": "Kitchen Accessories",
+      "shortName": "Kitchen Accessories",
+      "group": "Kitchen & Everyday",
+      "description": "Ergonomic stainless steel ladles, slotted turners, jharas, tongs, racks, knives, and countertop organizers that make everyday prep effortless.",
+      "imageBase": "cat-kitchen-tools",
+      "alt": "Stainless steel and walnut kitchen tools arranged in a matte cream stoneware crock",
+      "featuredMaterials": [
+        "304 Stainless Steel"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Ladles & Turners",
+          "query": "tool"
+        },
+        {
+          "label": "Utensil Holders",
+          "query": "crock"
+        },
+        {
+          "label": "Prep Essentials",
+          "query": "prep"
+        }
+      ]
+    },
+    {
+      "slug": "plastic-products",
+      "name": "Plastic Products",
+      "shortName": "Plastic Products",
+      "group": "Kitchen & Everyday",
+      "description": "BPA-free food-grade airtight pantry containers, fridge organizers, storage baskets, and spice jars designed to keep Indian kitchens neat and fresh.",
+      "imageBase": "cat-plastic-storage",
+      "alt": "Clear BPA-free airtight pantry storage canisters with matte cream and charcoal lids holding pulses and rice",
+      "featuredMaterials": [
+        "BPA-Free Food Grade Plastic"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Airtight Containers",
+          "query": "container"
+        },
+        {
+          "label": "Pantry Organizers",
+          "query": "storage"
+        },
+        {
+          "label": "BPA-Free Jars",
+          "query": "jar"
+        }
+      ]
+    },
+    {
+      "slug": "water-bottles-flasks",
+      "name": "Water Bottles & Flasks",
+      "shortName": "Bottles & Flasks",
+      "group": "Kitchen & Everyday",
+      "description": "Double-wall insulated stainless steel thermosteel flasks, school & office bottles, pure copper bottles, and roti casseroles built for temperature retention.",
+      "imageBase": "prod-casserole-flask",
+      "alt": "Brushed stainless steel insulated roti casserole and sleek vacuum water flask",
+      "featuredMaterials": [
+        "304 Stainless Steel",
+        "Pure Copper"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Vacuum Flasks",
+          "query": "flask"
+        },
+        {
+          "label": "Copper Bottles",
+          "query": "copper"
+        },
+        {
+          "label": "Insulated Casseroles",
+          "query": "casserole"
+        }
+      ]
+    },
+    {
+      "slug": "kitchen-appliances",
+      "name": "Kitchen Appliances",
+      "shortName": "Kitchen Appliances",
+      "group": "Appliances & Gifting",
+      "description": "Dependable electric kettles, mixer grinders, induction cooktops, hand blenders, and everyday countertop appliances backed by genuine brand warranty.",
+      "imageBase": "cat-appliances",
+      "alt": "Brushed stainless steel electric kettle beside a compact steel mixer grinder on warm off-white backdrop",
+      "featuredMaterials": [
+        "Stainless Steel & ABS"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Electric Kettles",
+          "query": "kettle"
+        },
+        {
+          "label": "Mixer Grinders",
+          "query": "mixer"
+        },
+        {
+          "label": "Induction Friendly",
+          "query": "appliance"
+        }
+      ]
+    },
+    {
+      "slug": "corporate-gifting",
+      "name": "Corporate Gifting & Gift Sets",
+      "shortName": "Corporate Gifting",
+      "group": "Appliances & Gifting",
+      "description": "Custom bulk gifting, wedding trousseaus, festive hampers, and branded steel/copper/flask sets with GST billing and thoughtful gift packaging.",
+      "imageBase": "cat-gift-box",
+      "alt": "Deep burgundy red square gift box tied with a shiny satin gold ribbon bow",
+      "featuredMaterials": [
+        "Pure Copper",
+        "Solid Brass",
+        "304 Stainless Steel"
+      ],
+      "megaHighlights": [
+        {
+          "label": "Festive Hampers",
+          "query": "gift"
+        },
+        {
+          "label": "Bulk Corporate Sets",
+          "query": "corporate"
+        },
+        {
+          "label": "Wedding Trousseau",
+          "query": "combo"
+        }
+      ]
+    }
+  ],
+  "brands": [
+    "Aashirwad Craft",
+    "AGARO",
+    "Havells",
+    "Vaya",
+    "Milton",
+    "Skyline",
+    "Hawkins",
+    "Prestige",
+    "Vinod",
+    "Stahl",
+    "Borosil",
+    "Meyer",
+    "Cello"
+  ],
+  "products": [
+    {
+      "id": "p-agaro-multipurpose-kettle",
+      "slug": "agaro-multipurpose-electric-kettle",
+      "name": "AGARO Multipurpose Electric Kettle",
+      "subtitle": "1.2L multi-cook stainless steel pot with steamer tray, egg rack & temperature knob",
+      "category": "kitchen-appliances",
+      "brand": "AGARO",
+      "material": "Stainless Steel & ABS",
+      "usage": [
+        "Daily Cooking",
+        "Induction Ready"
+      ],
+      "badge": "New Arrival",
+      "price": 1499,
+      "mrp": 1999,
+      "rating": 4.7,
+      "reviewCount": 64,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "imageBases": [
+        "prod-agaro-kettle-1",
+        "prod-agaro-kettle-2",
+        "cat-appliances"
+      ],
+      "imageAlts": [
+        "AGARO 1.2L multipurpose electric cooking kettle with matte black cool-touch body and steamer insert",
+        "Open view of multipurpose electric kettle showing stainless steel steaming tray, egg rack, and glass lid",
+        "Stainless steel electric kitchen appliances on warm ivory studio backdrop"
+      ],
+      "description": "More than just a water boiler — the AGARO Multipurpose Electric Kettle (1.2L, 600W) lets you boil water, brew tea, cook instant noodles, boil eggs, make soups, and steam vegetables or momos effortlessly. Its double-layered cool-touch body with food-grade stainless steel inner pot and rotary temperature control knob prevents burning and boil-overs.",
+      "highlights": [
+        "600W multi-cook heating ideal for milk, tea, noodles, eggs & steaming",
+        "Variable temperature control knob (Boiling, Heating & Keep Warm modes)",
+        "Wide-mouth 1.2L food-grade stainless steel inner pot with transparent glass lid",
+        "360° detachable swivel base with dry-boil safety protection"
+      ],
+      "specs": {
+        "Brand": "AGARO",
+        "Capacity": "1.2 Litres (Inner Pot)",
+        "Power": "600 Watts (220–240V)",
+        "Material": "Food-grade Stainless Steel inner + Cool-touch outer body",
+        "Lid": "Transparent Tempered Glass Lid",
+        "Controls": "Rotary Variable Temperature Dial",
+        "Warranty": "1 Year Manufacturer Warranty"
+      },
+      "inTheBox": [
+        "1 × 1.2L Multipurpose Kettle",
+        "1 × Glass Lid",
+        "1 × Steaming Pot / Grill",
+        "1 × Egg Boiling Rack",
+        "1 × 360° Power Base & Manual"
+      ],
+      "careInstructions": [
+        "Do not immerse the kettle base or power cord in water; wipe outer body with a soft damp cloth.",
+        "Descale inner steel pot monthly with diluted vinegar or lemon water."
+      ],
+      "variants": [
+        {
+          "id": "v-12l",
+          "label": "1.2 L Multi-Cook (600W)",
+          "capacityOrSize": "With Steamer & Egg Rack",
+          "price": 1499,
+          "mrp": 1999,
+          "sku": "AG-MK-12L",
+          "inStock": true
+        },
+        {
+          "id": "v-15l",
+          "label": "1.5 L Rapid Boil (1500W)",
+          "capacityOrSize": "Tea / Coffee / Hot Water",
+          "price": 1099,
+          "mrp": 1499,
+          "sku": "AG-EK-15L",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-agk1",
+          "author": "Riya Bansal",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "19 Dec 2026",
+          "title": "Best hostel & kitchen helper",
+          "comment": "Steams momos, boils eggs, and makes Maggi without scorching. Wide mouth is super easy to wash.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-agaro-galaxy-blender",
+      "slug": "agaro-galaxy-portable-blender",
+      "name": "AGARO Galaxy Portable Blender",
+      "subtitle": "Cordless 450 ml USB-C rechargeable smoothie blender with 6 SS blades",
+      "category": "kitchen-appliances",
+      "brand": "AGARO",
+      "material": "BPA-Free Food Grade Plastic",
+      "usage": [
+        "Daily Cooking",
+        "Gifting"
+      ],
+      "badge": "New Arrival",
+      "price": 2299,
+      "mrp": 3499,
+      "rating": 4.8,
+      "reviewCount": 47,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "imageBases": [
+        "prod-agaro-galaxy-1",
+        "prod-agaro-galaxy-2"
+      ],
+      "imageAlts": [
+        "AGARO Galaxy cordless 450ml portable smoothie blender with charcoal-navy base and clear BPA-free jar",
+        "Disassembled portable blender showing six sharp stainless steel blades and braided USB-C cable"
+      ],
+      "description": "Blend protein shakes, fresh fruit smoothies, milkshakes, and baby food anywhere — gym, office, or travel. The AGARO Galaxy Portable Blender (Model 34119) packs a high-torque 16,500 RPM copper motor, 6 sharp stainless steel blades, and a 3,000 mAh rechargeable battery with USB Type-C charging.",
+      "highlights": [
+        "High-speed 16,500 RPM copper motor blends smoothies in ~30 seconds",
+        "6 sharp stainless steel blades in a 450 ml BPA-free food-grade jar",
+        "3,000 mAh USB Type-C rechargeable battery for cordless travel use",
+        "One-button operation with built-in 45-second self-cleaning cycle"
+      ],
+      "specs": {
+        "Brand": "AGARO",
+        "Model": "Galaxy (34119)",
+        "Capacity": "450 ml",
+        "Motor": "Copper Motor · 16,500 RPM",
+        "Battery": "3,000 mAh (USB Type-C Fast Charging)",
+        "Blades": "6 Stainless Steel Blades",
+        "Weight": "Approx. 689 g",
+        "Warranty": "1 Year Manufacturer Warranty"
+      },
+      "inTheBox": [
+        "1 × Motorized Base",
+        "1 × 450 ml BPA-Free Jar",
+        "1 × Sports Sip Lid",
+        "1 × USB-C Charging Cable",
+        "1 × Manual"
+      ],
+      "careInstructions": [
+        "Fill 2/3 with water + 1 drop soap and run a 45s cycle for effortless self-cleaning.",
+        "Do not submerge the charging base in water."
+      ],
+      "variants": [
+        {
+          "id": "v-std",
+          "label": "450 ml Cordless",
+          "capacityOrSize": "USB-C · 3000 mAh",
+          "price": 2299,
+          "mrp": 3499,
+          "sku": "AG-GLX-450",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-agg1",
+          "author": "Karan Hooda",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "22 Dec 2026",
+          "title": "Game changer for gym shakes",
+          "comment": "Crushes banana, oats, and whey super smoothly in 30 seconds. Battery lasts over a week easily.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-agaro-delite-chopper",
+      "slug": "agaro-delite-vegetable-and-meat-chopper",
+      "name": "AGARO Delite Vegetable & Meat Chopper",
+      "subtitle": "400W 2L stainless steel bowl chopper with 3 speeds, garlic peeler & whisk",
+      "category": "kitchen-appliances",
+      "brand": "AGARO",
+      "material": "Stainless Steel & ABS",
+      "usage": [
+        "Daily Cooking"
+      ],
+      "badge": "Best Seller",
+      "price": 2199,
+      "mrp": 2899,
+      "rating": 4.7,
+      "reviewCount": 58,
+      "inStock": true,
+      "isFeatured": true,
+      "imageBases": [
+        "prod-agaro-delite-1",
+        "cat-appliances"
+      ],
+      "imageAlts": [
+        "AGARO Delite 400W 2L stainless steel electric vegetable and meat chopper with garlic peeler and whisk attachments",
+        "Modern stainless steel kitchen appliances collection"
+      ],
+      "description": "Cut daily chopping prep down to seconds. The AGARO Delite (Model 34228) pairs a strong 400W motor with a hygienic 2.0-litre stainless steel bowl, 3 push-button speed controls for coarse or fine textures, plus dedicated garlic peeler and egg whisk attachments.",
+      "highlights": [
+        "Powerful 400W motor chops onions, vegetables, nuts & minces meat quickly",
+        "Large 2.0L rust-proof stainless steel bowl resists stains & odours",
+        "3-speed push-button control for customized coarse to fine texture",
+        "Includes bonus garlic peeler and egg whisk attachments"
+      ],
+      "specs": {
+        "Brand": "AGARO",
+        "Model": "Delite (34228)",
+        "Power": "400 Watts (220–240V)",
+        "Capacity": "2.0 Litres Stainless Steel Bowl",
+        "Speeds": "3 Speed Push-Button Settings",
+        "Weight": "Approx. 1.2 kg",
+        "Warranty": "1 Year Manufacturer Warranty"
+      },
+      "inTheBox": [
+        "1 × 400W Motor Unit",
+        "1 × 2L Stainless Steel Bowl",
+        "1 × Multi-tier Chopping Blade",
+        "1 × Garlic Peeler Attachment",
+        "1 × Egg Whisk Attachment",
+        "1 × Manual"
+      ],
+      "careInstructions": [
+        "Pulse in short 5–10 second bursts for even texture and longer motor life.",
+        "Detach bowl and blades to hand wash safely."
+      ],
+      "variants": [
+        {
+          "id": "v-2l",
+          "label": "2.0 L · 400W (Steel Bowl)",
+          "capacityOrSize": "3 Speed + Attachments",
+          "price": 2199,
+          "mrp": 2899,
+          "sku": "AG-DLT-2L",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-agd1",
+          "author": "Sonia Chhikara",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "15 Dec 2026",
+          "title": "Saves so much evening prep time",
+          "comment": "The steel bowl is sturdy and doesn’t retain onion smell. Garlic peeler attachment actually works nicely!",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-havells-athena-iron",
+      "slug": "havells-athena-smart-iron",
+      "name": "Havells Athena Smart Steam Iron",
+      "subtitle": "3000W i-Sense auto-temperature steam iron with nano-ceramic soleplate",
+      "category": "kitchen-appliances",
+      "brand": "Havells",
+      "material": "Stainless Steel & ABS",
+      "usage": [
+        "Daily Cooking",
+        "Gifting"
+      ],
+      "badge": "ISI Certified",
+      "price": 4999,
+      "mrp": 8949,
+      "rating": 4.8,
+      "reviewCount": 39,
+      "inStock": true,
+      "isFeatured": true,
+      "imageBases": [
+        "prod-havells-athena-1",
+        "cat-appliances"
+      ],
+      "imageAlts": [
+        "Havells Athena 3000W matte charcoal-black and metallic blue smart steam iron with braided swivel cord",
+        "Premium Havells home appliances studio display"
+      ],
+      "description": "No dial guesswork and zero fabric burns. The Havells Athena 3000W Smart Steam Iron features i-Sense Temp Master technology that automatically adapts heat safely from delicate silk to heavy denim, paired with a smooth nano-ceramic soleplate and 2-way motion auto shut-off safety.",
+      "highlights": [
+        "3000W rapid heat-up with strong continuous steam output",
+        "Smart i-Sense auto-temperature tech — safe for silk, cotton & denim",
+        "Scratch-resistant dual/nano ceramic soleplate glides effortlessly",
+        "2-way auto shut-off (2 min horizontal / 8 min vertical) + anti-calc self-clean"
+      ],
+      "specs": {
+        "Brand": "Havells",
+        "Model": "Athena Smart Steam Iron",
+        "Power": "3000 Watts",
+        "Soleplate": "Nano-Ceramic Coated Soleplate",
+        "Water Tank": "320 ml",
+        "Safety": "2-Way Motion Auto Shut-Off",
+        "Cord": "360° Braided Swivel Cord",
+        "Warranty": "2 Years Havells Warranty"
+      },
+      "inTheBox": [
+        "1 × Havells Athena 3000W Smart Iron",
+        "1 × Water Measuring Cup",
+        "1 × Warranty Card & Manual"
+      ],
+      "careInstructions": [
+        "Use filtered water to minimize mineral buildup and run Self-Clean monthly."
+      ],
+      "variants": [
+        {
+          "id": "v-3000w",
+          "label": "3000W Black & Blue",
+          "capacityOrSize": "i-Sense · 320 ml Tank",
+          "price": 4999,
+          "mrp": 8949,
+          "sku": "HV-ATH-3K",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-hva1",
+          "author": "Deepak Sharma",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "20 Dec 2026",
+          "title": "Genuinely burn-free ironing",
+          "comment": "Moves straight from office shirts to silk dupattas without changing dials. Feels super premium.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-vaya-tydbyt",
+      "slug": "vaya-tydbyt-stainless-steel-tiffin",
+      "name": "Vaya Tydbyt Stainless Steel Tiffin",
+      "subtitle": "650 ml compact 3-compartment SS304 bento lunch box with leakproof lids",
+      "category": "water-bottles-flasks",
+      "brand": "Vaya",
+      "material": "304 Stainless Steel",
+      "usage": [
+        "Daily Cooking",
+        "Pantry Storage",
+        "Gifting"
+      ],
+      "badge": "New Arrival",
+      "price": 799,
+      "mrp": 990,
+      "rating": 4.8,
+      "reviewCount": 72,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "imageBases": [
+        "prod-vaya-tydbyt-1",
+        "prod-vaya-tyffyn-kids-1"
+      ],
+      "imageAlts": [
+        "Vaya Tydbyt 650ml compact 3-compartment SS304 bento tiffin in winter mint with leakproof lids",
+        "Matching Vaya insulated kids stainless steel lunch box"
+      ],
+      "description": "Designed for neat, spill-free school bags and office desks. The Vaya Tydbyt features three individual food-grade SS304 stainless steel compartments (1 large 370 ml + 2 small 140 ml) with separate FDA-approved BPA-free leakproof lids to prevent flavour mixing.",
+      "highlights": [
+        "650 ml compact bento layout: 370 ml main + two 140 ml side compartments",
+        "Food-grade SS304 rust-resistant stainless steel interiors",
+        "Individual silicone-sealed leakproof lids prevent gravy spills",
+        "Lightweight (~420 g) & refrigerator safe"
+      ],
+      "specs": {
+        "Brand": "Vaya",
+        "Model": "Tydbyt 3-Compartment",
+        "Capacity": "650 ml (370 ml + 140 ml + 140 ml)",
+        "Material": "SS304 Stainless Steel + BPA-Free Lids",
+        "Dimensions": "17 × 15.7 × 6.2 cm",
+        "Weight": "Approx. 420 g",
+        "Microwave Safe": "No (Hand wash recommended)"
+      },
+      "inTheBox": [
+        "1 × Outer Bento Shell",
+        "3 × SS304 Inner Compartments",
+        "3 × Leakproof Silicone Lids"
+      ],
+      "careInstructions": [
+        "Hand wash steel trays and silicone seals separately; air-dry completely before storing."
+      ],
+      "variants": [
+        {
+          "id": "v-mint",
+          "label": "Winter Mint (650 ml)",
+          "capacityOrSize": "3 Compartments",
+          "price": 799,
+          "mrp": 990,
+          "sku": "VY-TB-MNT",
+          "inStock": true
+        },
+        {
+          "id": "v-blue",
+          "label": "Ocean Blue (650 ml)",
+          "capacityOrSize": "3 Compartments",
+          "price": 799,
+          "mrp": 990,
+          "sku": "VY-TB-BLU",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-vtb1",
+          "author": "Nidhi Singhal",
+          "city": "Sector 6, Bahadurgarh",
+          "rating": 5,
+          "date": "18 Dec 2026",
+          "title": "Fits neatly in school backpacks",
+          "comment": "Zero leakage between sabzi and roti compartments. Kids love the clean mint colour.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-milton-dazzle-lunchbox",
+      "slug": "milton-dazzle-lunchbox",
+      "name": "Milton Dazzle Lunch Box Set",
+      "subtitle": "3 steel inner containers, 430 ml steel bottle, cutlery & insulated carry bag",
+      "category": "water-bottles-flasks",
+      "brand": "Milton",
+      "material": "304 Stainless Steel",
+      "usage": [
+        "Daily Cooking",
+        "Gifting"
+      ],
+      "badge": "Value Combo",
+      "price": 1199,
+      "mrp": 1695,
+      "rating": 4.7,
+      "reviewCount": 84,
+      "inStock": true,
+      "isFeatured": true,
+      "isCombo": true,
+      "imageBases": [
+        "prod-casserole-flask",
+        "prod-vaya-tydbyt-1"
+      ],
+      "imageAlts": [
+        "Milton brushed stainless steel lunch and insulated bottle essentials on warm ivory studio backdrop",
+        "Compact stainless steel bento tiffin set"
+      ],
+      "description": "A complete 7-piece office and college lunch solution by Milton. Includes three round stainless steel inner containers (320 ml each) with leakproof lids, a 430 ml stainless steel water bottle, spoon & fork, and a stylish soft insulated carry bag with shoulder strap.",
+      "highlights": [
+        "3 × 320 ml food-grade stainless steel inner containers (~960 ml total)",
+        "Includes matching 430 ml steel water bottle + spoon & fork set",
+        "Microwave-safe steel inner containers (reheat without lids)",
+        "Comes inside an easy-carry insulated soft lunch bag"
+      ],
+      "specs": {
+        "Brand": "Milton",
+        "Model": "Dazzle 7-Piece Set",
+        "Capacity": "3 × 320 ml Containers + 430 ml Bottle",
+        "Material": "Inner Stainless Steel + Durable Outer Shell",
+        "Safety": "Leak-Resistant · Odour-Free · Dishwasher Safe",
+        "Warranty": "1 Year Brand Warranty"
+      },
+      "inTheBox": [
+        "3 × 320 ml Steel Containers",
+        "1 × 430 ml Steel Bottle",
+        "1 × Spoon & Fork",
+        "1 × Insulated Lunch Bag"
+      ],
+      "careInstructions": [
+        "Remove lids before reheating steel containers in the microwave."
+      ],
+      "variants": [
+        {
+          "id": "v-7pc",
+          "label": "7-Piece Complete Set",
+          "capacityOrSize": "3 Containers + Bottle + Bag",
+          "price": 1199,
+          "mrp": 1695,
+          "sku": "ML-DZ-07",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-mld1",
+          "author": "Harish Malik",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "14 Dec 2026",
+          "title": "Ideal complete office tiffin",
+          "comment": "Bottle, spoon, fork, and three tight containers all fit nicely inside the compact bag.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-vaya-tyffyn-kids",
+      "slug": "vaya-tyffyn-lunch-box-for-kids",
+      "name": "Vaya Tyffyn Lunch Box for Kids",
+      "subtitle": "600 ml vacuum-insulated stainless steel tiffin keeping meals warm 5–6 hrs",
+      "category": "water-bottles-flasks",
+      "brand": "Vaya",
+      "material": "304 Stainless Steel",
+      "usage": [
+        "Daily Cooking",
+        "Gifting"
+      ],
+      "badge": "Best Seller",
+      "price": 2399,
+      "mrp": 2800,
+      "rating": 4.9,
+      "reviewCount": 68,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "imageBases": [
+        "prod-vaya-tyffyn-kids-1",
+        "prod-vaya-tydbyt-1"
+      ],
+      "imageAlts": [
+        "Vaya Tyffyn 600ml vacuum-insulated pastel sky-blue and yellow kids stainless steel lunch box with metal latches",
+        "Matching compact stainless steel bento lunch box"
+      ],
+      "description": "Keep kids’ parathas, pulao, and snacks genuinely warm until lunch recess. The Vaya Tyffyn 600 ml Kids Lunch Box combines double-wall vacuum-insulated stainless steel protection, sturdy twin metal latches, and two polished inner containers with easy-grip leak-resistant lids.",
+      "highlights": [
+        "Vacuum-insulated shell keeps home-cooked food warm/fresh up to 5–6 hours",
+        "Kid-friendly 600 ml capacity with 2 polished stainless steel containers",
+        "FDA-approved BPA-free lids with easy-to-open finger grips",
+        "Durable stainless steel outer shell & sturdy carry handle"
+      ],
+      "specs": {
+        "Brand": "Vaya",
+        "Model": "Tyffyn Kids (600 ml)",
+        "Capacity": "600 ml (2 Inner Steel Containers)",
+        "Material": "Vacuum-Insulated SS304 Steel + BPA-Free Plastic",
+        "Dimensions": "13 (H) × 16 (W) × 11.5 (D) cm",
+        "Retention": "Up to 5–6 Hours Warm / Cold"
+      },
+      "inTheBox": [
+        "1 × Vacuum-Insulated Outer Shell",
+        "2 × SS304 Inner Containers with Lids",
+        "1 × Care Guide"
+      ],
+      "careInstructions": [
+        "Pre-warm shell briefly with hot water before packing food for peak retention.",
+        "Outer metal shell is not microwave-safe."
+      ],
+      "variants": [
+        {
+          "id": "v-600",
+          "label": "600 ml (2 Containers)",
+          "capacityOrSize": "School Kids Size",
+          "price": 2399,
+          "mrp": 2800,
+          "sku": "VY-TK-600",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-vtk1",
+          "author": "Swati Arora",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "26 Dec 2026",
+          "title": "Food stays warm till afternoon!",
+          "comment": "No more cold stiff parathas at school. Easy metal clips even for my 7-year-old.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-havells-craft-blender",
+      "slug": "havells-craft-hand-blender",
+      "name": "Havells Craft Hand Blender",
+      "subtitle": "300W quiet immersion blender with rust-free SS304 shaft & blades",
+      "category": "kitchen-appliances",
+      "brand": "Havells",
+      "material": "Stainless Steel & ABS",
+      "usage": [
+        "Daily Cooking"
+      ],
+      "badge": "ISI Certified",
+      "price": 1850,
+      "mrp": 3295,
+      "rating": 4.8,
+      "reviewCount": 44,
+      "inStock": true,
+      "isFeatured": true,
+      "imageBases": [
+        "cat-appliances",
+        "prod-agaro-galaxy-2"
+      ],
+      "imageAlts": [
+        "Sleek stainless steel and matte modern kitchen blending appliances on warm ivory studio backdrop",
+        "Sharp stainless steel blending blades detail"
+      ],
+      "description": "Puree dal soups, churn lassi, blend tomato gravies, and make smoothies right inside the pot. The Havells Craft Hand Blender (Model GHFHBFPB030) pairs a durable 300W motor with hygienic food-grade SS304 stainless steel shaft and blades engineered for up to 50% quieter operation.",
+      "highlights": [
+        "300W dependable copper motor with ergonomic one-button control",
+        "Food-grade SS304 rust-free stainless steel shaft & blades",
+        "Up to 50% quieter blending than standard immersion blenders",
+        "Sturdy Blue & Gold ABS body backed by 2-year Havells warranty"
+      ],
+      "specs": {
+        "Brand": "Havells",
+        "Model": "Craft (GHFHBFPB030)",
+        "Power": "300 Watts (230V)",
+        "Material": "SS304 Stainless Steel Shaft + ABS Body",
+        "Finish": "Blue & Gold",
+        "Warranty": "2 Years Manufacturer Warranty"
+      },
+      "inTheBox": [
+        "1 × Havells Craft 300W Hand Blender",
+        "1 × Warranty Card & Manual"
+      ],
+      "careInstructions": [
+        "Unplug before rinsing the stainless steel blade guard directly under running water."
+      ],
+      "variants": [
+        {
+          "id": "v-300w",
+          "label": "300W (SS304 Shaft)",
+          "capacityOrSize": "Blue & Gold Finish",
+          "price": 1850,
+          "mrp": 3295,
+          "sku": "HV-CRF-300",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-hvc1",
+          "author": "Poonam Verma",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "16 Dec 2026",
+          "title": "Noticeably quieter & sturdy steel rod",
+          "comment": "Blends hot dal makhani directly in the cooker with zero splatter. Genuine Havells warranty included.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-skyline-400w-chopper",
+      "slug": "skyline-400w-vegetable-and-meat-chopper",
+      "name": "Skyline 400W Vegetable & Meat Chopper",
+      "subtitle": "2L SS bowl, 4 bi-level stainless blades & dual-speed electric copper motor",
+      "category": "kitchen-appliances",
+      "brand": "Skyline",
+      "material": "Stainless Steel & ABS",
+      "usage": [
+        "Daily Cooking"
+      ],
+      "badge": "Value Combo",
+      "price": 1699,
+      "mrp": 2499,
+      "rating": 4.7,
+      "reviewCount": 52,
+      "inStock": true,
+      "isFeatured": true,
+      "imageBases": [
+        "prod-agaro-delite-1",
+        "cat-appliances"
+      ],
+      "imageAlts": [
+        "2L stainless steel 400W electric vegetable and meat chopper on warm ivory studio backdrop",
+        "Matching stainless steel kitchen appliances"
+      ],
+      "description": "Built for effortless everyday dicing, mincing, and chopping. The Skyline 400W Vegetable & Meat Chopper (Model VTL-9049) combines a high-performance copper motor, 2-litre food-grade stainless steel bowl, dual-speed push-down operation, and 4 ultra-sharp bi-level stainless steel blades.",
+      "highlights": [
+        "400W high-performance copper motor handles veggies, nuts, ice & meat mincing",
+        "2.0L rust-proof, odour-resistant food-grade stainless steel bowl",
+        "4 ultra-sharp bi-level SS blades for uniform cutting",
+        "Dual-speed push-down operation with fully detachable easy-clean parts"
+      ],
+      "specs": {
+        "Brand": "Skyline",
+        "Model": "VTL-9049",
+        "Power": "400 Watts (220–240V, 50Hz)",
+        "Capacity": "2.0 Litres Stainless Steel Bowl",
+        "Blades": "4 Bi-Level Stainless Steel Blades",
+        "Speeds": "Dual-Speed Push-Down Control",
+        "Origin": "India",
+        "Warranty": "1 Year Manufacturer Warranty"
+      },
+      "inTheBox": [
+        "1 × 400W Motor Head",
+        "1 × 2L Stainless Steel Bowl",
+        "1 × 4-Blade Bi-Level Assembly",
+        "1 × Lid & Manual"
+      ],
+      "careInstructions": [
+        "Ensure motor unit is firmly aligned before pressing down; hand wash bowl and blades separately."
+      ],
+      "variants": [
+        {
+          "id": "v-2l",
+          "label": "2.0 L · 400W (VTL-9049)",
+          "capacityOrSize": "Single Steel Bowl",
+          "price": 1699,
+          "mrp": 2499,
+          "sku": "SK-CH-400",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-skc1",
+          "author": "Rakesh Dagar",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "11 Dec 2026",
+          "title": "Strong motor at a great price",
+          "comment": "Chops onions, cabbage, and dry fruits cleanly in seconds. Very easy to clean afterwards.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-triply-kadhai",
+      "slug": "aashirwad-triply-stainless-steel-kadhai",
+      "name": "Tri-Ply Stainless Steel Deep Kadhai",
+      "subtitle": "3-layer induction base with fitted lid & cool-touch riveted handles",
+      "category": "stainless-steel-utensils",
+      "brand": "Aashirwad Craft",
+      "material": "Tri-ply Stainless Steel",
+      "usage": [
+        "Induction Ready",
+        "Gas Stove",
+        "Oven Safe",
+        "Daily Cooking"
+      ],
+      "badge": "Best Seller",
+      "price": 2199,
+      "mrp": 2999,
+      "rating": 4.9,
+      "reviewCount": 142,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "imageBases": [
+        "cat-stainless-steel",
+        "hero-kitchenware",
+        "cat-dining-sets"
+      ],
+      "imageAlts": [
+        "Tri-ply stainless steel deep kadhai with lid alongside matching cookware",
+        "Minimalist kitchen counter with steel and copper cookware",
+        "Matching stainless steel dining pieces with brass accents"
+      ],
+      "description": "Engineered with an edge-to-edge 3-ply body — 304 food-grade stainless steel inside, pure encapsulated aluminium core for hotspot-free heat spread, and 430 magnetic steel outside. Cooks richer gravies, sabzis, and deep-fried snacks with noticeably less oil.",
+      "highlights": [
+        "2.6 mm heavy tri-ply gauge prevents burning and warping",
+        "Safe on Gas, Induction, Ceramic & Electric cooktops",
+        "Flush riveted handles stay comfortable on low-to-medium flames",
+        "Dishwasher safe with manufacturer warranty"
+      ],
+      "specs": {
+        "Material": "304 Stainless Steel / Aluminium / 430 SS",
+        "Thickness": "2.6 mm Tri-ply",
+        "Lid Included": "Yes, heavy stainless steel dome lid",
+        "Compatibility": "Gas, Induction, Halogen, Oven (up to 260°C)",
+        "Finish": "Mirror interior, Satin brushed exterior",
+        "Warranty": "10 Years against manufacturing defects"
+      },
+      "inTheBox": [
+        "1 × Tri-Ply Deep Kadhai",
+        "1 × Stainless Steel Dome Lid",
+        "1 × Care & Seasoning Card"
+      ],
+      "careInstructions": [
+        "Preheat on low-medium heat for 60 seconds before adding oil for natural non-stick cooking.",
+        "Let the kadhai cool completely before soaking or washing.",
+        "Use mild dish soap and a soft sponge."
+      ],
+      "variants": [
+        {
+          "id": "v-24",
+          "label": "24 cm (2.5 L)",
+          "capacityOrSize": "2.5 L · Serves 3–4",
+          "price": 1899,
+          "mrp": 2499,
+          "sku": "AC-TPK-24",
+          "inStock": true
+        },
+        {
+          "id": "v-26",
+          "label": "26 cm (3.2 L)",
+          "capacityOrSize": "3.2 L · Serves 4–6",
+          "price": 2199,
+          "mrp": 2999,
+          "sku": "AC-TPK-26",
+          "inStock": true
+        },
+        {
+          "id": "v-28",
+          "label": "28 cm (4.1 L)",
+          "capacityOrSize": "4.1 L · Serves 6–8",
+          "price": 2649,
+          "mrp": 3499,
+          "sku": "AC-TPK-28",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r1",
+          "author": "Ananya Verma",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "14 Nov 2026",
+          "title": "Replaced all my coated kadhais!",
+          "comment": "Heats evenly on induction and paneer masala doesn’t stick once warmed properly. Feels substantial and very easy to clean.",
+          "verified": true
+        },
+        {
+          "id": "r2",
+          "author": "Rajesh Sharma",
+          "city": "Jhajjar Road",
+          "rating": 5,
+          "date": "02 Nov 2026",
+          "title": "Genuine heavy gauge quality",
+          "comment": "Picked up the 26 cm directly from Aashirwad opposite Metro Pillar 848. Weight and finish are genuinely top notch.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-pressure-cooker-ss",
+      "slug": "stahl-outer-lid-steel-pressure-cooker",
+      "name": "Heavy-Gauge Steel Pressure Cooker",
+      "subtitle": "ISI-certified outer-lid cooker with triple safety gasket & brass weight",
+      "category": "pressure-cookers",
+      "brand": "Stahl",
+      "material": "304 Stainless Steel",
+      "usage": [
+        "Induction Ready",
+        "Gas Stove",
+        "Daily Cooking"
+      ],
+      "badge": "ISI Certified",
+      "price": 2890,
+      "mrp": 3750,
+      "rating": 4.8,
+      "reviewCount": 98,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "imageBases": [
+        "cat-pressure-cooker",
+        "cat-stainless-steel"
+      ],
+      "imageAlts": [
+        "Brushed stainless steel 5L outer-lid pressure cooker with ergonomic charcoal handles",
+        "Matching stainless steel kitchenware collection"
+      ],
+      "description": "Designed for dependable everyday dal, biryani, and khichdi, this heavy-gauge stainless steel pressure cooker combines a precision-weighted brass whistle with a stay-cool matte charcoal handle and recessed silicone safety ring.",
+      "highlights": [
+        "ISI-certified 3-stage pressure safety system",
+        "Thick sandwiched induction base eliminates scorched rice",
+        "Food-grade 304 steel keeps food reactive-free and hygienic",
+        "Spare gaskets & safety valves available at our Bahadurgarh store"
+      ],
+      "specs": {
+        "Material": "304 Stainless Steel + Brass Weight",
+        "Lid Type": "Outer Lid with Silicone Gasket",
+        "Compatibility": "Gas & Induction Ready",
+        "Certification": "ISI (IS 2347)",
+        "Warranty": "5 Years on body"
+      },
+      "inTheBox": [
+        "1 × Pressure Cooker Body",
+        "1 × Outer Lid with Gasket",
+        "1 × Precision Brass Weight",
+        "1 × Safety Manual"
+      ],
+      "careInstructions": [
+        "Rinse gasket after every cook and store inverted inside the lid.",
+        "Clean steam vent pipe weekly with a gentle brush."
+      ],
+      "variants": [
+        {
+          "id": "v-3l",
+          "label": "3 Litre",
+          "capacityOrSize": "Serves 3–4",
+          "price": 2390,
+          "mrp": 3150,
+          "sku": "ST-PC-3L",
+          "inStock": true
+        },
+        {
+          "id": "v-5l",
+          "label": "5 Litre",
+          "capacityOrSize": "Serves 5–7",
+          "price": 2890,
+          "mrp": 3750,
+          "sku": "ST-PC-5L",
+          "inStock": true
+        },
+        {
+          "id": "v-65l",
+          "label": "6.5 Litre",
+          "capacityOrSize": "Serves 7–10",
+          "price": 3490,
+          "mrp": 4450,
+          "sku": "ST-PC-65L",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r3",
+          "author": "Meenakshi Iyer",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "19 Nov 2026",
+          "title": "Whisper quiet whistle & solid lid",
+          "comment": "The outer lid locks smoothly without forcing it. Rice comes out fluffy every single time on induction.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-copper-bottle-set",
+      "slug": "pure-copper-hammered-bottle-tumblers",
+      "name": "Pure Copper Bottle & Tumbler Set",
+      "subtitle": "99.7% lab-tested seamless copper for traditional Ayurvedic hydration",
+      "category": "copper-utensils",
+      "brand": "Aashirwad Craft",
+      "material": "Pure Copper",
+      "usage": [
+        "Serving & Dining",
+        "Gifting"
+      ],
+      "badge": "Heritage Craft",
+      "price": 1849,
+      "mrp": 2599,
+      "rating": 4.9,
+      "reviewCount": 91,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "isCombo": true,
+      "imageBases": [
+        "prod-copper-bottles",
+        "cat-copper-brass"
+      ],
+      "imageAlts": [
+        "Pair of hand-hammered pure copper water bottles and two matching copper tumblers on cream stone",
+        "Hand-hammered copper serving handi and brass masala dabba"
+      ],
+      "description": "Joint-free hammered copper water bottle paired with two matching tumblers. Crafted from thick pure copper sheet with food-safe silicone-ringed leakproof cap for desk, bedside, or dining table.",
+      "highlights": [
+        "Seamless leak-proof hammered finish — zero welding joints",
+        "Lab-tested 99.7% pure copper body",
+        "Includes two 300 ml matching hammered tumblers",
+        "Ideal for daily hydration and festive gifting"
+      ],
+      "specs": {
+        "Material": "99.7% Pure Copper (Uncoated Interior)",
+        "Bottle Capacity": "950 ml",
+        "Tumbler Capacity": "2 × 300 ml",
+        "Care": "Natural lemon/salt rinse weekly"
+      },
+      "inTheBox": [
+        "1 × 950 ml Copper Bottle",
+        "2 × 300 ml Copper Tumblers",
+        "1 × Care Leaflet"
+      ],
+      "careInstructions": [
+        "For plain drinking water only; avoid citrus juices or hot liquids."
+      ],
+      "variants": [
+        {
+          "id": "v-single",
+          "label": "Single Bottle (950 ml)",
+          "capacityOrSize": "1 Bottle",
+          "price": 949,
+          "mrp": 1349,
+          "sku": "AC-CB-950",
+          "inStock": true
+        },
+        {
+          "id": "v-gift",
+          "label": "Bottle + 2 Tumblers",
+          "capacityOrSize": "Wellness Gift Set",
+          "price": 1849,
+          "mrp": 2599,
+          "sku": "AC-CB-SET",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r13",
+          "author": "Shruti Tiwari",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "15 Oct 2026",
+          "title": "Heavy gauge & zero leaks",
+          "comment": "My third time ordering these for festive gifting. Always solid and authentic.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-brass-masala-handi",
+      "slug": "brass-masala-dabba-copper-handi-set",
+      "name": "Brushed Brass Masala Dabba & Handi Duo",
+      "subtitle": "Heirloom 7-cup solid brass spice box with hammered copper serving handi",
+      "category": "brass-utensils",
+      "brand": "Aashirwad Craft",
+      "material": "Solid Brass",
+      "usage": [
+        "Serving & Dining",
+        "Gifting"
+      ],
+      "badge": "Heritage Craft",
+      "price": 3250,
+      "mrp": 4490,
+      "rating": 4.9,
+      "reviewCount": 74,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "isCombo": true,
+      "imageBases": [
+        "cat-copper-brass",
+        "hero-kitchenware"
+      ],
+      "imageAlts": [
+        "Hand-hammered pure copper serving handi pot beside a brushed brass masala dabba",
+        "Copper and brass kitchenware arranged on a pale travertine surface"
+      ],
+      "description": "Bring timeless warmth to Indian cooking and festive dining. Our solid brushed brass 7-cup masala dabba preserves whole spice aroma naturally, paired with a steel-lined hammered copper serving handi.",
+      "highlights": [
+        "Solid food-grade brass spice box with snug dust-proof lid",
+        "Steel-lined copper handi safe for serving hot gravies & dals",
+        "Includes matching sculpted brass dosing spoon",
+        "Gift-ready box for weddings & housewarmings"
+      ],
+      "specs": {
+        "Material": "Solid Brass & Pure Copper (Steel-lined)",
+        "Set": "7-Cup Masala Dabba + 1.8 L Handi + Spoon",
+        "Care": "Hand wash only; lemon & salt restores outer sheen"
+      },
+      "inTheBox": [
+        "1 × Brass Masala Dabba (7 Cups + Spoon)",
+        "1 × Hammered Copper Serving Handi with Lid"
+      ],
+      "careInstructions": [
+        "Dry immediately after hand washing to prevent water spots."
+      ],
+      "variants": [
+        {
+          "id": "v-dabba",
+          "label": "Masala Dabba Only",
+          "capacityOrSize": "7 Cups · 20 cm",
+          "price": 1690,
+          "mrp": 2290,
+          "sku": "AC-BMD-07",
+          "inStock": true
+        },
+        {
+          "id": "v-combo",
+          "label": "Brass + Copper Duo",
+          "capacityOrSize": "Dabba + Handi",
+          "price": 3250,
+          "mrp": 4490,
+          "sku": "AC-CBD-01",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r4",
+          "author": "Pooja Malhotra",
+          "city": "Sector 6, Bahadurgarh",
+          "rating": 5,
+          "date": "08 Nov 2026",
+          "title": "Stunning housewarming gift",
+          "comment": "Guests couldn’t stop asking where we bought the brass spice box. Spotless packaging from Aashirwad.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-aluminium-handi-tawa",
+      "slug": "thick-gauge-aluminium-hard-anodised-tawa-set",
+      "name": "Thick-Gauge Aluminium & Hard Anodised Tawa",
+      "subtitle": "Heavy everyday roti/dosa griddle engineered for fast, even browning",
+      "category": "aluminium-cookware",
+      "brand": "Hawkins",
+      "material": "Aluminium",
+      "usage": [
+        "Gas Stove",
+        "Daily Cooking"
+      ],
+      "badge": "Best Seller",
+      "price": 1149,
+      "mrp": 1599,
+      "rating": 4.7,
+      "reviewCount": 83,
+      "inStock": true,
+      "imageBases": [
+        "prod-cast-iron-tawa",
+        "cat-nonstick"
+      ],
+      "imageAlts": [
+        "Matte heavy-gauge everyday tawa and skillet on a clean off-white backdrop",
+        "Complementary matte non-stick frying pan"
+      ],
+      "description": "Built for busy morning breakfasts and soft phulkas. Heavy virgin-aluminium construction heats up rapidly and evenly across gas flames while staying light enough to toss and handle effortlessly.",
+      "highlights": [
+        "4 mm thick base eliminates burning spots in the centre",
+        "Stay-cool riveted ergonomic handle for safe lifting",
+        "Warp-resistant everyday workhorse for rotis & parathas"
+      ],
+      "specs": {
+        "Material": "Heavy-Gauge Aluminium / Hard Anodised Finish",
+        "Thickness": "4 mm",
+        "Compatibility": "Gas Stove",
+        "Warranty": "5 Years Manufacturer Warranty"
+      },
+      "inTheBox": [
+        "1 × Everyday Tawa",
+        "1 × Care Leaflet"
+      ],
+      "careInstructions": [
+        "Wash with mild dish soap and soft sponge; avoid harsh steel wool."
+      ],
+      "variants": [
+        {
+          "id": "v-26",
+          "label": "26 cm Roti Tawa",
+          "capacityOrSize": "Everyday Family",
+          "price": 999,
+          "mrp": 1399,
+          "sku": "HK-AT-26",
+          "inStock": true
+        },
+        {
+          "id": "v-28",
+          "label": "28 cm Flat Tawa",
+          "capacityOrSize": "Rotis & Dosas",
+          "price": 1149,
+          "mrp": 1599,
+          "sku": "HK-AT-28",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-al1",
+          "author": "Sandeep Yadav",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "12 Nov 2026",
+          "title": "Heats fast & evenly",
+          "comment": "Very comfortable weight for daily rotis. Genuine Hawkins quality at a fair local price.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-ceramic-frypan",
+      "slug": "pfas-free-ceramic-nonstick-frypan",
+      "name": "Ceramic Non-Stick Frypan with Glass Lid",
+      "subtitle": "Toxin-free matte charcoal coating with brushed brass handle",
+      "category": "non-stick-cookware",
+      "brand": "Meyer",
+      "material": "Ceramic Non-Stick",
+      "usage": [
+        "Induction Ready",
+        "Gas Stove",
+        "Daily Cooking"
+      ],
+      "badge": "New Arrival",
+      "price": 1799,
+      "mrp": 2499,
+      "rating": 4.8,
+      "reviewCount": 63,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "imageBases": [
+        "cat-nonstick",
+        "cat-stainless-steel"
+      ],
+      "imageAlts": [
+        "Matte charcoal ceramic non-stick frying pan with brushed brass handle and clear glass lid",
+        "Clean studio view of modern cookware essentials"
+      ],
+      "description": "Skip harsh chemical coatings. Our mineral-based ceramic non-stick frypan is completely free of PTFE, PFOA, and PFAS — delivering effortless release for eggs, cheelas, and stir-fries using just a teaspoon of ghee or oil.",
+      "highlights": [
+        "100% PFAS, PFOA & PTFE-free mineral ceramic surface",
+        "Shatter-resistant tempered glass lid with steam vent",
+        "Induction + Gas compatible forged base"
+      ],
+      "specs": {
+        "Material": "Forged Aluminium with Ceramic Coating",
+        "Handle": "Brushed Brass PVD Stainless Steel",
+        "Compatibility": "Gas, Induction, Ceramic",
+        "Warranty": "2 Years coating & base warranty"
+      },
+      "inTheBox": [
+        "1 × Ceramic Non-Stick Frypan",
+        "1 × Tempered Glass Lid"
+      ],
+      "careInstructions": [
+        "Use wooden or silicone spatulas on low-to-medium heat."
+      ],
+      "variants": [
+        {
+          "id": "v-22",
+          "label": "22 cm",
+          "capacityOrSize": "Omelettes & Tadka",
+          "price": 1499,
+          "mrp": 2099,
+          "sku": "MY-CFP-22",
+          "inStock": true
+        },
+        {
+          "id": "v-24",
+          "label": "24 cm (with Lid)",
+          "capacityOrSize": "Everyday Family",
+          "price": 1799,
+          "mrp": 2499,
+          "sku": "MY-CFP-24",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r5",
+          "author": "Sandeep Nair",
+          "city": "Delhi NCR",
+          "rating": 5,
+          "date": "21 Oct 2026",
+          "title": "Looks like boutique cookware",
+          "comment": "The brass handle and matte charcoal finish look incredible on the stove and clean in seconds.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-brass-rim-thali",
+      "slug": "royal-steel-brass-rim-thali-set",
+      "name": "Brass-Rimmed Steel Dinner Set (Thali)",
+      "subtitle": "Heavy 22-gauge food-grade stainless steel with warm brass edging",
+      "category": "dinner-sets",
+      "brand": "Aashirwad Craft",
+      "material": "304 Stainless Steel",
+      "usage": [
+        "Serving & Dining",
+        "Gifting"
+      ],
+      "badge": "Best Seller",
+      "price": 1599,
+      "mrp": 2199,
+      "rating": 4.9,
+      "reviewCount": 118,
+      "inStock": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "imageBases": [
+        "cat-dining-sets",
+        "cat-copper-brass"
+      ],
+      "imageAlts": [
+        "Stainless steel Indian dinner thali set with brass rim detailing, katoris, tumbler, and cutlery",
+        "Coordinated copper and brass Indian serving pieces"
+      ],
+      "description": "Elevate everyday family meals and festive hosting alike. Each 7-piece thali set pairs heavy-gauge mirror stainless steel with subtle warm brass rims that resist bending, denting, and rust.",
+      "highlights": [
+        "7-piece single setting: Thali, 3 Katoris, Tumbler, Spoon & Fork",
+        "Stackable heavy-gauge profile saves cabinet space",
+        "Available in single, family pack (4), and wedding box (6)"
+      ],
+      "specs": {
+        "Material": "304 Stainless Steel with Brass Rim Accent",
+        "Gauge": "22 Heavy Gauge",
+        "Pieces / Setting": "7 Pieces (32 cm Thali plate)"
+      },
+      "inTheBox": [
+        "1 × 32 cm Thali Plate",
+        "3 × Matching Katori Bowls",
+        "1 × Steel Tumbler",
+        "1 × Spoon & Fork"
+      ],
+      "careInstructions": [
+        "Wipe dry after washing to keep the brass rim bright."
+      ],
+      "variants": [
+        {
+          "id": "v-1",
+          "label": "Single Set (7 pcs)",
+          "capacityOrSize": "1 Person",
+          "price": 1599,
+          "mrp": 2199,
+          "sku": "AC-TH-07",
+          "inStock": true
+        },
+        {
+          "id": "v-4",
+          "label": "Family Pack (28 pcs)",
+          "capacityOrSize": "4 Persons",
+          "price": 5899,
+          "mrp": 8299,
+          "sku": "AC-TH-28",
+          "inStock": true
+        },
+        {
+          "id": "v-6",
+          "label": "Wedding Box (42 pcs)",
+          "capacityOrSize": "6 Persons",
+          "price": 8499,
+          "mrp": 11999,
+          "sku": "AC-TH-42",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r6",
+          "author": "Kavita Agarwal",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "11 Nov 2026",
+          "title": "Bought the 6-person wedding box",
+          "comment": "Really impressed by the thickness and classy brass border.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-borosil-glassware",
+      "slug": "borosilicate-glass-carafe-tumblers-bowls",
+      "name": "Borosilicate Glass Carafe & Bowl Set",
+      "subtitle": "Microwave & oven-safe clear glass carafe, tumblers & serving bowls",
+      "category": "glassware",
+      "brand": "Borosil",
+      "material": "Borosilicate Glass",
+      "usage": [
+        "Oven Safe",
+        "Serving & Dining",
+        "Daily Cooking",
+        "Gifting"
+      ],
+      "badge": "New Arrival",
+      "price": 1699,
+      "mrp": 2299,
+      "rating": 4.8,
+      "reviewCount": 49,
+      "inStock": true,
+      "isFeatured": true,
+      "imageBases": [
+        "cat-glassware",
+        "cat-crockery"
+      ],
+      "imageAlts": [
+        "Minimalist clear borosilicate glass water carafe, stacked tumblers, and serving bowls",
+        "Coordinated cream stoneware crockery set"
+      ],
+      "description": "Ultra-clear, scratch-resistant borosilicate glassware that transitions effortlessly from fridge to dining table. Does not stain, cloud, or absorb strong Indian masala odours.",
+      "highlights": [
+        "100% thermal-shock resistant borosilicate glass",
+        "Microwave, dishwasher & refrigerator safe",
+        "Zero lead, zero cadmium, crystal clarity"
+      ],
+      "specs": {
+        "Material": "100% Borosilicate Glass",
+        "Includes": "1.2 L Carafe, 2 Tumblers, 2 Serving Bowls",
+        "Safety": "Microwave & Dishwasher Safe"
+      },
+      "inTheBox": [
+        "1 × 1.2 L Glass Carafe",
+        "2 × 300 ml Tumblers",
+        "2 × Nested Serving Bowls"
+      ],
+      "careInstructions": [
+        "Use gentle sponge to maintain optical clarity."
+      ],
+      "variants": [
+        {
+          "id": "v-5pc",
+          "label": "5-Piece Dining Set",
+          "capacityOrSize": "Carafe + 2 + 2",
+          "price": 1699,
+          "mrp": 2299,
+          "sku": "BR-GL-05",
+          "inStock": true
+        },
+        {
+          "id": "v-7pc",
+          "label": "7-Piece Host Set",
+          "capacityOrSize": "Carafe + 4 + 2",
+          "price": 2199,
+          "mrp": 2999,
+          "sku": "BR-GL-07",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-gl1",
+          "author": "Roshni Kapoor",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "24 Nov 2026",
+          "title": "Cleanest everyday glassware",
+          "comment": "Zero scratches even after daily dishwashing. Delivered intact with super thick bubble wrap.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-stoneware-crockery",
+      "slug": "minimalist-stoneware-crockery-dinner-tea-set",
+      "name": "Matte Cream Stoneware Crockery Set",
+      "subtitle": "Chip-resistant ceramic plates, deep bowls & tea set with warm bronze rim",
+      "category": "crockery",
+      "brand": "Aashirwad Craft",
+      "material": "Ceramic / Stoneware",
+      "usage": [
+        "Serving & Dining",
+        "Gifting"
+      ],
+      "badge": "New Arrival",
+      "price": 2799,
+      "mrp": 3699,
+      "rating": 4.9,
+      "reviewCount": 41,
+      "inStock": true,
+      "isCombo": true,
+      "imageBases": [
+        "cat-crockery",
+        "cat-glassware"
+      ],
+      "imageAlts": [
+        "Matte cream speckled stoneware plates, bowls, teapot, cup and saucer with bronze rim",
+        "Minimalist clear borosilicate glassware set"
+      ],
+      "description": "Refined stoneware tableware fired at high temperature for everyday chip resistance. Its warm speckled cream glaze and delicate bronze rim turn everyday chai and dinners into calm hosting moments.",
+      "highlights": [
+        "Food-safe lead-free matte glaze that resists cutlery marks",
+        "Includes dinner plates, deep curry bowls & matching teapot service",
+        "Packed in thick foam-lined gift carton"
+      ],
+      "specs": {
+        "Material": "Kiln-Fired Speckled Stoneware",
+        "Finish": "Matte Cream with Warm Bronze Rim",
+        "Care": "Hand wash recommended to preserve bronze edge"
+      },
+      "inTheBox": [
+        "3 × Dinner Plates",
+        "2 × Deep Soup/Curry Bowls",
+        "1 × Teapot",
+        "1 × Cup & Saucer"
+      ],
+      "careInstructions": [
+        "Hand wash with mild liquid soap; avoid thermal shock."
+      ],
+      "variants": [
+        {
+          "id": "v-tea",
+          "label": "Tea Set (Teapot + 2)",
+          "capacityOrSize": "Evening Chai",
+          "price": 1499,
+          "mrp": 1999,
+          "sku": "AC-CR-TEA",
+          "inStock": true
+        },
+        {
+          "id": "v-full",
+          "label": "Complete Table Set",
+          "capacityOrSize": "Plates, Bowls & Tea",
+          "price": 2799,
+          "mrp": 3699,
+          "sku": "AC-CR-FULL",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-cr1",
+          "author": "Aarti Mehta",
+          "city": "Delhi NCR",
+          "rating": 5,
+          "date": "03 Dec 2026",
+          "title": "Cafe aesthetic right at home",
+          "comment": "The speckled matte finish looks genuinely expensive on a wooden table.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-kitchen-tools-set",
+      "slug": "walnut-brass-steel-utensil-tool-set",
+      "name": "Essential Steel & Walnut Kitchen Accessories",
+      "subtitle": "5 balanced everyday Indian tools with stoneware countertop crock",
+      "category": "kitchen-accessories",
+      "brand": "Aashirwad Craft",
+      "material": "304 Stainless Steel",
+      "usage": [
+        "Daily Cooking",
+        "Serving & Dining",
+        "Gifting"
+      ],
+      "badge": "Value Combo",
+      "price": 1299,
+      "mrp": 1799,
+      "rating": 4.8,
+      "reviewCount": 54,
+      "inStock": true,
+      "isFeatured": true,
+      "imageBases": [
+        "cat-kitchen-tools",
+        "hero-kitchenware"
+      ],
+      "imageAlts": [
+        "Stainless steel and walnut kitchen tools in a matte cream stoneware crock",
+        "Minimalist warm Indian kitchen essentials"
+      ],
+      "description": "Replace flimsy plastic turners with heirloom stainless steel tools balanced with warm walnut grips and subtle brass rivets. Includes a deep dal ladle, slotted palta, puri skimmer (jhara), tongs, and wire whisk.",
+      "highlights": [
+        "304 rust-proof heavy steel heads that never bend while flipping",
+        "Heat-resistant walnut handles with hanging brass loops",
+        "Includes heavy matte stoneware holder"
+      ],
+      "specs": {
+        "Material": "304 Stainless Steel + Walnut + Ceramic Crock",
+        "Pieces": "5 Kitchen Tools + 1 Holder"
+      },
+      "inTheBox": [
+        "1 × Dal Ladle",
+        "1 × Slotted Turner",
+        "1 × Skimmer (Jhara)",
+        "1 × Tongs",
+        "1 × Whisk",
+        "1 × Stoneware Crock"
+      ],
+      "careInstructions": [
+        "Dry walnut handles promptly after washing."
+      ],
+      "variants": [
+        {
+          "id": "v-tools",
+          "label": "Tools Only (5 pcs)",
+          "capacityOrSize": "Without Crock",
+          "price": 899,
+          "mrp": 1299,
+          "sku": "AC-KT-05",
+          "inStock": true
+        },
+        {
+          "id": "v-full",
+          "label": "Complete Set + Crock",
+          "capacityOrSize": "6 Pieces",
+          "price": 1299,
+          "mrp": 1799,
+          "sku": "AC-KT-06",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r7",
+          "author": "Neha Kulkarni",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "29 Oct 2026",
+          "title": "Finally threw out my old plastic spatulas",
+          "comment": "The cream crock sits nicely next to our gas stove and looks super clean.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-airtight-storage-set",
+      "slug": "bpa-free-airtight-pantry-storage-containers",
+      "name": "BPA-Free Airtight Pantry Container Set",
+      "subtitle": "Modular food-grade clear storage jars for dal, rice, flour & dry fruits",
+      "category": "plastic-products",
+      "brand": "Cello",
+      "material": "BPA-Free Food Grade Plastic",
+      "usage": [
+        "Pantry Storage",
+        "Daily Cooking"
+      ],
+      "badge": "Value Combo",
+      "price": 899,
+      "mrp": 1299,
+      "rating": 4.7,
+      "reviewCount": 62,
+      "inStock": true,
+      "imageBases": [
+        "cat-plastic-storage"
+      ],
+      "imageAlts": [
+        "Clear BPA-free airtight pantry storage canisters with matte cream and charcoal lids holding rice and lentils"
+      ],
+      "description": "Keep lentils, poha, oats, and spices moisture-free and visible at a glance. Built from 100% BPA-free virgin food-grade polymer with silicone gasket lock lids that stack flush inside Indian kitchen cabinets.",
+      "highlights": [
+        "100% BPA-free, odourless virgin food-grade plastic",
+        "Silicone-sealed airtight lock lids guard against humidity & pests",
+        "Space-saving modular stackable footprint"
+      ],
+      "specs": {
+        "Material": "BPA-Free Food Grade Polymer",
+        "Set Size": "6-Piece / 12-Piece Modular Assortment",
+        "Care": "Top-rack dishwasher safe"
+      },
+      "inTheBox": [
+        "6 × Stackable Airtight Containers (500 ml, 1 L, 1.8 L)"
+      ],
+      "careInstructions": [
+        "Dry lids completely before sealing dry grains."
+      ],
+      "variants": [
+        {
+          "id": "v-6pc",
+          "label": "6-Piece Starter",
+          "capacityOrSize": "500 ml – 1.8 L",
+          "price": 899,
+          "mrp": 1299,
+          "sku": "CL-ST-06",
+          "inStock": true
+        },
+        {
+          "id": "v-12pc",
+          "label": "12-Piece Pantry Pack",
+          "capacityOrSize": "Full Kitchen",
+          "price": 1649,
+          "mrp": 2399,
+          "sku": "CL-ST-12",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-pl1",
+          "author": "Ritu Bansal",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "18 Nov 2026",
+          "title": "Air-tight lock feels very sturdy",
+          "comment": "No ants or moisture even during humid days. Organized my whole top shelf.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-insulated-casserole",
+      "slug": "milton-double-wall-steel-casserole",
+      "name": "Insulated Steel Roti Casserole & Flask",
+      "subtitle": "Double-wall PU insulation keeps rotis soft & chai hot for up to 6 hours",
+      "category": "water-bottles-flasks",
+      "brand": "Milton",
+      "material": "304 Stainless Steel",
+      "usage": [
+        "Serving & Dining",
+        "Daily Cooking",
+        "Gifting"
+      ],
+      "badge": "Value Combo",
+      "price": 1649,
+      "mrp": 2299,
+      "rating": 4.8,
+      "reviewCount": 66,
+      "inStock": true,
+      "isBestSeller": true,
+      "isCombo": true,
+      "imageBases": [
+        "prod-casserole-flask",
+        "cat-dining-sets"
+      ],
+      "imageAlts": [
+        "Double-wall brushed stainless steel insulated roti casserole with copper knob and matching water flask",
+        "Coordinated stainless steel Indian dining set"
+      ],
+      "description": "Keep meals genuinely inviting from stove to table and office to home. Food-grade inner steel with precision double-wall thermal insulation preserves warmth, texture, and aroma without condensation.",
+      "highlights": [
+        "Keeps rotis warm up to 6 hrs & beverages hot/cold up to 12 hrs",
+        "100% BPA-free leak-safe snug lid",
+        "Brushed fingerprint-resistant steel exterior"
+      ],
+      "specs": {
+        "Material": "Double-Wall 304 Stainless Steel",
+        "Capacity": "1500 ml Casserole + 750 ml Flask",
+        "Retention": "Up to 6 Hours Hot / 12 Hours Cold",
+        "Warranty": "1 Year Thermal Warranty"
+      },
+      "inTheBox": [
+        "1 × Insulated Roti Casserole",
+        "1 × Leak-Proof Steel Flask"
+      ],
+      "careInstructions": [
+        "Pre-rinse with warm water before filling hot rotis or tea."
+      ],
+      "variants": [
+        {
+          "id": "v-flask",
+          "label": "Flask Only (750 ml)",
+          "capacityOrSize": "Office & Travel",
+          "price": 799,
+          "mrp": 1099,
+          "sku": "ML-FL-750",
+          "inStock": true
+        },
+        {
+          "id": "v-duo",
+          "label": "Casserole + Flask Duo",
+          "capacityOrSize": "1.5 L + 750 ml",
+          "price": 1649,
+          "mrp": 2299,
+          "sku": "ML-CS-DUO",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r12",
+          "author": "Amit Joshi",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "09 Nov 2026",
+          "title": "Rotis stay soft until dinner",
+          "comment": "Great finish and sturdy lid. Worth every rupee over plastic hot cases.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-kitchen-appliances-combo",
+      "slug": "prestige-electric-kettle-mixer-grinder",
+      "name": "Stainless Steel Electric Kettle & Mixer Grinder",
+      "subtitle": "Rapid-boil 1.8 L auto-shutoff kettle & heavy-duty 750W copper-motor mixer",
+      "category": "kitchen-appliances",
+      "brand": "Prestige",
+      "material": "Stainless Steel & ABS",
+      "usage": [
+        "Daily Cooking",
+        "Induction Ready"
+      ],
+      "badge": "ISI Certified",
+      "price": 3899,
+      "mrp": 5299,
+      "rating": 4.8,
+      "reviewCount": 57,
+      "inStock": true,
+      "isFeatured": true,
+      "imageBases": [
+        "cat-appliances",
+        "cat-pressure-cooker"
+      ],
+      "imageAlts": [
+        "Brushed stainless steel electric kettle beside a compact steel mixer grinder on warm off-white backdrop",
+        "Complementary stainless steel kitchenware"
+      ],
+      "description": "Power through morning chai, chutneys, and spice blends effortlessly. Every appliance sold at Aashirwad carries genuine ISI certification and official manufacturer warranty backed by our Bahadurgarh store.",
+      "highlights": [
+        "1.8 L cool-touch stainless steel kettle with auto cut-off",
+        "750W heavy-duty copper motor mixer with 3 SS jars",
+        "Official Prestige brand warranty & GST billing"
+      ],
+      "specs": {
+        "Material": "304 Stainless Steel Body & Jars + Matte ABS",
+        "Power": "1500W Kettle / 750W Mixer",
+        "Certification": "ISI Certified",
+        "Warranty": "2 Years Manufacturer Warranty"
+      },
+      "inTheBox": [
+        "1 × Appliance Unit (Select Option)",
+        "1 × Warranty Card & Manual"
+      ],
+      "careInstructions": [
+        "Unplug before wiping exteriors with a soft damp cloth."
+      ],
+      "variants": [
+        {
+          "id": "v-kettle",
+          "label": "Electric Kettle (1.8 L)",
+          "capacityOrSize": "Rapid Boil",
+          "price": 1199,
+          "mrp": 1699,
+          "sku": "PR-EK-18",
+          "inStock": true
+        },
+        {
+          "id": "v-mixer",
+          "label": "750W Mixer Grinder",
+          "capacityOrSize": "3 Steel Jars",
+          "price": 3199,
+          "mrp": 4299,
+          "sku": "PR-MG-750",
+          "inStock": true
+        },
+        {
+          "id": "v-duo",
+          "label": "Kettle + Mixer Combo",
+          "capacityOrSize": "Kitchen Starter",
+          "price": 3899,
+          "mrp": 5299,
+          "sku": "PR-APP-DUO",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-ap1",
+          "author": "Manish Dahiya",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "01 Dec 2026",
+          "title": "Grinds dry haldi and masalas smoothly",
+          "comment": "Genuine warranty bill included with GST number. Very helpful staff at the showroom.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-corporate-gift-hamper",
+      "slug": "corporate-festive-copper-brass-steel-gift-set",
+      "name": "Heritage Corporate & Festive Gift Set",
+      "subtitle": "Brass urli, lidded copper serving bowls & 3-piece steel canister hamper",
+      "category": "corporate-gifting",
+      "brand": "Aashirwad Craft",
+      "material": "Pure Copper",
+      "usage": [
+        "Serving & Dining",
+        "Gifting"
+      ],
+      "badge": "Corporate Gift",
+      "price": 3999,
+      "mrp": 5499,
+      "rating": 4.9,
+      "reviewCount": 46,
+      "inStock": true,
+      "isFeatured": true,
+      "isCombo": true,
+      "imageBases": [
+        "banner-gifting",
+        "cat-copper-brass"
+      ],
+      "imageAlts": [
+        "Hammered brass urli bowl, lidded copper serving bowls, and brushed stainless steel canister set on limestone",
+        "Hand-hammered copper serving handi and brass masala dabba"
+      ],
+      "description": "Designed for memorable Diwali gifting, employee appreciation, client hampers, and wedding trousseaus. Bulk corporate discounts and full GST tax invoicing (GSTIN: 06ABUFA2325H1ZG) available on orders of 10+ sets.",
+      "highlights": [
+        "Curated mix of brass, copper & heavy-gauge steel pieces",
+        "Custom ribbon/box branding available for bulk corporate orders",
+        "Full GST tax invoice provided for business claims"
+      ],
+      "specs": {
+        "Material": "Solid Brass, Pure Copper & 304 Stainless Steel",
+        "Bulk MOQ": "10+ Sets for Corporate Pricing",
+        "GST": "GST Tax Invoice Included"
+      },
+      "inTheBox": [
+        "1 × Brass Urli",
+        "2 × Copper Serving Bowls with Lids",
+        "3 × SS Canisters",
+        "Gift Box"
+      ],
+      "careInstructions": [
+        "Store dry inside box; polish brass/copper gently with lemon & salt."
+      ],
+      "variants": [
+        {
+          "id": "v-single",
+          "label": "1 Gift Hamper",
+          "capacityOrSize": "Personal / Wedding",
+          "price": 3999,
+          "mrp": 5499,
+          "sku": "AC-CG-01",
+          "inStock": true
+        },
+        {
+          "id": "v-bulk5",
+          "label": "Pack of 5 Hampers",
+          "capacityOrSize": "Save ₹1,500",
+          "price": 18499,
+          "mrp": 27495,
+          "sku": "AC-CG-05",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r-cg1",
+          "author": "Nitin Garg",
+          "city": "Bahadurgarh Industrial Area",
+          "rating": 5,
+          "date": "28 Oct 2026",
+          "title": "Ordered 40 hampers for our office Diwali",
+          "comment": "Ansh ji handled everything on time with spotless packing and proper GST billing.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "p-triply-cookware-combo",
+      "slug": "essential-triply-3-piece-cookware-set",
+      "name": "Essential 3-Piece Tri-Ply Cookware Set",
+      "subtitle": "26 cm Kadhai, 24 cm Frypan & 1.8 L Saucepan with interchangeable lids",
+      "category": "stainless-steel-utensils",
+      "brand": "Vinod",
+      "material": "Tri-ply Stainless Steel",
+      "usage": [
+        "Induction Ready",
+        "Gas Stove",
+        "Oven Safe",
+        "Gifting"
+      ],
+      "badge": "Value Combo",
+      "price": 4999,
+      "mrp": 6999,
+      "rating": 4.9,
+      "reviewCount": 89,
+      "inStock": true,
+      "isBestSeller": true,
+      "isCombo": true,
+      "imageBases": [
+        "cat-stainless-steel",
+        "hero-kitchenware"
+      ],
+      "imageAlts": [
+        "Complete 3-piece tri-ply stainless steel cookware set with kadhai, frypan, and saucepan",
+        "Editorial display of warm metallic and stainless cookware"
+      ],
+      "description": "Everything a modern Indian household reaches for daily — curated into one money-saving tri-ply starter set. Enjoy toxin-free browning, faster boiling, and uniform heat across gas and induction burners.",
+      "highlights": [
+        "Save ₹2,000 compared to buying each vessel separately",
+        "Zero aluminium contact with food — pure 304 steel cooking surface",
+        "Drip-free pouring rims on saucepan and frypan"
+      ],
+      "specs": {
+        "Material": "2.5 mm Tri-ply Stainless Steel",
+        "Includes": "26 cm Kadhai, 24 cm Frypan, 1.8 L Saucepan",
+        "Compatibility": "Gas, Induction, Ceramic, Oven",
+        "Warranty": "10 Years Brand Warranty"
+      },
+      "inTheBox": [
+        "1 × 26 cm Tri-Ply Kadhai",
+        "1 × 24 cm Frypan",
+        "1 × 1.8 L Saucepan",
+        "2 × Fitted SS Lids"
+      ],
+      "careInstructions": [
+        "Use low-to-medium flame for optimal fuel efficiency."
+      ],
+      "variants": [
+        {
+          "id": "v-3pc",
+          "label": "3-Piece Essential",
+          "capacityOrSize": "Small–Med Family",
+          "price": 4999,
+          "mrp": 6999,
+          "sku": "VN-SET-03",
+          "inStock": true
+        },
+        {
+          "id": "v-5pc",
+          "label": "5-Piece Family Set",
+          "capacityOrSize": "Adds Tope & Tawa",
+          "price": 7499,
+          "mrp": 10499,
+          "sku": "VN-SET-05",
+          "inStock": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r8",
+          "author": "Vikram Deshmukh",
+          "city": "Bahadurgarh",
+          "rating": 5,
+          "date": "16 Nov 2026",
+          "title": "Best wedding gift money can buy",
+          "comment": "Solid weight, shiny satin finish, and works flawlessly on both gas and induction.",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

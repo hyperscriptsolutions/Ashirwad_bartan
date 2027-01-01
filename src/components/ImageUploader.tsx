@@ -2,6 +2,8 @@ import React, { useRef, useState } from 'react';
 import { ImagePlus, Link2, Star, Trash2, Upload } from 'lucide-react';
 import { compressImageFile } from '../utils/imageUpload';
 import { OptimizedPicture } from './OptimizedPicture';
+import { useStore } from '../context/StoreContext';
+import { api, getAdminToken } from '../lib/api';
 
 export const STUDIO_IMAGE_CHOICES = [
   { label: 'Steel Cookware', value: 'cat-stainless-steel' },
@@ -41,6 +43,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
   multiple = true,
   label = 'Product Photos',
 }) => {
+  const { apiConnected } = useStore();
   const fileRef = useRef<HTMLInputElement>(null);
   const [urlInput, setUrlInput] = useState('');
   const [showLibrary, setShowLibrary] = useState(false);
@@ -52,15 +55,26 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
     setErr(null);
     setBusy(true);
     try {
-      const processed: string[] = [];
-      for (const file of Array.from(files)) {
-        if (!file.type.startsWith('image/')) continue;
-        const dataUrl = await compressImageFile(file);
-        processed.push(dataUrl);
-      }
-      if (processed.length === 0) {
+      const imageFiles = Array.from(files).filter((f) => f.type.startsWith('image/'));
+      if (imageFiles.length === 0) {
         setErr('Please choose valid image files (JPG, PNG, or WebP).');
         return;
+      }
+      if (apiConnected && getAdminToken()) {
+        try {
+          const uploadedUrls = await api.uploadImages(imageFiles);
+          if (uploadedUrls.length > 0) {
+            onChange(multiple ? [...images, ...uploadedUrls] : [uploadedUrls[0]]);
+            return;
+          }
+        } catch {
+          // Fall back gracefully to client-side compressed data URL
+        }
+      }
+      const processed: string[] = [];
+      for (const file of imageFiles) {
+        const dataUrl = await compressImageFile(file);
+        processed.push(dataUrl);
       }
       onChange(multiple ? [...images, ...processed] : [processed[0]]);
     } catch (e) {

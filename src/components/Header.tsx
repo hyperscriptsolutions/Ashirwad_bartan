@@ -166,10 +166,10 @@ export const Header: React.FC = () => {
     navigate(q ? `/shop?q=${encodeURIComponent(q)}` : '/shop');
   };
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (loginTab === 'admin') {
-      const res = loginAdmin(adminId, adminPw);
+      const res = await loginAdmin(adminId, adminPw);
       if (!res.ok) {
         setAdminError(res.message);
         return;

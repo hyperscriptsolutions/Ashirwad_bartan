@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
 import {
+  AdminSessionUser,
   CartItem,
   CategoryInfo,
   CustomerUser,
@@ -13,6 +14,7 @@ import {
 import { PRODUCTS } from '../data/products';
 import { BRANDS, CATEGORIES } from '../data/categories';
 import { BUSINESS_CONFIG } from '../config/business';
+import { ALL_ADMIN_MODULES, api, checkApiHealth, getAdminToken, setAdminToken } from '../lib/api';
 
 interface ToastMessage {
   id: number;
@@ -96,10 +98,14 @@ interface StoreContextValue {
   updateStoreSettings: (patch: Partial<StoreSettings>) => void;
   resetCatalogChanges: () => void;
 
-  // Auth
+  // Auth & API status
+  apiConnected: boolean;
+  adminUser: AdminSessionUser | null;
   adminLoggedIn: boolean;
-  loginAdmin: (identifier: string, password: string) => { ok: boolean; message: string };
+  loginAdmin: (identifier: string, password: string) => Promise<{ ok: boolean; message: string }>;
   logoutAdmin: () => void;
+  refreshCatalog: () => Promise<void>;
+  hasAdminPermission: (moduleKey: string) => boolean;
   customerUser: CustomerUser | null;
   loginCustomer: (phone: string, name?: string) => void;
   logoutCustomer: () => void;
@@ -198,7 +204,24 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     loadJSON(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
   );
 
-  // Auth
+  // Auth & Backend connectivity
+  const [apiConnected, setApiConnected] = useState(false);
+  const [adminUser, setAdminUser] = useState<AdminSessionUser | null>(() => {
+    try {
+      if (sessionStorage.getItem(STORAGE_KEYS.adminSession) === 'true') {
+        return {
+          name: BUSINESS_CONFIG.ownerName,
+          email: BUSINESS_CONFIG.email,
+          phone: BUSINESS_CONFIG.whatsappNumber.slice(-10),
+          role: 'super_admin',
+          permissions: [...ALL_ADMIN_MODULES],
+        };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  });
   const [adminLoggedIn, setAdminLoggedIn] = useState<boolean>(() => {
     try { return sessionStorage.getItem(STORAGE_KEYS.adminSession) === 'true'; } catch { return false; }
   });
@@ -275,6 +298,129 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setToast((prev) => (prev?.id === id ? null : prev));
     }, 2800);
   }, []);
+
+  const refreshCatalog = useCallback(async () => {
+    try {
+      const data = await api.get<{
+        products: Array<Record<string, unknown>>;
+        categories: Array<Record<string, unknown>>;
+        brands: Array<Record<string, unknown>>;
+        content?: { settings?: Partial<StoreSettings> } | null;
+      }>('/catalog');
+      if (Array.isArray(data.products) && data.products.length > 0) {
+        const mapped: Product[] = data.products.map((p) => {
+          const images = Array.isArray(p.images) ? (p.images as string[]) : [];
+          const variants = Array.isArray(p.variants) ? (p.variants as Product['variants']) : [];
+          const id = String(p._id || p.legacyId || p.slug);
+          return {
+            _id: String(p._id || ''),
+            id,
+            slug: String(p.slug || id),
+            sku: String(p.sku || ''),
+            name: String(p.name || ''),
+            subtitle: String(p.shortDescription || p.subtitle || ''),
+            category: String(p.category || 'stainless-steel-utensils'),
+            subcategory: String(p.subcategory || ''),
+            brand: String(p.brand || 'Aashirwad Craft'),
+            material: String(p.material || ''),
+            weight: String(p.weight || ''),
+            size: String(p.size || ''),
+            capacity: String(p.capacity || ''),
+            color: String(p.color || ''),
+            gauge: String(p.gauge || ''),
+            gstPercent: Number(p.gstPercent ?? 12),
+            stockQty: Number(p.stockQty ?? 0),
+            lowStockThreshold: Number(p.lowStockThreshold ?? 5),
+            usage: Array.isArray(p.usage) ? (p.usage as string[]) : [],
+            badge: (p.badge || undefined) as Product['badge'],
+            price: Number(p.price ?? 0),
+            mrp: Number(p.mrp ?? p.price ?? 0),
+            rating: Number(p.rating ?? 4.8),
+            reviewCount: Number(p.reviewCount ?? 0),
+            inStock: Boolean(p.inStock ?? true),
+            isFeatured: Boolean(p.isFeatured),
+            isBestSeller: Boolean(p.isBestSeller),
+            isNewArrival: Boolean(p.isNewArrival),
+            isCombo: Boolean(p.isCombo),
+            isActive: p.isActive !== false,
+            soldCount: Number(p.soldCount ?? 0),
+            imageBases: images.length ? images : ['cat-stainless-steel'],
+            imageAlts: Array.isArray(p.imageAlts) ? (p.imageAlts as string[]) : [String(p.name || '')],
+            description: String(p.description || ''),
+            highlights: Array.isArray(p.highlights) ? (p.highlights as string[]) : [],
+            specs: (p.specs as Record<string, string>) || {},
+            inTheBox: Array.isArray(p.inTheBox) ? (p.inTheBox as string[]) : [],
+            careInstructions: Array.isArray(p.careInstructions) ? (p.careInstructions as string[]) : [],
+            variants: variants.length
+              ? variants
+              : [{ id: `${id}-std`, label: 'Standard', capacityOrSize: 'Standard', price: Number(p.price ?? 0), mrp: Number(p.mrp ?? 0), sku: String(p.sku || ''), inStock: Boolean(p.inStock ?? true) }],
+            reviews: [],
+            addonIds: Array.isArray(p.addonIds) ? (p.addonIds as string[]) : [],
+            crossSellIds: Array.isArray(p.crossSellIds) ? (p.crossSellIds as string[]) : [],
+            relatedIds: Array.isArray(p.relatedIds) ? (p.relatedIds as string[]) : [],
+            seoTitle: String(p.seoTitle || ''),
+            seoDescription: String(p.seoDescription || ''),
+          };
+        });
+        setCustomProducts(mapped);
+        setDeletedIds([]);
+      }
+      if (Array.isArray(data.categories) && data.categories.length > 0) {
+        const mappedCats: CategoryInfo[] = data.categories.map((c) => ({
+          _id: String(c._id || ''),
+          slug: String(c.slug || ''),
+          name: String(c.name || ''),
+          shortName: String(c.shortName || c.name || ''),
+          group: (c.group as CategoryInfo['group']) || 'Cookware & Metals',
+          description: String(c.description || ''),
+          imageBase: String(c.image || 'cat-stainless-steel'),
+          alt: String(c.alt || c.name || ''),
+          featuredMaterials: Array.isArray(c.featuredMaterials) ? (c.featuredMaterials as string[]) : [],
+          megaHighlights: [],
+          subcategories: Array.isArray(c.subcategories) ? (c.subcategories as string[]) : [],
+          recommendedCategorySlugs: Array.isArray(c.recommendedCategorySlugs) ? (c.recommendedCategorySlugs as string[]) : [],
+          displayOrder: Number(c.displayOrder ?? 0),
+          isActive: c.isActive !== false,
+          seoTitle: String(c.seoTitle || ''),
+          seoDescription: String(c.seoDescription || ''),
+        }));
+        setCustomCategories(mappedCats);
+      }
+      if (Array.isArray(data.brands) && data.brands.length > 0) {
+        setAllBrands(data.brands.map((b) => String(b.name || '')).filter(Boolean));
+      }
+      if (data.content?.settings) {
+        setStoreSettings((prev) => ({ ...prev, ...data.content!.settings }));
+      }
+    } catch {
+      // Keep local snapshot cleanly on network/empty error
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const ok = await checkApiHealth();
+      if (!active) return;
+      setApiConnected(ok);
+      if (ok) {
+        await refreshCatalog();
+        const existingToken = getAdminToken();
+        if (existingToken) {
+          try {
+            const me = await api.get<{ user: AdminSessionUser }>('/auth/me');
+            if (active && me?.user) {
+              setAdminUser(me.user);
+              setAdminLoggedIn(true);
+            }
+          } catch {
+            setAdminToken(null);
+          }
+        }
+      }
+    })();
+    return () => { active = false; };
+  }, [refreshCatalog]);
 
   const addToCart = useCallback(
     (productId: string, variantId?: string, qty = 1, openDrawer = true) => {
@@ -357,11 +503,19 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   // Orders CRUD
-  const placeOrder = useCallback((order: OrderRecord) => {
-    setOrders((prev) => [{ ...order, status: order.status || 'Pending' }, ...prev]);
-    setCart([]);
-    setPromoCode(null);
-  }, []);
+  const placeOrder = useCallback(
+    (order: OrderRecord) => {
+      setOrders((prev) => [{ ...order, status: order.status || 'Pending' }, ...prev]);
+      setCart([]);
+      setPromoCode(null);
+      if (apiConnected) {
+        void api.post('/orders', order).catch(() => {
+          // already saved locally
+        });
+      }
+    },
+    [apiConnected]
+  );
 
   const updateOrderStatus = useCallback(
     (orderId: string, status: OrderStatus) => {
@@ -507,7 +661,28 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Auth
   const loginAdmin = useCallback(
-    (identifier: string, password: string) => {
+    async (identifier: string, password: string) => {
+      if (apiConnected) {
+        try {
+          const data = await api.post<{ token: string; user: AdminSessionUser }>('/auth/login', {
+            identifier,
+            password,
+          });
+          setAdminToken(data.token);
+          setAdminUser(data.user);
+          setAdminLoggedIn(true);
+          try { sessionStorage.setItem(STORAGE_KEYS.adminSession, 'true'); } catch {}
+          showToast(`Signed in as ${data.user.name} (${data.user.role.replace('_', ' ')})`);
+          return { ok: true, message: 'Signed in securely.' };
+        } catch (err) {
+          return {
+            ok: false,
+            message: err instanceof Error ? err.message : 'Server login failed.',
+          };
+        }
+      }
+
+      // Local demo fallback when backend/MongoDB is offline
       const cleanId = identifier.trim().toLowerCase();
       const digits = identifier.replace(/\D/g, '').slice(-10);
       const validId =
@@ -520,19 +695,40 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (password !== DEMO_ADMIN_PASSWORD) {
         return { ok: false, message: 'Incorrect password. Check the demo login hint below.' };
       }
+      setAdminUser({
+        name: BUSINESS_CONFIG.ownerName,
+        email: BUSINESS_CONFIG.email,
+        phone: DEMO_ADMIN_PHONE,
+        role: 'super_admin',
+        permissions: [...ALL_ADMIN_MODULES],
+      });
       setAdminLoggedIn(true);
       try { sessionStorage.setItem(STORAGE_KEYS.adminSession, 'true'); } catch {}
-      showToast(`Signed in as Admin (${BUSINESS_CONFIG.ownerName})`);
-      return { ok: true, message: 'Signed in successfully.' };
+      showToast(`Signed in (Offline Demo Mode · ${BUSINESS_CONFIG.ownerName})`);
+      return { ok: true, message: 'Signed in (Offline Demo Mode).' };
     },
-    [showToast]
+    [apiConnected, showToast]
   );
 
   const logoutAdmin = useCallback(() => {
+    if (apiConnected && getAdminToken()) {
+      void api.post('/auth/logout').catch(() => {});
+    }
+    setAdminToken(null);
+    setAdminUser(null);
     setAdminLoggedIn(false);
     try { sessionStorage.removeItem(STORAGE_KEYS.adminSession); } catch {}
     showToast('Signed out from Admin Portal');
-  }, [showToast]);
+  }, [apiConnected, showToast]);
+
+  const hasAdminPermission = useCallback(
+    (moduleKey: string) => {
+      if (!adminUser) return false;
+      if (adminUser.role === 'super_admin') return true;
+      return adminUser.permissions.includes(moduleKey);
+    },
+    [adminUser]
+  );
 
   const loginCustomer = useCallback(
     (phone: string, name?: string) => {
@@ -622,9 +818,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       deletePromoCode,
       updateStoreSettings,
       resetCatalogChanges,
+      apiConnected,
+      adminUser,
       adminLoggedIn,
       loginAdmin,
       logoutAdmin,
+      refreshCatalog,
+      hasAdminPermission,
       customerUser,
       loginCustomer,
       logoutCustomer,
@@ -671,9 +871,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       deletePromoCode,
       updateStoreSettings,
       resetCatalogChanges,
+      apiConnected,
+      adminUser,
       adminLoggedIn,
       loginAdmin,
       logoutAdmin,
+      refreshCatalog,
+      hasAdminPermission,
       customerUser,
       loginCustomer,
       logoutCustomer,

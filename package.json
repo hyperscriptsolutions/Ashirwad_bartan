@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:all": "npm run build && npm --prefix server install --no-audit --no-fund",
+    "start": "node server/index.js",
+    "seed": "node server/utils/seed.js",
     "preview": "vite preview",
     "optimize-images": "node scripts/optimize-images.mjs"
   },

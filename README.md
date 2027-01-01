@@ -39,4 +39,42 @@ Every header bar, footer NAP block, contact card, WhatsApp inquiry link, checkou
 - **SEO & Structured Data**: Clean URLs (`/category/:slug`, `/product/:slug`), semantic `H1–H6` hierarchy, `robots.txt`, `sitemap.xml`, `HomeGoodsStore` JSON-LD, and dynamic `Product` + `AggregateRating` + `BreadcrumbList` schema per product route.
 - **Re-optimizing Images**: Drop new JPG/PNG photos into `raw-images/` and run `npm run optimize-images` to emit responsive AVIF, WebP, and JPG fallbacks into `public/images/`.
 
-> **Note**: Checkout submission and payment selectors are client-side demo flows (orders and reviews persist in `localStorage`). Connect a payment gateway (e.g., Razorpay/Cashfree) and backend API before accepting live transactions.
+> **Note**: Storefront works seamlessly offline using `localStorage` fallback. To enable live MongoDB persistence, JWT RBAC auth, bulk Excel upload, server-side Razorpay verification, and real-time notifications across all 17 Admin modules, start the `/server` backend below.
+
+## Single-Server Production Setup (Option A — Frontend + Backend + MongoDB on 1 Port)
+
+```bash
+# 1. Configure server/.env (add MONGODB_URI, JWT_SECRET, and optional Razorpay keys)
+copy server\.env.example server\.env
+
+# 2. Build frontend + install backend deps
+npm run build:all
+
+# 3. Seed MongoDB idempotently (Super Admin, 14 Categories, 13 Brands, 24 Products, Coupons & StoreContent)
+npm run seed
+
+# 4. Start the single production server (serves both the React site from dist/ and /api/* on port 5000)
+npm start
+```
+
+For hot-reload local development, run `npm run dev` (Vite on `5173`, proxies `/api` & `/uploads`) alongside `cd server && npm run dev` (`5000`).
+
+### 17-Module Admin Portal (`/admin`)
+
+1. **Overview Dashboard** (14 KPI cards, Daily/Weekly/Monthly/Yearly sales chart, recent orders, best-sellers, top categories, low-stock alerts, activity feed)
+2. **Products** (Full CRUD, duplicate, bulk Excel `.xlsx`/`.csv` upload, variants, specs, add-ons, multi-photo uploads via `/api/upload`)
+3. **Categories** (Full CRUD, drag-and-drop display ordering persisted via `PUT /api/admin/categories/reorder`, product counts)
+4. **Orders** (10 order statuses, online vs walk-in filter, printable GST Tax Invoice, WhatsApp & Email update links, Excel/CSV export)
+5. **Walk-in POS** (Multi-item offline billing, discount, GST, Cash/UPI/Card/NetBanking, paid/pending status, printable receipt)
+6. **Inventory** (Total/low/out-of-stock metrics, stock in/out/adjust, movement history, idempotent stock deduction guard)
+7. **Customers CRM** (Search, block/unblock, lifetime spend, order history modal)
+8. **Brands** (Add/remove brands with product counts)
+9. **Promotions & Coupons** (`WELCOME10`, `FESTIVE5`, custom rules)
+10. **Cross-Selling & Recommendations** (Complementary add-ons, frequently bought together, related items, category pairings)
+11. **Payments Ledger** (Transaction log, server-side Razorpay HMAC-SHA256 verification + idempotent webhook at `POST /api/payments/webhook`)
+12. **Shipping & Pincodes** (Thresholds, fees, default courier, COD toggle, serviceable pincodes CRUD, active AWB list)
+13. **Reviews Moderation** (Approve, reject, delete reviews with rating filter & verified purchase badge)
+14. **Website Content CMS** (About Us, Footer, Contact, Social Links, FAQs, Privacy/Terms/Shipping/Returns policies)
+15. **Reports & Backup** (Sales/GST/Inventory CSV/Excel exports, print PDF report, MongoDB JSON database backup)
+16. **Admin Users & RBAC** (`super_admin`, `store_manager`, `order_manager`, `inventory_manager`, `content_manager`, activity logs)
+17. **Notifications & Security** (Unread bell drawer, Helmet, CORS, rate limiting, bcrypt password hashing, JWT auth, safe Multer uploads)

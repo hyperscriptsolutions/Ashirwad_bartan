@@ -2,36 +2,61 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
+  BarChart3,
   Boxes,
+  Copy,
+  CreditCard,
   Download,
   Eye,
   EyeOff,
+  FileSpreadsheet,
+  FileText,
   FolderPlus,
   Folders,
-  IndianRupee,
+  GripVertical,
   LayoutDashboard,
+  Link2,
   Lock,
   LogOut,
+  Mail,
+  MessageCircle,
+  MessageSquareQuote,
   PackagePlus,
   Pencil,
   Plus,
+  Printer,
   RotateCcw,
   Search,
   Settings,
+  Shield,
   ShieldCheck,
   ShoppingBag,
+  SlidersHorizontal,
   Tag,
   Trash2,
+  Truck,
+  Users,
   X,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { BUSINESS_CONFIG } from '../config/business';
 import { CATEGORY_GROUPS, MATERIALS, USAGE_TAGS } from '../data/categories';
 import { CategoryGroup, CategoryInfo, OrderRecord, OrderStatus, Product, ProductVariant } from '../types/store';
-import { formatINR, generateOrderId } from '../utils/format';
+import { formatINR } from '../utils/format';
 import { updatePageSEO } from '../utils/seo';
 import { OptimizedPicture } from '../components/OptimizedPicture';
 import { ImageUploader } from '../components/ImageUploader';
+import { api, getAdminToken } from '../lib/api';
+import { ALL_ORDER_STATUSES, STATUS_COLORS } from '../components/admin/adminShared';
+import { AdminDashboardTab } from '../components/admin/AdminDashboardTab';
+import { AdminInventoryTab } from '../components/admin/AdminInventoryTab';
+import { AdminCustomersTab } from '../components/admin/AdminCustomersTab';
+import { AdminCrossSellTab } from '../components/admin/AdminCrossSellTab';
+import { AdminPaymentsShippingTab } from '../components/admin/AdminPaymentsShippingTab';
+import { AdminReviewsContentTab } from '../components/admin/AdminReviewsContentTab';
+import { AdminReportsUsersTab } from '../components/admin/AdminReportsUsersTab';
+import { NotificationBell } from '../components/admin/NotificationBell';
+import { InvoiceModal } from '../components/admin/InvoiceModal';
 
 const BADGE_OPTIONS: NonNullable<Product['badge']>[] = [
   'Best Seller',
@@ -42,13 +67,27 @@ const BADGE_OPTIONS: NonNullable<Product['badge']>[] = [
   'Corporate Gift',
 ];
 
-const ORDER_STATUSES: OrderStatus[] = ['Pending', 'Confirmed', 'Dispatched', 'Delivered', 'Cancelled'];
+const ORDER_STATUSES: OrderStatus[] = ALL_ORDER_STATUSES;
 
 function slugify(value: string): string {
   return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-type AdminTab = 'overview' | 'products' | 'categories' | 'orders' | 'settings';
+type AdminTab =
+  | 'overview'
+  | 'products'
+  | 'categories'
+  | 'orders'
+  | 'inventory'
+  | 'customers'
+  | 'cross_sell'
+  | 'payments'
+  | 'shipping'
+  | 'reviews'
+  | 'content'
+  | 'reports'
+  | 'users'
+  | 'settings';
 
 export const AdminPage: React.FC = () => {
   const {
@@ -58,7 +97,10 @@ export const AdminPage: React.FC = () => {
     promoCodes,
     storeSettings,
     orders,
+    apiConnected,
+    adminUser,
     adminLoggedIn,
+    hasAdminPermission,
     loginAdmin,
     logoutAdmin,
     addProduct,
@@ -128,15 +170,24 @@ export const AdminPage: React.FC = () => {
   const [cImages, setCImages] = useState<string[]>(['cat-stainless-steel']);
   const [cDesc, setCDesc] = useState('');
 
-  // Orders Filter & Manual Order Form
+  // Orders Filter & Multi-item Walk-in POS Form
   const [orderSearch, setOrderSearch] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState<string>('all');
+  const [orderTypeFilter, setOrderTypeFilter] = useState<'all' | 'online' | 'walk-in'>('all');
   const [manualOrderOpen, setManualOrderOpen] = useState(false);
   const [moName, setMoName] = useState('');
   const [moPhone, setMoPhone] = useState('');
   const [moProductId, setMoProductId] = useState(allProducts[0]?.id || '');
   const [moQty, setMoQty] = useState(1);
-  const [moPayment, setMoPayment] = useState<'cod' | 'upi' | 'card' | 'netbanking'>('cod');
+  const [moCart, setMoCart] = useState<{ productId: string; name: string; price: number; qty: number; imageBase: string; variantLabel: string }[]>([]);
+  const [moDiscount, setMoDiscount] = useState('0');
+  const [moGstPct, setMoGstPct] = useState('12');
+  const [moPayStatus, setMoPayStatus] = useState<'paid' | 'pending'>('paid');
+  const [moPayment, setMoPayment] = useState<'cod' | 'upi' | 'card' | 'netbanking' | 'cash'>('cash');
+  const [invoiceOrder, setInvoiceOrder] = useState<OrderRecord | null>(null);
+  const [dragCatSlug, setDragCatSlug] = useState<string | null>(null);
+  const [catOrderSlugs, setCatOrderSlugs] = useState<string[]>([]);
+  const bulkInputRef = React.useRef<HTMLInputElement>(null);
 
   // Brands, Promos & Settings State
   const [newBrand, setNewBrand] = useState('');
@@ -433,44 +484,144 @@ export const AdminPage: React.FC = () => {
     setCatFormOpen(false);
   };
 
+  const addWalkInItem = () => {
+    const product = allProducts.find((p) => p.id === moProductId) || allProducts[0];
+    if (!product) return;
+    setMoCart((prev) => {
+      const idx = prev.findIndex((x) => x.productId === product.id);
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = { ...next[idx], qty: next[idx].qty + Math.max(1, moQty) };
+        return next;
+      }
+      return [
+        ...prev,
+        {
+          productId: product.id,
+          name: product.name,
+          price: product.price,
+          qty: Math.max(1, moQty),
+          imageBase: product.imageBases[0],
+          variantLabel: product.variants[0]?.label || 'Standard',
+        },
+      ];
+    });
+    setMoQty(1);
+  };
+
   const handleCreateManualOrder = (e: React.FormEvent) => {
     e.preventDefault();
-    const product = allProducts.find((p) => p.id === moProductId) || allProducts[0];
-    if (!product || !moName.trim() || !moPhone.trim()) return;
-    const total = product.price * moQty;
+    if (!moName.trim() || !moPhone.trim()) return;
+    const fallbackProd = allProducts.find((p) => p.id === moProductId) || allProducts[0];
+    const itemsList = moCart.length
+      ? moCart
+      : fallbackProd
+        ? [{ productId: fallbackProd.id, name: fallbackProd.name, price: fallbackProd.price, qty: Math.max(1, moQty), imageBase: fallbackProd.imageBases[0], variantLabel: fallbackProd.variants[0]?.label || 'Standard' }]
+        : [];
+    if (itemsList.length === 0) return;
+    const subtotal = itemsList.reduce((s, it) => s + it.price * it.qty, 0);
+    const discount = Math.min(subtotal, Math.max(0, Number(moDiscount) || 0));
+    const taxable = subtotal - discount;
+    const gstAmount = Math.round((taxable * Math.max(0, Number(moGstPct) || 0)) / 100);
+    const total = taxable + gstAmount;
     const record: OrderRecord = {
-      orderId: generateOrderId(),
+      orderId: `WI-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`,
+      orderType: 'walk-in',
       placedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-      status: 'Confirmed',
+      status: moPayStatus === 'paid' ? 'Delivered' : 'Pending',
       customerName: moName.trim(),
       phone: moPhone.trim(),
       email: 'walk-in@store.local',
-      address: `${BUSINESS_CONFIG.streetAddress} (Walk-in / Phone Order)`,
+      address: `${BUSINESS_CONFIG.streetAddress} (Walk-in POS Sale)`,
       city: BUSINESS_CONFIG.city,
       pincode: BUSINESS_CONFIG.postalCode,
       deliveryMethod: 'pickup',
       paymentMethod: moPayment,
-      paymentDetail: `${moPayment.toUpperCase()} (Admin Entry)`,
-      items: [
-        {
-          name: product.name,
-          variantLabel: product.variants[0]?.label || 'Standard',
-          quantity: moQty,
-          price: product.price,
-          imageBase: product.imageBases[0],
-        },
-      ],
-      subtotal: total,
-      discount: 0,
+      paymentStatus: moPayStatus,
+      paymentDetail: `${moPayment.toUpperCase()} · ${moPayStatus.toUpperCase()} (Walk-in POS)`,
+      items: itemsList.map((it) => ({
+        productId: it.productId,
+        name: it.name,
+        variantLabel: it.variantLabel,
+        quantity: it.qty,
+        price: it.price,
+        imageBase: it.imageBase,
+      })),
+      subtotal,
+      discount,
+      gstAmount,
       deliveryFee: 0,
       total,
     };
     placeOrder(record);
-    showToast(`Manual order ${record.orderId} created`);
+    setInvoiceOrder(record);
+    showToast(`Walk-in POS invoice ${record.orderId} created`);
     setMoName('');
     setMoPhone('');
+    setMoCart([]);
+    setMoDiscount('0');
     setMoQty(1);
     setManualOrderOpen(false);
+  };
+
+  const handleDuplicateProduct = (p: Product) => {
+    const id = `copy-${Date.now()}`;
+    addProduct({
+      ...p,
+      id,
+      _id: undefined,
+      slug: `${p.slug}-copy-${Date.now().toString().slice(-4)}`,
+      name: `${p.name} (Copy)`,
+      sku: p.sku ? `${p.sku}-COPY` : undefined,
+      soldCount: 0,
+    });
+  };
+
+  const handleBulkUploadFile = async (file?: File) => {
+    if (!file) return;
+    if (!apiConnected || !getAdminToken()) {
+      showToast('Connect MongoDB backend to bulk upload Excel (.xlsx) products.');
+      return;
+    }
+    try {
+      const res = await api.uploadBulkProducts(file);
+      showToast(`Imported ${res.created} products from spreadsheet`);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Bulk upload failed');
+    } finally {
+      if (bulkInputRef.current) bulkInputRef.current.value = '';
+    }
+  };
+
+  const orderedCategories = React.useMemo(() => {
+    if (!catOrderSlugs.length) return allCategories;
+    const map = new Map(allCategories.map((c) => [c.slug, c]));
+    const first = catOrderSlugs.map((s) => map.get(s)).filter(Boolean) as CategoryInfo[];
+    const rest = allCategories.filter((c) => !catOrderSlugs.includes(c.slug));
+    return [...first, ...rest];
+  }, [allCategories, catOrderSlugs]);
+
+  const handleCategoryDrop = async (targetSlug: string) => {
+    if (!dragCatSlug || dragCatSlug === targetSlug) {
+      setDragCatSlug(null);
+      return;
+    }
+    const current = orderedCategories.map((c) => c.slug);
+    const fromIdx = current.indexOf(dragCatSlug);
+    const toIdx = current.indexOf(targetSlug);
+    if (fromIdx < 0 || toIdx < 0) return;
+    current.splice(fromIdx, 1);
+    current.splice(toIdx, 0, dragCatSlug);
+    setCatOrderSlugs(current);
+    setDragCatSlug(null);
+    if (apiConnected && getAdminToken()) {
+      try {
+        await api.put('/admin/categories/reorder', { orderedSlugs: current });
+      } catch {
+        // local order kept
+      }
+    }
+    showToast('Category display order updated');
   };
 
   const exportOrdersCSV = () => {
@@ -500,9 +651,9 @@ export const AdminPage: React.FC = () => {
     showToast('Orders CSV downloaded');
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = loginAdmin(identifier, password);
+    const res = await loginAdmin(identifier, password);
     if (!res.ok) setAuthError(res.message);
     else {
       setAuthError(null);
@@ -599,23 +750,53 @@ export const AdminPage: React.FC = () => {
     );
   }
 
-  const totalRevenue = orders.reduce((s, o) => s + o.total, 0);
-  const outOfStockCount = allProducts.filter((p) => !p.inStock).length;
+  const filteredTypeOrders = filteredOrders.filter((o) =>
+    orderTypeFilter === 'all' ? true : (o.orderType || 'online') === orderTypeFilter
+  );
+
+  const allNavTabs: { id: AdminTab; perm: string; label: string; icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }> }[] = [
+    { id: 'overview', perm: 'overview', label: 'Overview', icon: LayoutDashboard },
+    { id: 'products', perm: 'products', label: `Products (${allProducts.length})`, icon: Boxes },
+    { id: 'categories', perm: 'categories', label: `Categories (${allCategories.length})`, icon: Folders },
+    { id: 'orders', perm: 'orders', label: `Orders (${orders.length})`, icon: ShoppingBag },
+    { id: 'inventory', perm: 'inventory', label: 'Inventory', icon: SlidersHorizontal },
+    { id: 'customers', perm: 'customers', label: 'Customers', icon: Users },
+    { id: 'cross_sell', perm: 'cross_sell', label: 'Cross-Selling', icon: Link2 },
+    { id: 'payments', perm: 'payments', label: 'Payments', icon: CreditCard },
+    { id: 'shipping', perm: 'shipping', label: 'Shipping', icon: Truck },
+    { id: 'reviews', perm: 'reviews', label: 'Reviews', icon: MessageSquareQuote },
+    { id: 'content', perm: 'content', label: 'Website CMS', icon: FileText },
+    { id: 'reports', perm: 'reports', label: 'Reports & Backup', icon: BarChart3 },
+    { id: 'users', perm: 'users', label: 'Admin Users', icon: Shield },
+    { id: 'settings', perm: 'settings', label: 'Brands, Promos & Settings', icon: Settings },
+  ];
+  const navTabs = allNavTabs.filter((t) => hasAdminPermission(t.perm));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
       {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DED4] pb-6">
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#8B1E2D] uppercase">
-            Admin Portal · {BUSINESS_CONFIG.ownerName}
-          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#8B1E2D] uppercase">
+              Admin Portal · {adminUser?.name || BUSINESS_CONFIG.ownerName}
+            </p>
+            <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${apiConnected ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}`}>
+              {apiConnected ? 'MongoDB Live' : 'Offline Preview'}
+            </span>
+            {adminUser?.role && (
+              <span className="rounded-full bg-[#F6EAEC] px-2.5 py-0.5 text-[10px] font-semibold uppercase text-[#8B1E2D]">
+                {adminUser.role.replace('_', ' ')}
+              </span>
+            )}
+          </div>
           <h1 className="mt-1 font-display text-3xl font-medium text-[#333333]">
             Store Management
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <NotificationBell />
           <button
             type="button"
             onClick={resetCatalogChanges}
@@ -641,87 +822,34 @@ export const AdminPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Navigation Tabs */}
+      {/* Navigation Tabs (17-Module Suite) */}
       <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
-        {(
-          [
-            { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-            { id: 'products', label: `Products (${allProducts.length})`, icon: Boxes },
-            { id: 'categories', label: `Categories (${allCategories.length})`, icon: Folders },
-            { id: 'orders', label: `Orders (${orders.length})`, icon: ShoppingBag },
-            { id: 'settings', label: 'Brands, Promos & Settings', icon: Settings },
-          ] as const
-        ).map(({ id, label, icon: Icon }) => (
+        {navTabs.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
             onClick={() => setActiveTab(id)}
-            className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 text-xs font-semibold transition-colors ${
+            className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors ${
               activeTab === id
                 ? 'bg-[#8B1E2D] text-white'
                 : 'border border-[#E5DED4] bg-white text-[#333333] hover:border-[#8B1E2D]'
             }`}
           >
-            <Icon className="h-4 w-4" aria-hidden="true" />
+            <Icon className="h-3.5 w-3.5" aria-hidden={true} />
             {label}
           </button>
         ))}
       </div>
 
-      {/* 1. OVERVIEW TAB */}
+      {/* 1. OVERVIEW TAB (Upgraded 14-KPI + Graph + Widgets) */}
       {activeTab === 'overview' && (
-        <div className="mt-8 space-y-6">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-2xl border border-[#E5DED4] bg-white p-5">
-              <IndianRupee className="h-5 w-5 text-[#8B1E2D]" />
-              <p className="mt-3 text-xs text-[#78716A]">Recorded Revenue</p>
-              <p className="mt-0.5 text-2xl font-bold text-[#333333]">{formatINR(totalRevenue)}</p>
-            </div>
-            <div className="rounded-2xl border border-[#E5DED4] bg-white p-5">
-              <ShoppingBag className="h-5 w-5 text-[#8B1E2D]" />
-              <p className="mt-3 text-xs text-[#78716A]">Total Orders</p>
-              <p className="mt-0.5 text-2xl font-bold text-[#333333]">{orders.length}</p>
-            </div>
-            <div className="rounded-2xl border border-[#E5DED4] bg-white p-5">
-              <Boxes className="h-5 w-5 text-[#8B1E2D]" />
-              <p className="mt-3 text-xs text-[#78716A]">Products / Categories</p>
-              <p className="mt-0.5 text-2xl font-bold text-[#333333]">
-                {allProducts.length} / {allCategories.length}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#E5DED4] bg-white p-5">
-              <AlertCircle className="h-5 w-5 text-[#C89B4B]" />
-              <p className="mt-3 text-xs text-[#78716A]">Out of Stock</p>
-              <p className="mt-0.5 text-2xl font-bold text-[#333333]">{outOfStockCount}</p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => { setActiveTab('products'); openCreateProduct(); }}
-              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-[#8B1E2D] px-6 text-xs font-semibold text-white hover:bg-[#6B1622]"
-            >
-              <PackagePlus className="h-4 w-4" />
-              Add New Product
-            </button>
-            <button
-              type="button"
-              onClick={() => { setActiveTab('categories'); openCreateCategory(); }}
-              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#8B1E2D] bg-white px-6 text-xs font-semibold text-[#8B1E2D] hover:bg-[#F6EAEC]"
-            >
-              <FolderPlus className="h-4 w-4" />
-              Add New Category
-            </button>
-            <button
-              type="button"
-              onClick={() => { setActiveTab('orders'); setManualOrderOpen(true); }}
-              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#E5DED4] bg-white px-6 text-xs font-semibold text-[#333333] hover:border-[#8B1E2D]"
-            >
-              <Plus className="h-4 w-4" />
-              Create Walk-in Order
-            </button>
-          </div>
+        <div className="mt-8">
+          <AdminDashboardTab
+            onQuickAddProduct={() => { setActiveTab('products'); openCreateProduct(); }}
+            onQuickAddCategory={() => { setActiveTab('categories'); openCreateCategory(); }}
+            onQuickWalkIn={() => { setActiveTab('orders'); setManualOrderOpen(true); }}
+            onGoToTab={(tab) => setActiveTab(tab as AdminTab)}
+          />
         </div>
       )}
 
@@ -753,14 +881,31 @@ export const AdminPage: React.FC = () => {
               </select>
             </div>
 
-            <button
-              type="button"
-              onClick={openCreateProduct}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#8B1E2D] px-5 text-xs font-semibold text-white hover:bg-[#6B1622]"
-            >
-              <PackagePlus className="h-4 w-4" />
-              Add Product
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                ref={bulkInputRef}
+                type="file"
+                accept=".xlsx,.xls,.csv"
+                className="hidden"
+                onChange={(e) => void handleBulkUploadFile(e.target.files?.[0])}
+              />
+              <button
+                type="button"
+                onClick={() => bulkInputRef.current?.click()}
+                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#8B1E2D] bg-white px-4 text-xs font-semibold text-[#8B1E2D] hover:bg-[#F6EAEC]"
+              >
+                <FileSpreadsheet className="h-4 w-4" />
+                Bulk Excel Upload
+              </button>
+              <button
+                type="button"
+                onClick={openCreateProduct}
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#8B1E2D] px-5 text-xs font-semibold text-white hover:bg-[#6B1622]"
+              >
+                <PackagePlus className="h-4 w-4" />
+                Add Product
+              </button>
+            </div>
           </div>
 
           {productModalOpen && (
@@ -999,6 +1144,9 @@ export const AdminPage: React.FC = () => {
                       </td>
                       <td className="px-4 py-3 text-right">
                         <div className="inline-flex items-center gap-1">
+                          <button type="button" onClick={() => handleDuplicateProduct(p)} title="Duplicate" aria-label={`Duplicate ${p.name}`} className="cursor-pointer rounded-lg p-1.5 text-[#5F5A54] hover:bg-[#F8F5F0] hover:text-[#8B1E2D]">
+                            <Copy className="h-4 w-4" />
+                          </button>
                           <button type="button" onClick={() => openEditProduct(p)} aria-label={`Edit ${p.name}`} className="cursor-pointer rounded-lg p-1.5 text-[#333333] hover:bg-[#F6EAEC] hover:text-[#8B1E2D]">
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -1084,10 +1232,20 @@ export const AdminPage: React.FC = () => {
           )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {allCategories.map((cat) => {
+            {orderedCategories.map((cat) => {
               const count = allProducts.filter((p) => p.category === cat.slug).length;
               return (
-                <div key={cat.slug} className="flex items-center gap-3.5 rounded-2xl border border-[#E5DED4] bg-white p-4">
+                <div
+                  key={cat.slug}
+                  draggable
+                  onDragStart={() => setDragCatSlug(cat.slug)}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={() => void handleCategoryDrop(cat.slug)}
+                  className={`flex cursor-grab items-center gap-3 rounded-2xl border bg-white p-4 transition-all active:cursor-grabbing ${
+                    dragCatSlug === cat.slug ? 'border-[#8B1E2D] opacity-60' : 'border-[#E5DED4]'
+                  }`}
+                >
+                  <GripVertical className="h-4 w-4 shrink-0 text-[#A8A19A]" aria-hidden="true" />
                   <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[#F8F5F0]">
                     <OptimizedPicture base={cat.imageBase} alt={cat.name} widths={[400]} sizes="56px" width={56} height={56} />
                   </div>
@@ -1124,68 +1282,120 @@ export const AdminPage: React.FC = () => {
                 <option value="all">All Statuses</option>
                 {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
+              <select value={orderTypeFilter} onChange={(e) => setOrderTypeFilter(e.target.value as 'all' | 'online' | 'walk-in')} className="h-10 rounded-full border border-[#E5DED4] bg-white px-4 text-xs font-medium">
+                <option value="all">Online + Walk-in</option>
+                <option value="online">Online Orders</option>
+                <option value="walk-in">Walk-in POS</option>
+              </select>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setManualOrderOpen((o) => !o)} className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[#8B1E2D] px-4 text-xs font-semibold text-white hover:bg-[#6B1622]">
-                <Plus className="h-4 w-4" /> Manual Order
+                <Plus className="h-4 w-4" /> Walk-in POS Order
               </button>
-              <button type="button" onClick={exportOrdersCSV} className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#E5DED4] bg-white px-4 text-xs font-semibold text-[#333333] hover:border-[#8B1E2D]">
-                <Download className="h-4 w-4" /> Export CSV
+              <button
+                type="button"
+                onClick={() => {
+                  if (apiConnected && getAdminToken()) {
+                    void api.downloadFile('/admin/orders/export', 'aashirwad-orders.xlsx').catch(exportOrdersCSV);
+                  } else exportOrdersCSV();
+                }}
+                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#E5DED4] bg-white px-4 text-xs font-semibold text-[#333333] hover:border-[#8B1E2D]"
+              >
+                <Download className="h-4 w-4" /> Export Excel
               </button>
             </div>
           </div>
 
           {manualOrderOpen && (
-            <form onSubmit={handleCreateManualOrder} className="grid grid-cols-1 gap-4 rounded-3xl border border-[#8B1E2D]/30 bg-white p-6 sm:grid-cols-2 lg:grid-cols-5">
-              <div>
-                <label className="mb-1 block text-xs font-semibold">Customer Name *</label>
-                <input required value={moName} onChange={(e) => setMoName(e.target.value)} placeholder="Name" className="h-10 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3 text-sm" />
+            <form onSubmit={handleCreateManualOrder} className="space-y-4 rounded-3xl border border-[#8B1E2D]/30 bg-white p-6">
+              <div className="flex items-center justify-between border-b border-[#E5DED4] pb-3">
+                <div>
+                  <h3 className="font-display text-lg font-bold text-[#333333]">Walk-in Store POS Invoice</h3>
+                  <p className="text-[11px] text-[#78716A]">Add multiple items, apply discount & GST, choose paid/pending, and print the receipt immediately.</p>
+                </div>
+                <button type="button" onClick={() => setManualOrderOpen(false)} className="cursor-pointer rounded-full p-1 hover:bg-[#F8F5F0]"><X className="h-4 w-4" /></button>
               </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold">Phone *</label>
-                <input required value={moPhone} onChange={(e) => setMoPhone(e.target.value)} placeholder="98XXXXXXXX" className="h-10 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3 text-sm" />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold">Product</label>
-                <select value={moProductId} onChange={(e) => setMoProductId(e.target.value)} className="h-10 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3 text-xs">
-                  {allProducts.map((p) => <option key={p.id} value={p.id}>{p.name} ({formatINR(p.price)})</option>)}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <input required value={moName} onChange={(e) => setMoName(e.target.value)} placeholder="Customer Name *" className="h-10 rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3 text-xs" />
+                <input required value={moPhone} onChange={(e) => setMoPhone(e.target.value)} placeholder="Phone Number *" className="h-10 rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3 text-xs" />
+                <select value={moPayment} onChange={(e) => setMoPayment(e.target.value as typeof moPayment)} className="h-10 rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3 text-xs">
+                  <option value="cash">Cash</option>
+                  <option value="upi">UPI</option>
+                  <option value="card">Card</option>
+                  <option value="netbanking">Net Banking</option>
+                </select>
+                <select value={moPayStatus} onChange={(e) => setMoPayStatus(e.target.value as 'paid' | 'pending')} className="h-10 rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3 text-xs">
+                  <option value="paid">Payment Status: PAID</option>
+                  <option value="pending">Payment Status: PENDING</option>
                 </select>
               </div>
-              <div className="flex gap-2">
-                <div className="w-20">
-                  <label className="mb-1 block text-xs font-semibold">Qty</label>
-                  <input type="number" min={1} value={moQty} onChange={(e) => setMoQty(Number(e.target.value) || 1)} className="h-10 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-2 text-sm" />
-                </div>
-                <div className="flex-1">
-                  <label className="mb-1 block text-xs font-semibold">Mode</label>
-                  <select value={moPayment} onChange={(e) => setMoPayment(e.target.value as 'cod' | 'upi' | 'card' | 'netbanking')} className="h-10 w-full rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-2 text-xs">
-                    <option value="cod">Cash</option>
-                    <option value="upi">UPI</option>
-                    <option value="card">Card</option>
-                    <option value="netbanking">Net Banking</option>
-                  </select>
-                </div>
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#E5DED4] bg-[#F8F5F0]/60 p-3">
+                <select value={moProductId} onChange={(e) => setMoProductId(e.target.value)} className="h-9 min-w-[200px] flex-1 rounded-xl border border-[#D8D0C5] bg-white px-3 text-xs">
+                  {allProducts.map((p) => <option key={p.id} value={p.id}>{p.name} — {formatINR(p.price)}</option>)}
+                </select>
+                <input type="number" min={1} value={moQty} onChange={(e) => setMoQty(Number(e.target.value) || 1)} className="h-9 w-20 rounded-xl border border-[#D8D0C5] bg-white px-2 text-xs" />
+                <button type="button" onClick={addWalkInItem} className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full bg-[#333333] px-4 text-xs font-semibold text-white hover:bg-[#8B1E2D]">
+                  <Plus className="h-3.5 w-3.5" /> Add Item
+                </button>
               </div>
-              <div className="flex items-end">
-                <button type="submit" className="h-10 w-full cursor-pointer rounded-full bg-[#8B1E2D] text-xs font-semibold text-white">Save Order</button>
+              {moCart.length > 0 && (
+                <div className="divide-y divide-[#F0EAE1] rounded-2xl border border-[#E5DED4] text-xs">
+                  {moCart.map((item) => (
+                    <div key={item.productId} className="flex items-center justify-between px-4 py-2">
+                      <span><strong>{item.name}</strong> × {item.qty}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-semibold text-[#8B1E2D]">{formatINR(item.price * item.qty)}</span>
+                        <button type="button" onClick={() => setMoCart((prev) => prev.filter((x) => x.productId !== item.productId))} className="cursor-pointer text-rose-700"><Trash2 className="h-3.5 w-3.5" /></button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div className="flex flex-wrap items-end justify-between gap-3 pt-2">
+                <div className="flex gap-3 text-xs">
+                  <div>
+                    <label className="mb-1 block font-semibold">Discount (₹)</label>
+                    <input type="number" min={0} value={moDiscount} onChange={(e) => setMoDiscount(e.target.value)} className="h-9 w-28 rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3" />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold">GST (%)</label>
+                    <input type="number" min={0} max={28} value={moGstPct} onChange={(e) => setMoGstPct(e.target.value)} className="h-9 w-24 rounded-xl border border-[#D8D0C5] bg-[#F8F5F0] px-3" />
+                  </div>
+                </div>
+                <button type="submit" className="h-10 cursor-pointer rounded-full bg-[#8B1E2D] px-7 text-xs font-semibold text-white hover:bg-[#6B1622]">
+                  Generate Walk-in Invoice
+                </button>
               </div>
             </form>
           )}
 
-          {filteredOrders.length === 0 ? (
+          {filteredTypeOrders.length === 0 ? (
             <div className="rounded-3xl border border-[#E5DED4] bg-white px-6 py-16 text-center text-sm text-[#5F5A54]">
-              No matching orders found. Place an order via Checkout or add a Manual Walk-in Order above.
+              No matching orders found. Place an order via Checkout or create a Walk-in POS Invoice above.
             </div>
           ) : (
             <div className="space-y-4">
-              {filteredOrders.map((order) => (
+              {filteredTypeOrders.map((order) => {
+                const waText = encodeURIComponent(`Hello ${order.customerName}, your Aashirwad Bartan order ${order.orderId} is now *${order.status || 'Pending'}*. Total: ${formatINR(order.total)}. Thank you!`);
+                const mailHref = order.email && !order.email.includes('store.local')
+                  ? `mailto:${order.email}?subject=${encodeURIComponent(`Order ${order.orderId} Update`)}&body=${waText}`
+                  : undefined;
+                return (
                 <div key={order.orderId} className="rounded-2xl border border-[#E5DED4] bg-white p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F1EBE2] pb-3">
                     <div>
-                      <p className="text-sm font-bold text-[#333333]">{order.orderId}</p>
-                      <p className="text-xs text-[#78716A]">{order.placedAt} · {order.paymentDetail}</p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-sm font-bold text-[#333333]">{order.orderId}</p>
+                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${order.orderType === 'walk-in' ? 'bg-[#F6EAEC] text-[#8B1E2D]' : 'bg-[#F8F5F0] text-[#5F5A54]'}`}>
+                          {order.orderType === 'walk-in' ? 'Walk-in POS' : 'Online'}
+                        </span>
+                        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${STATUS_COLORS[order.status || 'Pending'] || 'bg-stone-100'}`}>
+                          {order.status || 'Pending'}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[#78716A]">{order.placedAt} · {order.paymentDetail}</p>
                     </div>
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-base font-bold text-[#8B1E2D]">{formatINR(order.total)}</span>
                       <select
                         value={order.status || 'Pending'}
@@ -1194,6 +1404,17 @@ export const AdminPage: React.FC = () => {
                       >
                         {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                       </select>
+                      <button type="button" onClick={() => setInvoiceOrder(order)} title="View / Print GST Invoice" className="cursor-pointer rounded-full border border-[#E5DED4] p-2 text-[#333333] hover:bg-[#F6EAEC] hover:text-[#8B1E2D]">
+                        <Printer className="h-3.5 w-3.5" />
+                      </button>
+                      <a href={`https://wa.me/91${order.phone.replace(/\D/g, '').slice(-10)}?text=${waText}`} target="_blank" rel="noreferrer" title="Send WhatsApp Update" className="rounded-full border border-emerald-200 bg-emerald-50 p-2 text-emerald-700 hover:bg-emerald-100">
+                        <MessageCircle className="h-3.5 w-3.5" />
+                      </a>
+                      {mailHref && (
+                        <a href={mailHref} title="Send Email Update" className="rounded-full border border-[#E5DED4] p-2 text-[#333333] hover:bg-[#F8F5F0]">
+                          <Mail className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                       <button type="button" onClick={() => deleteOrder(order.orderId)} aria-label={`Delete ${order.orderId}`} className="cursor-pointer rounded-lg p-1.5 text-[#78716A] hover:bg-[#FEF3F2] hover:text-[#b42318]">
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -1203,6 +1424,7 @@ export const AdminPage: React.FC = () => {
                     <div>
                       <p className="font-semibold text-[#333333]">{order.customerName} ({order.phone})</p>
                       <p>{order.address}, {order.city} – {order.pincode}</p>
+                      {order.trackingId && <p className="mt-1 font-mono text-[11px] text-[#8B1E2D]">Tracking/AWB: {order.awbNumber || order.trackingId}</p>}
                     </div>
                     <ul className="space-y-1">
                       {order.items.map((it) => (
@@ -1214,11 +1436,25 @@ export const AdminPage: React.FC = () => {
                     </ul>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
       )}
+
+      {/* NEW MODULAR ADMIN TABS (Modules 5–17) */}
+      {activeTab === 'inventory' && <div className="mt-8"><AdminInventoryTab /></div>}
+      {activeTab === 'customers' && <div className="mt-8"><AdminCustomersTab /></div>}
+      {activeTab === 'cross_sell' && <div className="mt-8"><AdminCrossSellTab /></div>}
+      {activeTab === 'payments' && <div className="mt-8"><AdminPaymentsShippingTab mode="payments" /></div>}
+      {activeTab === 'shipping' && <div className="mt-8"><AdminPaymentsShippingTab mode="shipping" /></div>}
+      {activeTab === 'reviews' && <div className="mt-8"><AdminReviewsContentTab mode="reviews" /></div>}
+      {activeTab === 'content' && <div className="mt-8"><AdminReviewsContentTab mode="content" /></div>}
+      {activeTab === 'reports' && <div className="mt-8"><AdminReportsUsersTab mode="reports" /></div>}
+      {activeTab === 'users' && <div className="mt-8"><AdminReportsUsersTab mode="users" /></div>}
+
+      <InvoiceModal order={invoiceOrder} onClose={() => setInvoiceOrder(null)} />
 
       {/* 5. BRANDS, PROMOS & STORE SETTINGS TAB */}
       {activeTab === 'settings' && (
