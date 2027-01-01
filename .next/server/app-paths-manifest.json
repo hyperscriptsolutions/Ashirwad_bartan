@@ -1,6 +1,0 @@
-{
-  "/page": "app/page.js",
-  "/admin/page": "app/admin/page.js",
-  "/returns-policy/page": "app/returns-policy/page.js",
-  "/checkout/page": "app/checkout/page.js"
-}
