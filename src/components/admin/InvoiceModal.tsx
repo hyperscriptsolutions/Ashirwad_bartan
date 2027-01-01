@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { Printer } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../../config/business';

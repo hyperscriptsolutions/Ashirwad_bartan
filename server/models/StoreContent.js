@@ -39,4 +39,4 @@ const storeContentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export const StoreContent = mongoose.model('StoreContent', storeContentSchema);
+export const StoreContent = mongoose.models.StoreContent || mongoose.model('StoreContent', storeContentSchema);

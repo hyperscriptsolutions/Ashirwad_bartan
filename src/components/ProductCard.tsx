@@ -1,5 +1,6 @@
+'use client';
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router';
 import { Heart, ShoppingBag } from 'lucide-react';
 import { Product } from '../types/store';
 import { formatINR, getDiscountPercent } from '../utils/format';

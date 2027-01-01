@@ -1,3 +1,4 @@
+'use client';
 import React, { useEffect, useState } from 'react';
 import { Check, FileText, MessageSquareQuote, Plus, Save, Star, Trash2, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';

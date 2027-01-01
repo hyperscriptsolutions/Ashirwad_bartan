@@ -1,3 +1,4 @@
+'use client';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowDownCircle, ArrowUpCircle, Boxes, PackageX, Search, SlidersHorizontal } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';

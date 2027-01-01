@@ -1,3 +1,4 @@
+'use client';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Ban, CheckCircle2, Eye, Search, Users } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';

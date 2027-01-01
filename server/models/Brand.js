@@ -13,4 +13,4 @@ const brandSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export const Brand = mongoose.model('Brand', brandSchema);
+export const Brand = mongoose.models.Brand || mongoose.model('Brand', brandSchema);

@@ -1,19 +1,21 @@
 # Aashirwad Bartan and Kitchenware
 
-A modern, minimalist, mobile-first, SEO-friendly e-commerce storefront for **Aashirwad Bartan and Kitchenware**, built with React 19, TypeScript, Vite, and Tailwind CSS v4.
+A modern, minimalist, mobile-first, SEO-friendly **Next.js 15 (App Router)** full-stack e-commerce storefront & **17-module Admin Portal** for **Aashirwad Bartan and Kitchenware** — **one server, one `npm run dev`, built-in MongoDB API routes**.
 
-## Quick Start
+## Quick Start (Single Next.js Server)
 
 ```bash
 npm install
-npm run dev
+# Copy server/.env.example to .env.local and add your MONGODB_URI, JWT_SECRET, and optional Razorpay keys
+npm run seed   # Idempotently seeds Super Admin, 14 Categories, 13 Brands, 24 Products, Coupons & StoreContent
+npm run dev    # Runs storefront + all /api/* routes on http://localhost:3000
 ```
 
-Build for production:
+Production build & start:
 
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
 ## Updating Google My Business (GMB) Data

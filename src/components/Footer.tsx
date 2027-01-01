@@ -1,5 +1,6 @@
+'use client';
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 import { useStore } from '../context/StoreContext';

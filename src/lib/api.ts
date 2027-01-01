@@ -1,4 +1,4 @@
-const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) || '/api').replace(/\/$/, '');
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || '/api').replace(/\/$/, '');
 const TOKEN_KEY = 'aashirwad_admin_jwt_v1';
 
 export function getAdminToken(): string | null {
@@ -59,16 +59,19 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return (await res.text()) as unknown as T;
 }
 
-export async function checkApiHealth(timeoutMs = 2000): Promise<boolean> {
+export async function checkApiHealth(timeoutMs = 3000): Promise<{ ok: boolean; mongoConnected: boolean }> {
   const controller = new AbortController();
   const id = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
-    if (!res.ok) return false;
+    if (!res.ok) return { ok: false, mongoConnected: false };
     const data = await res.json();
-    return Boolean(data?.ok);
+    return {
+      ok: Boolean(data?.ok),
+      mongoConnected: Boolean(data?.mongoConnected ?? false),
+    };
   } catch {
-    return false;
+    return { ok: false, mongoConnected: false };
   } finally {
     window.clearTimeout(id);
   }

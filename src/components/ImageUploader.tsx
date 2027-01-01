@@ -1,3 +1,4 @@
+'use client';
 import React, { useRef, useState } from 'react';
 import { ImagePlus, Link2, Star, Trash2, Upload } from 'lucide-react';
 import { compressImageFile } from '../utils/imageUpload';

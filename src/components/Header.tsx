@@ -1,5 +1,6 @@
+'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from '@/lib/router';
 import {
   ChevronDown,
   Menu,
@@ -207,12 +208,24 @@ export const Header: React.FC = () => {
                 <Menu className="h-5 w-5" />
               </button>
 
-              <Link to="/" className="flex flex-col leading-none" aria-label={BUSINESS_CONFIG.name}>
-                <span className="font-display text-2xl font-semibold tracking-[0.04em] text-[#8B1E2D] sm:text-[28px]">
-                  AASHIRWAD
-                </span>
-                <span className="mt-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#333333] sm:text-[11px]">
-                  Bartan &amp; Kitchenware
+              <Link to="/" className="group flex items-center gap-2.5 sm:gap-3" aria-label={BUSINESS_CONFIG.name}>
+                <picture className="flex h-12 w-12 shrink-0 items-center justify-center sm:h-[58px] sm:w-[58px]">
+                  <source srcSet="/images/aashirwad-logo.webp" type="image/webp" />
+                  <img
+                    src="/images/aashirwad-logo.png"
+                    alt="Aashirwad Bartan & Kitchenware Logo"
+                    width={58}
+                    height={58}
+                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </picture>
+                <span className="flex flex-col leading-none">
+                  <span className="font-display text-xl font-semibold tracking-[0.04em] text-[#8B1E2D] sm:text-[28px]">
+                    AASHIRWAD
+                  </span>
+                  <span className="mt-0.5 bg-gradient-to-r from-[#9E702C] via-[#C59550] to-[#966824] bg-clip-text text-[10px] font-bold tracking-[0.12em] text-transparent sm:text-[11.5px]">
+                    Bartan &amp; Kitchenware
+                  </span>
                 </span>
               </Link>
             </div>

@@ -1,3 +1,4 @@
+'use client';
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
 import {
   AdminSessionUser,
@@ -144,7 +145,7 @@ const STORAGE_KEYS = {
 const DEMO_ADMIN_EMAIL = BUSINESS_CONFIG.email.toLowerCase();
 const DEMO_ADMIN_PHONE = BUSINESS_CONFIG.whatsappNumber.slice(-10);
 const DEMO_ADMIN_PASSWORD =
-  (import.meta.env.VITE_ADMIN_PASSWORD as string | undefined) || 'Aashirwad@2026';
+  process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'Aashirwad@2026';
 
 const DEFAULT_SETTINGS: StoreSettings = {
   freeDeliveryThreshold: BUSINESS_CONFIG.freeDeliveryThreshold,
@@ -164,99 +165,97 @@ function loadJSON<T>(key: string, fallback: T): T {
 }
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [cart, setCart] = useState<CartItem[]>(() => loadJSON(STORAGE_KEYS.cart, []));
-  const [wishlist, setWishlist] = useState<string[]>(() => loadJSON(STORAGE_KEYS.wishlist, []));
-  const [orders, setOrders] = useState<OrderRecord[]>(() => loadJSON(STORAGE_KEYS.orders, []));
-  const [customReviews, setCustomReviews] = useState<Record<string, ProductReview[]>>(() =>
-    loadJSON(STORAGE_KEYS.reviews, {})
-  );
+  // Deterministic SSR-safe defaults; localStorage/sessionStorage hydrate after mount
+  const [hydrated, setHydrated] = useState(false);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [customReviews, setCustomReviews] = useState<Record<string, ProductReview[]>>({});
 
   // Products state
-  const [customProducts, setCustomProducts] = useState<Product[]>(() =>
-    loadJSON(STORAGE_KEYS.customProducts, [])
-  );
-  const [productOverrides, setProductOverrides] = useState<Record<string, ProductOverride>>(() =>
-    loadJSON(STORAGE_KEYS.productOverrides, {})
-  );
-  const [deletedIds, setDeletedIds] = useState<string[]>(() =>
-    loadJSON(STORAGE_KEYS.deletedIds, [])
-  );
+  const [customProducts, setCustomProducts] = useState<Product[]>([]);
+  const [dbProducts, setDbProducts] = useState<Product[] | null>(null);
+  const [productOverrides, setProductOverrides] = useState<Record<string, ProductOverride>>({});
+  const [deletedIds, setDeletedIds] = useState<string[]>([]);
 
   // Categories state
-  const [customCategories, setCustomCategories] = useState<CategoryInfo[]>(() =>
-    loadJSON(STORAGE_KEYS.customCategories, [])
-  );
-  const [categoryOverrides, setCategoryOverrides] = useState<Record<string, Partial<CategoryInfo>>>(() =>
-    loadJSON(STORAGE_KEYS.categoryOverrides, {})
-  );
-  const [deletedCategorySlugs, setDeletedCategorySlugs] = useState<string[]>(() =>
-    loadJSON(STORAGE_KEYS.deletedCategorySlugs, [])
-  );
+  const [customCategories, setCustomCategories] = useState<CategoryInfo[]>([]);
+  const [dbCategories, setDbCategories] = useState<CategoryInfo[] | null>(null);
+  const [categoryOverrides, setCategoryOverrides] = useState<Record<string, Partial<CategoryInfo>>>({});
+  const [deletedCategorySlugs, setDeletedCategorySlugs] = useState<string[]>([]);
 
   // Brands, Promos, Settings
-  const [allBrands, setAllBrands] = useState<string[]>(() =>
-    loadJSON(STORAGE_KEYS.brands, BRANDS)
-  );
-  const [promoCodes, setPromoCodes] = useState<Record<string, PromoRule>>(() =>
-    loadJSON(STORAGE_KEYS.promos, BUSINESS_CONFIG.promoCodes)
-  );
-  const [storeSettings, setStoreSettings] = useState<StoreSettings>(() =>
-    loadJSON(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
-  );
+  const [allBrands, setAllBrands] = useState<string[]>(BRANDS);
+  const [promoCodes, setPromoCodes] = useState<Record<string, PromoRule>>(BUSINESS_CONFIG.promoCodes);
+  const [storeSettings, setStoreSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
 
   // Auth & Backend connectivity
   const [apiConnected, setApiConnected] = useState(false);
-  const [adminUser, setAdminUser] = useState<AdminSessionUser | null>(() => {
-    try {
-      if (sessionStorage.getItem(STORAGE_KEYS.adminSession) === 'true') {
-        return {
-          name: BUSINESS_CONFIG.ownerName,
-          email: BUSINESS_CONFIG.email,
-          phone: BUSINESS_CONFIG.whatsappNumber.slice(-10),
-          role: 'super_admin',
-          permissions: [...ALL_ADMIN_MODULES],
-        };
-      }
-      return null;
-    } catch {
-      return null;
-    }
-  });
-  const [adminLoggedIn, setAdminLoggedIn] = useState<boolean>(() => {
-    try { return sessionStorage.getItem(STORAGE_KEYS.adminSession) === 'true'; } catch { return false; }
-  });
-  const [customerUser, setCustomerUser] = useState<CustomerUser | null>(() =>
-    loadJSON(STORAGE_KEYS.customerUser, null)
-  );
+  const [adminUser, setAdminUser] = useState<AdminSessionUser | null>(null);
+  const [adminLoggedIn, setAdminLoggedIn] = useState<boolean>(false);
+  const [customerUser, setCustomerUser] = useState<CustomerUser | null>(null);
 
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [promoCode, setPromoCode] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
-  // Persist everything cleanly
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart)); } catch {} }, [cart]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist)); } catch {} }, [wishlist]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(customReviews)); } catch {} }, [customReviews]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders)); } catch {} }, [orders]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.customProducts, JSON.stringify(customProducts)); } catch {} }, [customProducts]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.productOverrides, JSON.stringify(productOverrides)); } catch {} }, [productOverrides]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.deletedIds, JSON.stringify(deletedIds)); } catch {} }, [deletedIds]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.customCategories, JSON.stringify(customCategories)); } catch {} }, [customCategories]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.categoryOverrides, JSON.stringify(categoryOverrides)); } catch {} }, [categoryOverrides]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.deletedCategorySlugs, JSON.stringify(deletedCategorySlugs)); } catch {} }, [deletedCategorySlugs]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.brands, JSON.stringify(allBrands)); } catch {} }, [allBrands]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.promos, JSON.stringify(promoCodes)); } catch {} }, [promoCodes]);
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(storeSettings)); } catch {} }, [storeSettings]);
+  // Hydrate persisted client storage once after mount (prevents Next.js hydration mismatches)
   useEffect(() => {
+    setCart(loadJSON(STORAGE_KEYS.cart, []));
+    setWishlist(loadJSON(STORAGE_KEYS.wishlist, []));
+    setOrders(loadJSON(STORAGE_KEYS.orders, []));
+    setCustomReviews(loadJSON(STORAGE_KEYS.reviews, {}));
+    setCustomProducts(loadJSON(STORAGE_KEYS.customProducts, []));
+    setProductOverrides(loadJSON(STORAGE_KEYS.productOverrides, {}));
+    setDeletedIds(loadJSON(STORAGE_KEYS.deletedIds, []));
+    setCustomCategories(loadJSON(STORAGE_KEYS.customCategories, []));
+    setCategoryOverrides(loadJSON(STORAGE_KEYS.categoryOverrides, {}));
+    setDeletedCategorySlugs(loadJSON(STORAGE_KEYS.deletedCategorySlugs, []));
+    setAllBrands(loadJSON(STORAGE_KEYS.brands, BRANDS));
+    setPromoCodes(loadJSON(STORAGE_KEYS.promos, BUSINESS_CONFIG.promoCodes));
+    setStoreSettings(loadJSON(STORAGE_KEYS.settings, DEFAULT_SETTINGS));
+    setCustomerUser(loadJSON(STORAGE_KEYS.customerUser, null));
+    try {
+      if (sessionStorage.getItem(STORAGE_KEYS.adminSession) === 'true') {
+        setAdminLoggedIn(true);
+        setAdminUser({
+          name: BUSINESS_CONFIG.ownerName,
+          email: BUSINESS_CONFIG.email,
+          phone: BUSINESS_CONFIG.whatsappNumber.slice(-10),
+          role: 'super_admin',
+          permissions: [...ALL_ADMIN_MODULES],
+        });
+      }
+    } catch {}
+    setHydrated(true);
+  }, []);
+
+  // Persist everything cleanly only AFTER hydration completes
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart)); } catch {} }, [hydrated, cart]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist)); } catch {} }, [hydrated, wishlist]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(customReviews)); } catch {} }, [hydrated, customReviews]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders)); } catch {} }, [hydrated, orders]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.customProducts, JSON.stringify(customProducts)); } catch {} }, [hydrated, customProducts]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.productOverrides, JSON.stringify(productOverrides)); } catch {} }, [hydrated, productOverrides]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.deletedIds, JSON.stringify(deletedIds)); } catch {} }, [hydrated, deletedIds]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.customCategories, JSON.stringify(customCategories)); } catch {} }, [hydrated, customCategories]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.categoryOverrides, JSON.stringify(categoryOverrides)); } catch {} }, [hydrated, categoryOverrides]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.deletedCategorySlugs, JSON.stringify(deletedCategorySlugs)); } catch {} }, [hydrated, deletedCategorySlugs]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.brands, JSON.stringify(allBrands)); } catch {} }, [hydrated, allBrands]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.promos, JSON.stringify(promoCodes)); } catch {} }, [hydrated, promoCodes]);
+  useEffect(() => { if (!hydrated) return; try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(storeSettings)); } catch {} }, [hydrated, storeSettings]);
+  useEffect(() => {
+    if (!hydrated) return;
     try {
       if (customerUser) localStorage.setItem(STORAGE_KEYS.customerUser, JSON.stringify(customerUser));
       else localStorage.removeItem(STORAGE_KEYS.customerUser);
     } catch {}
-  }, [customerUser]);
+  }, [hydrated, customerUser]);
 
   const allProducts = useMemo(() => {
-    return [...customProducts, ...PRODUCTS]
+    const base = dbProducts && dbProducts.length > 0 ? [...customProducts, ...dbProducts] : [...customProducts, ...PRODUCTS];
+    return base
       .filter((p) => !deletedIds.includes(p.id))
       .map((p) => {
         const ov = productOverrides[p.id];
@@ -280,16 +279,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           variants: nextVariants,
         };
       });
-  }, [customProducts, productOverrides, deletedIds]);
+  }, [dbProducts, customProducts, productOverrides, deletedIds]);
 
   const allCategories = useMemo(() => {
-    return [...CATEGORIES, ...customCategories]
+    const base = dbCategories && dbCategories.length > 0 ? [...dbCategories, ...customCategories] : [...CATEGORIES, ...customCategories];
+    return base
       .filter((c) => !deletedCategorySlugs.includes(c.slug))
       .map((c) => {
         const ov = categoryOverrides[c.slug];
         return ov ? { ...c, ...ov } : c;
       });
-  }, [customCategories, categoryOverrides, deletedCategorySlugs]);
+  }, [dbCategories, customCategories, categoryOverrides, deletedCategorySlugs]);
 
   const showToast = useCallback((text: string) => {
     const id = Date.now();
@@ -362,7 +362,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             seoDescription: String(p.seoDescription || ''),
           };
         });
-        setCustomProducts(mapped);
+        setDbProducts(mapped);
         setDeletedIds([]);
       }
       if (Array.isArray(data.categories) && data.categories.length > 0) {
@@ -384,7 +384,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           seoTitle: String(c.seoTitle || ''),
           seoDescription: String(c.seoDescription || ''),
         }));
-        setCustomCategories(mappedCats);
+        setDbCategories(mappedCats);
       }
       if (Array.isArray(data.brands) && data.brands.length > 0) {
         setAllBrands(data.brands.map((b) => String(b.name || '')).filter(Boolean));
@@ -400,10 +400,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     let active = true;
     (async () => {
-      const ok = await checkApiHealth();
+      const health = await checkApiHealth();
       if (!active) return;
-      setApiConnected(ok);
-      if (ok) {
+      setApiConnected(health.ok && health.mongoConnected);
+      if (health.ok && health.mongoConnected) {
         await refreshCatalog();
         const existingToken = getAdminToken();
         if (existingToken) {

@@ -23,4 +23,4 @@ const inventoryLogSchema = new mongoose.Schema(
 
 inventoryLogSchema.index({ createdAt: -1 });
 
-export const InventoryLog = mongoose.model('InventoryLog', inventoryLogSchema);
+export const InventoryLog = mongoose.models.InventoryLog || mongoose.model('InventoryLog', inventoryLogSchema);
