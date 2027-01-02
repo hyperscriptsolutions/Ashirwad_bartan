@@ -80,7 +80,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <span className="text-[11px] font-medium tracking-wider text-[#8B1E2D] uppercase">
             {product.brand}
           </span>
-          <StarRating rating={product.rating} count={product.reviewCount} size="sm" />
+          {product.reviewCount > 0 ? (
+            <StarRating rating={product.rating} count={product.reviewCount} size="sm" />
+          ) : (
+            <span className="text-[10px] font-medium text-[#78716A]">New</span>
+          )}
         </div>
 
         <Link to={`/product/${product.slug}`} className="group/title">

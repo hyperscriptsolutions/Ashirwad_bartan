@@ -225,28 +225,36 @@ export const ProductDetailPage: React.FC = () => {
 
             {/* Thumbnails */}
             {product.imageBases.length > 1 && (
-              <div className="mt-4 flex gap-3">
-                {product.imageBases.map((base, idx) => (
-                  <button
-                    key={`${base}-${idx}`}
-                    type="button"
-                    onClick={() => setActiveImageIdx(idx)}
-                    aria-label={`View image ${idx + 1}`}
-                    aria-current={idx === activeImageIdx}
-                    className={`h-20 w-20 cursor-pointer overflow-hidden rounded-2xl border-2 bg-[#F8F5F0] transition-colors ${
-                      idx === activeImageIdx ? 'border-[#8B1E2D]' : 'border-transparent hover:border-[#D6CEC2]'
-                    }`}
-                  >
-                    <OptimizedPicture
-                      base={base}
-                      alt={product.imageAlts[idx] || product.name}
-                      widths={[400]}
-                      sizes="80px"
-                      width={80}
-                      height={80}
-                    />
-                  </button>
-                ))}
+              <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-1">
+                {product.imageBases.map((base, idx) => {
+                  const isMotion = base.toLowerCase().endsWith('.gif') || base.toLowerCase().includes('-demo.');
+                  return (
+                    <button
+                      key={`${base}-${idx}`}
+                      type="button"
+                      onClick={() => setActiveImageIdx(idx)}
+                      aria-label={isMotion ? `Play product demo ${idx + 1}` : `View image ${idx + 1}`}
+                      aria-current={idx === activeImageIdx}
+                      className={`relative h-20 w-20 shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 bg-[#F8F5F0] transition-colors ${
+                        idx === activeImageIdx ? 'border-[#8B1E2D]' : 'border-transparent hover:border-[#D6CEC2]'
+                      }`}
+                    >
+                      <OptimizedPicture
+                        base={base}
+                        alt={product.imageAlts[idx] || product.name}
+                        widths={[400]}
+                        sizes="80px"
+                        width={80}
+                        height={80}
+                      />
+                      {isMotion && (
+                        <span className="pointer-events-none absolute right-1 bottom-1 rounded bg-[#8B1E2D]/90 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-white uppercase">
+                          Demo
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -269,10 +277,18 @@ export const ProductDetailPage: React.FC = () => {
             <p className="mt-2 text-sm text-[#5F5A54] sm:text-base">{product.subtitle}</p>
 
             <div className="mt-4 flex items-center gap-3">
-              <StarRating rating={avgRating} count={displayReviewCount} size="md" />
-              <a href="#reviews" className="text-xs font-medium text-[#6B1622] underline underline-offset-4">
-                Read reviews
-              </a>
+              {displayReviewCount > 0 ? (
+                <>
+                  <StarRating rating={avgRating} count={displayReviewCount} size="md" />
+                  <a href="#reviews" className="text-xs font-medium text-[#6B1622] underline underline-offset-4">
+                    Read reviews
+                  </a>
+                </>
+              ) : (
+                <a href="#reviews" className="text-xs font-medium text-[#6B1622] underline underline-offset-4">
+                  Be the first to review this product
+                </a>
+              )}
             </div>
 
             {/* Pricing */}
